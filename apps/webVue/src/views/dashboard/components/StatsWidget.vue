@@ -1,15 +1,20 @@
 <script setup lang="ts">
-import './StatsWidget.css'
-
 import useStats from '../composables/useStats'
 import { formatCurrency } from '@/utils/common'
+
+import './StatsWidget.css'
 
 const { stats, currencyData, quotesData } = useStats()
 </script>
 
 <template>
   <div class="stats-widget__grid">
-    <div v-if="stats.length" v-for="(stat, index) in stats" :key="index" class="stats-widget__card">
+    <div
+      v-if:="stats.length"
+      v-for="(stat, index) in stats"
+      :key="index"
+      class="stats-widget__card"
+    >
       <div class="stats-widget__card-header">
         <span class="stats-widget__card-title">{{ stat.title }}</span>
         <span class="stats-widget__icon-wrap">

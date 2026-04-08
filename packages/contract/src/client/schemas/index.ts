@@ -1,0 +1,32 @@
+import { z } from "zod";
+
+export const PersonTypeSchema = z.enum(["Natural", "Juridica"]);
+
+export const ClientSchema = z.object({
+  id: z.number(),
+  companyName: z.string(),
+  email: z.string().nullish(),
+  contact: z.string().nullish(),
+  phoneNumber: z.string().nullish(),
+  personType: PersonTypeSchema.default("Juridica"),
+});
+
+export const CreateClientInputSchema = z.object({
+  id: z.number().positive().optional(),
+  companyName: z.string(),
+  email: z.string().nullish(),
+  contact: z.string().nullish(),
+  phoneNumber: z.string().nullish(),
+  personType: PersonTypeSchema.default("Juridica"),
+});
+
+export const UpdateClientInputSchema = z.object({
+  id: z.coerce.number().int().min(1),
+  companyName: z.string().optional(),
+  email: z.string().nullish().optional(),
+  contact: z.string().nullish().optional(),
+  phoneNumber: z.string().nullish().optional(),
+  personType: PersonTypeSchema.optional(),
+});
+
+export type Client = z.infer<typeof ClientSchema>;

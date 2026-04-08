@@ -30,17 +30,23 @@ interface Quote {
   id: string
   createdAt: string
   author: string
-  client: { companyName: string }
+  client: { companyName: string } | null
   priority: string
   currency: string
   totalPrice: string | number
   status: string
-  approvedBy: string
+  approvedBy: string | null
   items: QuoteItem[]
 }
 
+type QuoteResponse = Omit<Quote, 'author' | 'client' | 'items'> & {
+  author?: string | { id?: number; name?: string | null } | null
+  client?: { companyName?: string | null } | null
+  items?: QuoteItem[]
+}
+
 interface QuotesResponse {
-  data: Quote[]
+  data: QuoteResponse[]
   total: number
   page: number
 }
@@ -59,6 +65,23 @@ const authorImages = ref(new Map<string, string | null>())
 
 let searchTimeout: ReturnType<typeof setTimeout> | null = null
 
+function normalizeQuote(quote: QuoteResponse): Quote {
+  const authorName =
+    typeof quote.author === 'string'
+      ? quote.author
+      : typeof quote.author?.name === 'string'
+        ? quote.author.name
+        : 'Unknown'
+
+  return {
+    ...quote,
+    author: authorName,
+    client: quote.client?.companyName ? { companyName: quote.client.companyName } : null,
+    items: Array.isArray(quote.items) ? quote.items : [],
+    approvedBy: quote.approvedBy ?? null,
+  }
+}
+
 async function fetchQuotes(pageNum = 1) {
   loading.value = true
 
@@ -74,7 +97,7 @@ async function fetchQuotes(pageNum = 1) {
       })
     ).data
 
-    quotes.value = response.data
+    quotes.value = response.data.map(normalizeQuote)
     total.value = response.total
     page.value = response.page || 1
 
@@ -186,7 +209,12 @@ onMounted(() => {
 
       <div class="quotes-table__hero-actions">
         <div class="quotes-table__search">
-					<InputText v-model="search" placeholder="Search quote, client, or product" size="small" fluid />
+          <InputText
+            v-model="search"
+            placeholder="Search quote, client, or product"
+            size="small"
+            fluid
+          />
           <i class="pi pi-search quotes-table__search-icon" />
         </div>
       </div>
@@ -237,8 +265,7 @@ onMounted(() => {
           </div>
 
           <div class="quotes-table__table-controls">
-						<Button label="New quote" icon="pi pi-plus" size="small" @click="goToCreate" />
-
+            <Button label="New quote" icon="pi pi-plus" size="small" @click="goToCreate" />
           </div>
         </div>
 
@@ -262,7 +289,9 @@ onMounted(() => {
 
           <Column field="client.companyName" header="Client">
             <template #body="{ data }">
-              <span class="quotes-table__entity-primary">{{ data.client.companyName }}</span>
+              <span class="quotes-table__entity-primary">{{
+                data.client?.companyName ?? 'No client'
+              }}</span>
             </template>
           </Column>
 
@@ -318,19 +347,19 @@ onMounted(() => {
           <Column header="Actions">
             <template #body="{ data }">
               <div class="quotes-table__actions">
-                <Button 
-                  icon="pi pi-pencil" 
-                  text 
-                  rounded 
-                  severity="secondary" 
-                  @click="router.push(`/quotes/edit/${data.id}`)" 
+                <Button
+                  icon="pi pi-pencil"
+                  text
+                  rounded
+                  severity="secondary"
+                  @click="router.push(`/quotes/edit/${data.id}`)"
                 />
-                <Button 
-                  icon="pi pi-eye" 
-                  text 
-                  rounded 
-                  severity="secondary" 
-                  @click="showDetails(data)" 
+                <Button
+                  icon="pi pi-eye"
+                  text
+                  rounded
+                  severity="secondary"
+                  @click="showDetails(data)"
                 />
               </div>
             </template>
@@ -339,19 +368,21 @@ onMounted(() => {
       </template>
     </Card>
 
-		<div class="quotes-table__pagination">
-			<div class="quotes-table__pagination-info">
-				<span class="quotes-table__page-note">Page {{ page }} of {{ Math.ceil(total / limit) }}</span>
-			</div>
-			<Paginator
-				:rows="limit"
-				:totalRecords="total"
-				:first="(page - 1) * limit"
-				template="PrevPageLink CurrentPageReport NextPageLink"
-				currentPageReportTemplate="{first} - {last} of {totalRecords}"
-				@page="onPageChange"
-			/>
-		</div>
+    <div class="quotes-table__pagination">
+      <div class="quotes-table__pagination-info">
+        <span class="quotes-table__page-note"
+          >Page {{ page }} of {{ Math.ceil(total / limit) }}</span
+        >
+      </div>
+      <Paginator
+        :rows="limit"
+        :totalRecords="total"
+        :first="(page - 1) * limit"
+        template="PrevPageLink CurrentPageReport NextPageLink"
+        currentPageReportTemplate="{first} - {last} of {totalRecords}"
+        @page="onPageChange"
+      />
+    </div>
 
     <Dialog
       v-model:visible="showDialog"
@@ -366,7 +397,9 @@ onMounted(() => {
             <div class="quotes-table__dialog-grid">
               <div>
                 <div class="quotes-table__dialog-label">Client</div>
-                <div class="quotes-table__dialog-value">{{ selectedQuote.client.companyName }}</div>
+                <div class="quotes-table__dialog-value">
+                  {{ selectedQuote.client?.companyName ?? 'No client' }}
+                </div>
               </div>
               <div>
                 <div class="quotes-table__dialog-label">Author</div>

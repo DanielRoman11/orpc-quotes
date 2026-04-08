@@ -1,3 +1,6 @@
-# `@turbo/eslint-config`
+# `@repo/eslint-config`
 
-Collection of internal eslint configurations.
+Shared ESLint configs for this monorepo.
+
+- `@repo/eslint-config/node` for the Nest API and other Node packages
+- `@repo/eslint-config/vue` for the Vue app

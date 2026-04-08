@@ -1,11 +1,5 @@
-import { Quote } from '../../quote/entities/quote.entity';
-import {
-  Column,
-  Entity,
-  OneToMany,
-  PrimaryGeneratedColumn,
-	type Relation,
-} from 'typeorm';
+import { Quote } from '../../quote/entities/quote.entity'
+import { Column, Entity, OneToMany, PrimaryGeneratedColumn, type Relation } from 'typeorm'
 
 export enum PersonType {
   NATURAL = 'Natural',
@@ -15,23 +9,23 @@ export enum PersonType {
 @Entity()
 export class Client {
   @PrimaryGeneratedColumn()
-  id: number;
+  id: number
 
   @Column()
-  companyName: string;
+  companyName: string
 
   @Column({ nullable: true })
-  email?: string;
+  email?: string
 
   @Column({ nullable: true })
-  contact?: string;
+  contact?: string
 
   @Column({ nullable: true })
-  phoneNumber?: string;
+  phoneNumber?: string
 
   @Column('enum', { enum: PersonType, default: PersonType.LEGAL })
-  personType: PersonType;
+  personType: PersonType
 
   @OneToMany(() => Quote, (quote) => quote.client)
-  quotes: Relation<Quote[]>;
+  quotes: Relation<Quote[]>
 }

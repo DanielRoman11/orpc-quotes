@@ -14,10 +14,8 @@ type QuoteClientInput = Pick<QuoteClient, 'companyName'> & Partial<Omit<QuoteCli
 type ClientInputs = InferClientInputs<typeof client>
 type ClientOutputs = InferClientOutputs<typeof client>
 type QuoteListOutput = ClientOutputs['quote']['list']
-type CreateQuoteOutput = ClientOutputs['quote']['create']
 type CreateQuoteInput = ClientInputs['quote']['create']
 type UpdateQuoteInput = ClientInputs['quote']['update']
-type ClientSuggestionsOutput = ClientOutputs['client']['suggestions']
 
 type QuoteItemInput = {
   quantity: number
@@ -46,7 +44,13 @@ function toOptionalDateString(value: Date | string | null | undefined) {
   if (!value) return undefined
 
   const date = value instanceof Date ? value : new Date(value)
-  return Number.isNaN(date.getTime()) ? undefined : date.toISOString()
+  if (Number.isNaN(date.getTime())) return undefined
+
+  const year = date.getFullYear()
+  const month = `${date.getMonth() + 1}`.padStart(2, '0')
+  const day = `${date.getDate()}`.padStart(2, '0')
+
+  return `${year}-${month}-${day}`
 }
 
 function normalizeClient(
@@ -56,11 +60,11 @@ function normalizeClient(
 
   return {
     id: clientValue.id,
-    companyName: clientValue.companyName,
+    companyName: clientValue.companyName.trim(),
     email: clientValue.email ?? undefined,
     contact: clientValue.contact ?? undefined,
     phoneNumber: clientValue.phoneNumber ?? undefined,
-    personType: clientValue.personType ?? undefined,
+    personType: clientValue.personType ?? 'Juridica',
   }
 }
 
@@ -74,8 +78,8 @@ function normalizeItems(items: Array<QuoteItem | QuoteItemInput> | undefined) {
     annotations: toOptionalString(item.annotations),
     product: {
       id: item.product.id,
-      description: item.product.description,
-      unit: item.product.unit,
+      description: item.product.description.trim(),
+      unit: item.product.unit.trim(),
     },
   }))
 }
@@ -84,7 +88,6 @@ function normalizeQuoteUpdateInput(quote: Quote): UpdateQuoteInput {
   return {
     id: quote.id,
     expireDate: toOptionalDateString(quote.expireDate),
-    author: toOptionalString(quote.author),
     annotations: toOptionalString(quote.annotations),
     currency: quote.currency,
     status: quote.status,
@@ -405,7 +408,6 @@ export function useCreateQuote() {
       itemsFields: [],
     }
 
-    if (!form.value.author) err.author = 'Author is required.'
     if (!form.value.createdAt) err.createdAt = 'Creation date is required.'
     if (!form.value.currency) err.currency = 'Currency is required.'
     if (!form.value.approvedBy) err.approvedBy = 'Approver is required.'
@@ -728,7 +730,6 @@ export function useCreateQuote() {
     if (!validateForm()) return
 
     const payload: CreateQuoteInput = {
-      author: form.value.author,
       createdAt: toOptionalDateString(form.value.createdAt),
       currency: form.value.currency as CreateQuoteInput['currency'],
       approvedBy: form.value.approvedBy as CreateQuoteInput['approvedBy'],
@@ -759,9 +760,7 @@ export function useCreateQuote() {
         life: 3000,
       })
 
-      setTimeout(() => {
-        router.push('/quotes')
-      }, 3000)
+      router.push('/quotes')
     } catch (error) {
       console.error(error)
       toast.add({

@@ -1,25 +1,20 @@
-import { Quote } from '@/quote/entities/quote.entity';
-import {
-  Column,
-  Entity,
-  OneToMany,
-  PrimaryGeneratedColumn,
-} from 'typeorm';
+import { Quote } from '@/quote/entities/quote.entity'
+import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm'
 
 @Entity()
 export class User {
   @PrimaryGeneratedColumn()
-  id: number;
+  id: number
 
   @Column({ unique: true })
-  email: string;
+  email: string
 
   @Column()
-  name: string;
+  name: string
 
   @Column({ nullable: true })
-  picture: string;
+  picture: string
 
-	@OneToMany( () => Quote, (quote) => quote.author)
-	quotes: Quote[];
+  @OneToMany(() => Quote, (quote) => quote.author)
+  quotes: Quote[]
 }

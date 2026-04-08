@@ -18,7 +18,6 @@ const {
   onCellEditComplete,
   dialogVisible,
   selectedQuote,
-  getAuthorImage,
   getTotalByAuthor,
   getSuccessByAuthor,
   getQuotesByAuthor,

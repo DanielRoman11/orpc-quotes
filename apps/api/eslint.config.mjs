@@ -1,10 +1,10 @@
-import { config as baseConfig } from "@repo/eslint-config/base";
+import { nodeConfig } from '@repo/eslint-config/node'
 
 export default [
-  ...baseConfig,
+  ...nodeConfig,
   {
     rules: {
-      "no-console": "warn",
-    }
-  }
-];
+      'no-console': 'warn',
+    },
+  },
+]

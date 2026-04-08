@@ -1,6 +1,6 @@
-import { Order } from '../../order/entities/order.entity';
-import { Client } from '../../client/entities/client.entity';
-import { User } from '../../user/entities/user.entity';
+import { Order } from '../../order/entities/order.entity'
+import { Client } from '../../client/entities/client.entity'
+import { User } from '../../user/entities/user.entity'
 import {
   Column,
   CreateDateColumn,
@@ -11,8 +11,8 @@ import {
   PrimaryColumn,
   UpdateDateColumn,
   type Relation,
-} from 'typeorm';
-import { QuoteItem } from './quoteItem.entity';
+} from 'typeorm'
+import { QuoteItem } from './quoteItem.entity'
 
 export enum Currency {
   peso = 'COP',
@@ -39,19 +39,19 @@ export enum Priority {
 @Entity()
 export class Quote {
   @PrimaryColumn()
-  id: string;
+  id: string
 
   @CreateDateColumn()
-  createdAt: Date;
+  createdAt: Date
 
   @UpdateDateColumn()
-  updatedAt: Date;
+  updatedAt: Date
 
   @Column()
-  expireDate: Date;
+  expireDate: Date
 
   @Column({ nullable: true })
-  deliveryDate: Date;
+  deliveryDate: Date
 
   @ManyToOne(() => User, (user) => user.quotes, {
     cascade: ['insert', 'update'],
@@ -59,32 +59,32 @@ export class Quote {
     onDelete: 'SET NULL',
     nullable: true,
   })
-  author: Relation<User>;
+  author: Relation<User>
 
   @Column('text', { nullable: true })
-  annotations: string;
+  annotations: string
 
   @Column('decimal')
-  totalPrice: number;
+  totalPrice: number
 
   @Column('enum', { enum: Priority })
-  priority: Priority;
+  priority: Priority
 
   @Column('enum', { enum: Currency })
-  currency: Currency;
+  currency: Currency
 
   @Column('enum', { enum: QuoteStatus })
-  status: QuoteStatus;
+  status: QuoteStatus
 
   @Column('enum', { enum: ApprovedBy, nullable: true })
-  approvedBy: ApprovedBy;
+  approvedBy: ApprovedBy
 
   @OneToMany(() => QuoteItem, (quoteItem) => quoteItem.quote, {
     cascade: ['insert', 'update', 'remove'],
     onUpdate: 'CASCADE',
     onDelete: 'CASCADE',
   })
-  items: Relation<QuoteItem[]>;
+  items: Relation<QuoteItem[]>
 
   @ManyToOne(() => Client, (client) => client.quotes, {
     cascade: ['insert', 'update'],
@@ -92,11 +92,11 @@ export class Quote {
     onDelete: 'SET NULL',
     nullable: true,
   })
-  client: Relation<Client>;
+  client: Relation<Client>
 
   @OneToOne(() => Order, (order) => order.quote, {
     cascade: ['insert', 'update'],
     onUpdate: 'CASCADE',
   })
-  order: Relation<Order>;
+  order: Relation<Order>
 }

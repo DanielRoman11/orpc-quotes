@@ -4,11 +4,10 @@ import './LoginView.css'
 import { useAuth } from '@/stores/auth'
 import Button from 'primevue/button'
 import { computed, ref } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { useRoute } from 'vue-router'
 
-const router = useRouter()
 const route = useRoute()
-const { isInitializing, startGoogleLogin, grantAppAccess } = useAuth()
+const { isInitializing, startGoogleLogin } = useAuth()
 const errorMessage = ref('')
 
 const redirectPath = computed(() => {
@@ -24,12 +23,6 @@ async function login() {
   } catch (error) {
     errorMessage.value = error instanceof Error ? error.message : 'No fue posible iniciar sesión.'
   }
-}
-
-async function accessApp() {
-  errorMessage.value = ''
-  grantAppAccess()
-  await router.push(redirectPath.value)
 }
 </script>
 

@@ -1,40 +1,34 @@
-import {
-  Column,
-  Entity,
-  ManyToOne,
-  PrimaryGeneratedColumn,
-  type Relation,
-} from 'typeorm';
-import { Quote } from './quote.entity';
-import { Product } from '../../product/entities/product.entity';
+import { Column, Entity, ManyToOne, PrimaryGeneratedColumn, type Relation } from 'typeorm'
+import { Quote } from './quote.entity'
+import { Product } from '../../product/entities/product.entity'
 
 @Entity()
 export class QuoteItem {
   @PrimaryGeneratedColumn()
-  id: number;
+  id: number
 
   @Column()
-  quantity: number;
+  quantity: number
 
   @Column('decimal', { nullable: true })
-  price: string;
+  price: string
 
   @Column({ default: 'General' })
-  category: string;
+  category: string
 
   @Column('text', { nullable: true })
-  annotations?: string;
+  annotations?: string
 
   @ManyToOne(() => Product, (product) => product.quoteItem, {
     eager: true,
     cascade: ['insert', 'update'],
     onUpdate: 'CASCADE',
   })
-  product: Relation<Product>;
+  product: Relation<Product>
 
   @ManyToOne(() => Quote, (quote) => quote.items, {
     cascade: ['insert', 'update'],
     onDelete: 'CASCADE',
   })
-  quote: Relation<Quote>;
+  quote: Relation<Quote>
 }

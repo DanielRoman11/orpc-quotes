@@ -1,20 +1,20 @@
-import { Test, TestingModule } from '@nestjs/testing';
-import { QuoteController } from './quote.controller';
-import { QuoteService } from './quote.service';
+import { Test, TestingModule } from '@nestjs/testing'
+import { QuoteController } from './quote.controller'
+import { QuoteService } from './quote.service'
 
 describe('QuoteController', () => {
-  let controller: QuoteController;
+  let controller: QuoteController
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
       controllers: [QuoteController],
       providers: [QuoteService],
-    }).compile();
+    }).compile()
 
-    controller = module.get<QuoteController>(QuoteController);
-  });
+    controller = module.get<QuoteController>(QuoteController)
+  })
 
   it('should be defined', () => {
-    expect(controller).toBeDefined();
-  });
-});
+    expect(controller).toBeDefined()
+  })
+})

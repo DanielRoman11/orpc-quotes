@@ -1,4 +1,4 @@
-import { Quote } from '../../quote/entities/quote.entity';
+import { Quote } from '../../quote/entities/quote.entity'
 import {
   Column,
   CreateDateColumn,
@@ -7,8 +7,8 @@ import {
   OneToOne,
   PrimaryColumn,
   UpdateDateColumn,
-	type Relation,
-} from 'typeorm';
+  type Relation,
+} from 'typeorm'
 
 export enum OrderStatus {
   ongoing = 'En Progreso',
@@ -19,34 +19,34 @@ export enum OrderStatus {
 @Entity()
 export class Order {
   @PrimaryColumn()
-  id: string;
+  id: string
 
   @CreateDateColumn()
-  createdAt?: Date;
+  createdAt?: Date
 
   @UpdateDateColumn()
-  updatedAt?: Date;
+  updatedAt?: Date
 
   @Column('enum', { enum: OrderStatus })
-  status: OrderStatus;
+  status: OrderStatus
 
   @Column()
-  statusChangeAt: Date;
+  statusChangeAt: Date
 
   @Column()
-  paymentTerms: string;
+  paymentTerms: string
 
   @Column('decimal')
-  totalPrice: number;
+  totalPrice: number
 
   @Column()
-  deliveryDate: Date;
+  deliveryDate: Date
 
   @Column()
-  deliveryLocation: string;
+  deliveryLocation: string
 
   @Column('text', { nullable: true })
-  notes?: string;
+  notes?: string
 
   @OneToOne(() => Quote, (quote) => quote.order, {
     cascade: ['insert', 'update'],
@@ -54,5 +54,5 @@ export class Order {
     nullable: true,
   })
   @JoinColumn()
-  quote: Relation<Quote>;
+  quote: Relation<Quote>
 }

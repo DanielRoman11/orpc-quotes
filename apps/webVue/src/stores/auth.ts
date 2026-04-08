@@ -1,12 +1,7 @@
-import { api } from '@/lib/http'
 import { client } from '@/lib/orpc'
-import {
-  clearPersistedSession,
-  getStoredSession,
-  persistSession,
-} from '@/lib/auth-session'
-import type { AuthSession } from '@repo/contract'
+import { clearPersistedSession, getStoredSession, persistSession } from '@/lib/auth-session'
 import { computed, ref } from 'vue'
+import type { AuthSession } from '@repo/contract'
 
 const API_URL = import.meta.env.VITE_API_URL
 const APP_ACCESS_KEY = 'quotes-app-access'

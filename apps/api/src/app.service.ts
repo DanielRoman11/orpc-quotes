@@ -1,5 +1,5 @@
-import { Injectable } from '@nestjs/common';
-import { EntityManager } from 'typeorm';
+import { Injectable } from '@nestjs/common'
+import { EntityManager } from 'typeorm'
 
 @Injectable()
 export class AppService {
@@ -48,7 +48,7 @@ FROM (
 					date_part('MONTH', q."createdAt"::TIMESTAMP) = date_part('MONTH', current_timestamp) - 1
     ) as r
 			`.trim(),
-    );
-    return result;
+    )
+    return result
   }
 }

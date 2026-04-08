@@ -5,7 +5,7 @@ import Configurator from './Configurator.vue'
 import { useRouter } from 'vue-router'
 import { useAuth } from '@/stores/auth'
 import { useLayout } from '@/stores/layout'
-import { ref, nextTick } from 'vue'
+import { ref } from 'vue'
 import './PrincipalAside.css'
 
 const menuItems = [
@@ -13,9 +13,7 @@ const menuItems = [
   { icon: 'pi pi-book', title: 'Quotes', path: '/quotes' },
 ]
 
-const quickActions = [
-	{ icon: 'pi pi-plus-circle', title: 'Quick Quote', path: '/quotes/create' },
-]
+const quickActions = [{ icon: 'pi pi-plus-circle', title: 'Quick Quote', path: '/quotes/create' }]
 
 const router = useRouter()
 const { logout, user } = useAuth()
@@ -45,9 +43,6 @@ const userMenuItems = ref([
 function toggleUserMenu(event: Event) {
   userMenu.value.toggle(event)
 }
-function closeSettings() {
-  showSettings.value = false
-}
 
 async function onLogout() {
   logout()
@@ -67,7 +62,7 @@ async function onLogout() {
         <span class="principal-aside__brand-name">Hidroconsulting</span>
       </div>
 
-			<nav>
+      <nav>
         <router-link
           v-for="item in quickActions"
           :key="item.icon"
@@ -97,7 +92,7 @@ async function onLogout() {
         </router-link>
       </nav>
 
-      <div style="margin-top: auto;"></div>
+      <div style="margin-top: auto"></div>
 
       <div class="principal-aside__user-section">
         <div v-if="showSettings" class="principal-aside__settings-panel">
@@ -114,11 +109,7 @@ async function onLogout() {
           <Configurator />
         </div>
 
-        <Button
-          type="button"
-          class="principal-aside__user-button"
-          @click="toggleUserMenu"
-        >
+        <Button type="button" class="principal-aside__user-button" @click="toggleUserMenu">
           <img
             v-if="user?.picture"
             :src="user.picture"
@@ -134,22 +125,20 @@ async function onLogout() {
             <span class="principal-aside__user-email">{{ user?.email }}</span>
           </div>
 
-        <div class="principal-aside__user-actions">
-          <Button
-            icon="pi pi-palette"
-            text
-            rounded
-            class="p-button-sm p-0"
-            @click.stop="showSettings = !showSettings"
-          />
-          <i class="pi pi-ellipsis-v" />
-        </div>
-
+          <div class="principal-aside__user-actions">
+            <Button
+              icon="pi pi-palette"
+              text
+              rounded
+              class="p-button-sm p-0"
+              @click.stop="showSettings = !showSettings"
+            />
+            <i class="pi pi-ellipsis-v" />
+          </div>
         </Button>
       </div>
 
       <Menu ref="userMenu" :model="userMenuItems" :popup="true" />
-
     </div>
   </aside>
 </template>

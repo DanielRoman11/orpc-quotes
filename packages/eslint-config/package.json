@@ -4,7 +4,9 @@
   "type": "module",
   "private": true,
   "exports": {
-    "./base": "./base.mjs"
+    "./base": "./base.mjs",
+    "./node": "./node.mjs",
+    "./vue": "./vue.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.0.0",
@@ -12,6 +14,7 @@
     "eslint-config-prettier": "^9.0.0",
     "eslint-plugin-vue": "^9.0.0",
     "eslint-plugin-oxlint": "^0.1.0",
+    "globals": "^17.0.0",
     "typescript-eslint": "^8.0.0",
     "vue-eslint-parser": "^9.0.0"
   }

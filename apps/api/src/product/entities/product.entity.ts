@@ -1,23 +1,17 @@
-import { QuoteItem } from '../../quote/entities/quoteItem.entity';
-import {
-  Column,
-  Entity,
-  OneToMany,
-  PrimaryGeneratedColumn,
-	type Relation,
-} from 'typeorm';
+import { QuoteItem } from '../../quote/entities/quoteItem.entity'
+import { Column, Entity, OneToMany, PrimaryGeneratedColumn, type Relation } from 'typeorm'
 
 @Entity()
 export class Product {
   @PrimaryGeneratedColumn()
-  id: number;
+  id: number
 
   @Column('text')
-  description: string;
+  description: string
 
   @Column()
-  unit: string;
+  unit: string
 
   @OneToMany(() => QuoteItem, (quoteI) => quoteI.product)
-  quoteItem: Relation<QuoteItem[]>;
+  quoteItem: Relation<QuoteItem[]>
 }

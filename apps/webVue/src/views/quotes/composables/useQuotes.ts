@@ -351,11 +351,17 @@ export default function useQuotes() {
   }
 }
 
-export function useCreateQuote() {
+type EditableQuoteResponse = Quote & {
+  author?: string | { id?: number; name?: string | null } | null
+}
+
+export function useCreateQuote(quoteId?: string) {
   const { user } = useAuth()
   const toast = useToast()
   const router = useRouter()
   const queryClient = useQueryClient()
+  const isEditMode = computed(() => Boolean(quoteId))
+  const isLoadingQuote = ref(false)
 
   const currencies = [
     { label: 'USD', value: 'USD' },
@@ -390,6 +396,48 @@ export function useCreateQuote() {
       },
     ],
   })
+
+  function resetDynamicInputs() {
+    categoryInputs.value = form.value.items.map((item) => item.category ?? '')
+    descriptionInputs.value = form.value.items.map((item) => item.product.description || '')
+    descriptionLocked.value = form.value.items.map((item) => Boolean(item.product.id))
+    unitFiltered.value = form.value.items.map(() => [])
+  }
+
+  function populateFormFromQuote(quote: EditableQuoteResponse) {
+    const authorValue = quote.author as string | { name?: string | null } | null | undefined
+    const authorName =
+      typeof authorValue === 'string'
+        ? authorValue
+        : authorValue && typeof authorValue === 'object' && typeof authorValue.name === 'string'
+          ? authorValue.name
+          : (user.value?.name ?? '')
+
+    form.value = {
+      author: authorName,
+      createdAt: quote.createdAt ? new Date(quote.createdAt) : null,
+      currency: quote.currency,
+      approvedBy: quote.approvedBy ?? null,
+      client: {
+        companyName: quote.client?.companyName ?? '',
+        id: quote.client?.id,
+      },
+      items: quote.items.map((item) => ({
+        quantity: item.quantity,
+        price: item.price ? Number(item.price) : null,
+        category: item.category || undefined,
+        product: {
+          description: item.product.description,
+          unit: item.product.unit,
+          id: typeof item.product.id === 'number' ? item.product.id : Number(item.product.id),
+        },
+      })),
+    }
+
+    clientLocked.value = Boolean(quote.client?.id)
+    clientInput.value = form.value.client.companyName
+    resetDynamicInputs()
+  }
 
   const errors = ref<Record<string, unknown> & { itemsFields?: Record<string, string>[] }>({})
 
@@ -726,10 +774,46 @@ export function useCreateQuote() {
     },
   })
 
+  const updateQuoteByIdMutation = useMutation({
+    mutationFn: async ({ id, payload }: { id: string; payload: UpdateQuoteInput }) => {
+      return requestJson<Quote>(`/quote/${id}`, {
+        method: 'PATCH',
+        body: JSON.stringify(payload),
+      })
+    },
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['quotes-list'] })
+    },
+  })
+
+  async function loadQuote() {
+    if (!quoteId) return
+
+    isLoadingQuote.value = true
+    try {
+      const quote = await requestJson<EditableQuoteResponse>(`/quote/${quoteId}`)
+      populateFormFromQuote(quote)
+    } catch (error) {
+      toast.add({
+        severity: 'error',
+        summary: 'Error loading quote',
+        detail: getErrorMessage(error),
+        life: 3000,
+      })
+      router.push('/quotes')
+    } finally {
+      isLoadingQuote.value = false
+    }
+  }
+
+  onMounted(() => {
+    void loadQuote()
+  })
+
   async function submitForm() {
     if (!validateForm()) return
 
-    const payload: CreateQuoteInput = {
+    const payload = {
       createdAt: toOptionalDateString(form.value.createdAt),
       currency: form.value.currency as CreateQuoteInput['currency'],
       approvedBy: form.value.approvedBy as CreateQuoteInput['approvedBy'],
@@ -749,14 +833,19 @@ export function useCreateQuote() {
     }
 
     try {
-      const data = (await createQuoteMutation.mutateAsync(payload)) as {
-        id: string
-        status: string
-      }
+      const data = quoteId
+        ? await updateQuoteByIdMutation.mutateAsync({
+            id: quoteId,
+            payload: { id: quoteId, ...payload } as UpdateQuoteInput,
+          })
+        : await createQuoteMutation.mutateAsync(payload as CreateQuoteInput)
+
       toast.add({
         severity: 'success',
-        summary: 'Cotización Creada',
-        detail: `La cotización ${data.id} se ha generado de manera exitosa. Con el estado "${data.status}"`,
+        summary: quoteId ? 'Cotizacion actualizada' : 'Cotizacion creada',
+        detail: quoteId
+          ? `La cotizacion ${data.id} se actualizo correctamente.`
+          : `La cotizacion ${data.id} se ha generado de manera exitosa. Con el estado "${data.status}"`,
         life: 3000,
       })
 
@@ -765,7 +854,7 @@ export function useCreateQuote() {
       console.error(error)
       toast.add({
         severity: 'error',
-        summary: 'Error al crear una cotización',
+        summary: quoteId ? 'Error al actualizar la cotizacion' : 'Error al crear una cotizacion',
         detail: getErrorMessage(error),
         life: 3000,
       })
@@ -776,6 +865,8 @@ export function useCreateQuote() {
     form,
     currencies,
     approvedByOptions,
+    isEditMode,
+    isLoadingQuote,
     errors,
     isFormValid,
     addItemToCategory,

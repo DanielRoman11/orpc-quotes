@@ -16,13 +16,19 @@ import Tag from 'primevue/tag'
 import TabView from 'primevue/tabview'
 import TabPanel from 'primevue/tabpanel'
 import { useCreateQuote } from '../composables/useQuotes'
-import { useRouter } from 'vue-router'
+import { computed } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+
+const route = useRoute()
+const quoteId = typeof route.params.id === 'string' ? route.params.id : undefined
 
 const {
   // Form data
   form,
   currencies,
   approvedByOptions,
+  isEditMode,
+  isLoadingQuote,
 
   // Client autocomplete
   clientInput,
@@ -74,9 +80,17 @@ const {
   formatCurrency,
   getCategorySubtotal,
   totalGeneral,
-} = useCreateQuote()
+} = useCreateQuote(quoteId)
 
 const router = useRouter()
+const submitLabel = computed(() => (isEditMode.value ? 'Update quote' : 'Save quote'))
+const title = computed(() => (isEditMode.value ? 'Update quote' : 'Create quote'))
+const titleTag = computed(() => (isEditMode.value ? 'Edit Quote' : 'New Quote'))
+const subtitle = computed(() =>
+  isEditMode.value
+    ? 'Adjust the quote details, grouped items, and totals before saving changes.'
+    : 'A cleaner workspace for building the quote, grouping items, and reviewing totals.',
+)
 
 function goBack() {
   router.push('/quotes')
@@ -84,20 +98,26 @@ function goBack() {
 </script>
 
 <template>
-  <div class="create-quote">
+  <div v-if="isLoadingQuote" class="create-quote">
+    <Card class="create-quote__section-card">
+      <template #content>
+        <div class="create-quote__subtitle">Loading quote...</div>
+      </template>
+    </Card>
+  </div>
+
+  <div v-else class="create-quote">
     <Card class="create-quote__header-card">
       <template #content>
         <div class="create-quote__header">
           <div class="create-quote__intro">
             <div class="create-quote__tags">
-              <Tag value="New Quote" severity="contrast" rounded />
+              <Tag :value="titleTag" severity="contrast" rounded />
               <Tag :value="`${form.items.length} items`" severity="secondary" rounded />
             </div>
             <div>
-              <h1 class="create-quote__title">Create quote</h1>
-              <p class="create-quote__subtitle">
-                A cleaner workspace for building the quote, grouping items, and reviewing totals.
-              </p>
+              <h1 class="create-quote__title">{{ title }}</h1>
+              <p class="create-quote__subtitle">{{ subtitle }}</p>
             </div>
           </div>
 
@@ -110,11 +130,11 @@ function goBack() {
               @click="goBack"
             />
             <Button
-              label="Save quote"
+              :label="submitLabel"
               icon="pi pi-save"
-              :disabled="!isFormValid"
+              :disabled="!isFormValid || isLoadingQuote"
               @click="submitForm"
-            />ww
+            />
           </div>
         </div>
       </template>
@@ -481,10 +501,10 @@ function goBack() {
               <Divider />
 
               <Button
-                label="Save quote"
+                :label="submitLabel"
                 icon="pi pi-save"
                 class="create-quote__save-button"
-                :disabled="!isFormValid"
+                :disabled="!isFormValid || isLoadingQuote"
                 @click="submitForm"
               />
             </div>

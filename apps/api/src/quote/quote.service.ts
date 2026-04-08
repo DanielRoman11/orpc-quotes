@@ -1,4 +1,4 @@
-import { Injectable, Logger, NotFoundException } from '@nestjs/common'
+import { Injectable, NotFoundException } from '@nestjs/common'
 import { CreateQuoteDto } from './dto/create-quote.dto'
 import { UpdateQuoteDto } from './dto/update-quote.dto'
 import { InjectRepository } from '@nestjs/typeorm'
@@ -20,7 +20,6 @@ import type { AuthUser } from '@repo/contract'
 
 @Injectable()
 export class QuoteService {
-  private logger = new Logger(QuoteService.name)
   private today = formatDateString(new Date())
   constructor(
     @InjectRepository(Quote)
@@ -113,9 +112,15 @@ export class QuoteService {
   }
 
   async findAll(query: FindAllQuotesInput): Promise<PaginationResult<Quote>> {
-    const { search, page = 1, limit = 10, distribute = false } = query
+    const { search, page = 1, limit = 10, distribute } = query
 
-    if (distribute) return await this.findAllDistributedByAuthor(search, limit)
+    if (distribute) {
+      const [data, error] = await to(this.findAllDistributedByAuthor(search, limit))
+      if (error) {
+        throw new ORPCError('INTERNAL_SERVER_ERROR', { message: `Error fetching quotes: ${error}` })
+      }
+      return data
+    }
 
     const skip = (page - 1) * limit
 
@@ -129,7 +134,7 @@ export class QuoteService {
       : undefined
 
     const [data, total] = await this.quoteRepo.findAndCount({
-      loadEagerRelations: true,
+      relations: ['order', 'client', 'items', 'author'],
       where: whereConditions,
       skip,
       take: limit,
@@ -188,7 +193,7 @@ export class QuoteService {
 
       const [authorQuotes, authorQuotesError] = await to(
         this.quoteRepo.find({
-          relations: ['order', 'client', 'items'],
+          relations: ['order', 'client', 'items', 'author'],
           where: whereConditions,
           take: authorLimit,
           order: { id: 'DESC' },
@@ -236,7 +241,7 @@ export class QuoteService {
     const [quote, quoteError] = await to(
       this.quoteRepo.findOne({
         where: { id },
-        relations: ['order'],
+        relations: ['order', 'client', 'items', 'items.product', 'author'],
       }),
     )
 

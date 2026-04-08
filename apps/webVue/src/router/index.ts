@@ -16,6 +16,7 @@ const routes = [
   { path: '/', component: HomeView },
   { path: '/quotes', component: QuotesTableView },
   { path: '/quotes/create', component: CreateQuoteView },
+  { path: '/quotes/edit/:id', component: CreateQuoteView },
 ]
 
 export const router = createRouter({

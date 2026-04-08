@@ -12,7 +12,6 @@ import Paginator from 'primevue/paginator'
 import Tag from 'primevue/tag'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
-import { useAuth } from '@/stores/auth'
 
 interface QuoteItem {
   id: number | string
@@ -30,6 +29,7 @@ interface Quote {
   id: string
   createdAt: string
   author: string
+  authorImage: string | null
   client: { companyName: string } | null
   priority: string
   currency: string
@@ -39,8 +39,8 @@ interface Quote {
   items: QuoteItem[]
 }
 
-type QuoteResponse = Omit<Quote, 'author' | 'client' | 'items'> & {
-  author?: string | { id?: number; name?: string | null } | null
+type QuoteResponse = Omit<Quote, 'author' | 'authorImage' | 'client' | 'items'> & {
+  author?: string | { id?: number; name?: string | null; picture?: string | null } | null
   client?: { companyName?: string | null } | null
   items?: QuoteItem[]
 }
@@ -52,7 +52,6 @@ interface QuotesResponse {
 }
 
 const router = useRouter()
-const { getAuthorImage } = useAuth()
 const quotes = ref<Quote[]>([])
 const total = ref(0)
 const page = ref(1)
@@ -61,8 +60,7 @@ const loading = ref(false)
 const selectedQuote = ref<Quote | null>(null)
 const showDialog = ref(false)
 const search = ref('')
-const authorImages = ref(new Map<string, string | null>())
-
+const brokenAuthorImages = ref(new Set<string>())
 let searchTimeout: ReturnType<typeof setTimeout> | null = null
 
 function normalizeQuote(quote: QuoteResponse): Quote {
@@ -72,14 +70,24 @@ function normalizeQuote(quote: QuoteResponse): Quote {
       : typeof quote.author?.name === 'string'
         ? quote.author.name
         : 'Unknown'
+  const authorImage = typeof quote.author === 'object' ? (quote.author?.picture ?? null) : null
 
   return {
     ...quote,
     author: authorName,
+    authorImage,
     client: quote.client?.companyName ? { companyName: quote.client.companyName } : null,
     items: Array.isArray(quote.items) ? quote.items : [],
     approvedBy: quote.approvedBy ?? null,
   }
+}
+
+function hasAuthorImage(quote: Quote) {
+  return Boolean(quote.authorImage) && !brokenAuthorImages.value.has(quote.id)
+}
+
+function handleAuthorImageError(quoteId: string) {
+  brokenAuthorImages.value.add(quoteId)
 }
 
 async function fetchQuotes(pageNum = 1) {
@@ -100,21 +108,6 @@ async function fetchQuotes(pageNum = 1) {
     quotes.value = response.data.map(normalizeQuote)
     total.value = response.total
     page.value = response.page || 1
-
-    // Fetch author images
-    for (const quote of quotes.value) {
-      if (!authorImages.value.has(quote.author)) {
-        authorImages.value.set(quote.author, null) // Placeholder for loading state
-        getAuthorImage(quote.author)
-          .then((url) => {
-            authorImages.value.set(quote.author, url)
-          })
-          .catch((error) => {
-            console.error(`Error fetching image for ${quote.author}:`, error)
-            authorImages.value.set(quote.author, null)
-          })
-      }
-    }
   } catch (error) {
     console.error('Error fetching quotes:', error)
   } finally {
@@ -299,10 +292,12 @@ onMounted(() => {
             <template #body="{ data }">
               <div class="quotes-table__client-info">
                 <img
-                  v-if="authorImages.get(data.author)"
-                  :src="authorImages.get(data.author) ?? ''"
+                  v-if="hasAuthorImage(data)"
+                  :src="data.authorImage"
                   :alt="data.author"
-                  class="quotes-table__avatar-fallback"
+                  class="quotes-table__avatar-image"
+                  referrerpolicy="no-referrer"
+                  @error="handleAuthorImageError(data.id)"
                 />
                 <div v-else class="quotes-table__avatar-fallback">
                   {{ data.author.charAt(0).toUpperCase() }}

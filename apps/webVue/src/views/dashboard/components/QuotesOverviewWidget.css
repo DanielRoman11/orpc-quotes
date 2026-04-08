@@ -1,0 +1,49 @@
+@reference '../../../../src/assets/styles/main.css';
+
+.quotes-overview {
+  @apply block;
+}
+
+.quotes-overview__group-avatar {
+  @apply ml-2 rounded-full;
+}
+
+.quotes-overview__group-avatar--fallback {
+  @apply inline-flex h-8 w-8 items-center justify-center bg-surface-200 text-surface-600 dark:bg-surface-700 dark:text-surface-200;
+}
+
+.quotes-overview__group-author {
+  @apply ml-2 align-middle font-bold leading-normal;
+}
+
+.quotes-overview__group-meta {
+  @apply ml-2 text-sm text-primary;
+}
+
+.quotes-overview__category-name {
+  @apply italic text-primary;
+}
+
+.quotes-overview__group-footer {
+  @apply flex items-center justify-start gap-5 text-sm text-muted-color-emphasis;
+}
+
+.quotes-overview__errors {
+  @apply mt-4 space-y-4;
+}
+
+.quotes-overview__error-card {
+  @apply rounded-xl border border-red-200 bg-red-100 p-6 dark:border-red-700 dark:bg-red-900;
+}
+
+.quotes-overview__error-header {
+  @apply flex items-start justify-between gap-4;
+}
+
+.quotes-overview__error-title {
+  @apply text-lg font-semibold text-red-700 dark:text-red-300;
+}
+
+.quotes-overview__error-list {
+  @apply mt-4 list-inside list-disc space-y-1 text-sm text-red-800 dark:text-red-200;
+}

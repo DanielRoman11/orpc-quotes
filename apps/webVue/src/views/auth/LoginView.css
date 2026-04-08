@@ -1,0 +1,49 @@
+@reference '../../assets/styles/main.css';
+
+.login-view {
+  @apply flex min-h-screen items-center justify-center bg-surface-50 px-6 py-10 dark:bg-surface-950;
+}
+
+.login-view__card {
+  @apply flex w-full max-w-md flex-col gap-6 rounded-3xl border border-surface-200 bg-surface-0 p-8 shadow-2xl dark:border-surface-800 dark:bg-surface-900;
+}
+
+.login-view__brand {
+  @apply flex items-center gap-4;
+}
+
+.login-view__logo {
+  @apply flex h-14 w-14 items-center justify-center rounded-2xl bg-primary text-xl text-primary-contrast;
+}
+
+.login-view__title {
+  @apply text-2xl font-semibold text-surface-900 dark:text-surface-0;
+}
+
+.login-view__subtitle {
+  @apply text-sm leading-6 text-surface-600 dark:text-surface-300;
+}
+
+.login-view__panel {
+  @apply rounded-2xl bg-surface-100 p-4 text-sm text-surface-700 dark:bg-surface-800 dark:text-surface-200;
+}
+
+.login-view__error {
+  @apply rounded-2xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-900/50 dark:bg-red-950/40 dark:text-red-200;
+}
+
+.login-view__button {
+  @apply w-full justify-center;
+}
+
+.login-view__access-box {
+  @apply flex flex-col gap-3 rounded-2xl border border-surface-200 bg-surface-50 p-4 dark:border-surface-700 dark:bg-surface-800/60;
+}
+
+.login-view__access-title {
+  @apply text-sm font-semibold uppercase tracking-wide text-surface-700 dark:text-surface-200;
+}
+
+.login-view__access-copy {
+  @apply text-sm text-surface-600 dark:text-surface-300;
+}

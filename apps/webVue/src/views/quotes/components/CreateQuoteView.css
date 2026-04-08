@@ -1,0 +1,205 @@
+@reference '../../../../src/assets/styles/main.css';
+
+.create-quote {
+  @apply mx-auto flex w-full max-w-6xl flex-col gap-6 p-4 md:p-6;
+}
+
+.create-quote__header-card,
+.create-quote__section-card,
+.create-quote__summary-card,
+.create-quote__item-card,
+.create-quote__dialog-card,
+.create-quote__client-dropdown {
+  @apply border border-surface-200 shadow-sm dark:border-surface-800;
+}
+
+.create-quote__item-card,
+.create-quote__dialog-card {
+  @apply shadow-none dark:border-surface-700;
+}
+
+.create-quote__header {
+  @apply flex flex-col gap-4 md:flex-row md:items-start md:justify-between;
+}
+
+.create-quote__intro,
+.create-quote__main,
+.create-quote__sidebar,
+.create-quote__summary,
+.create-quote__items-group,
+.create-quote__item-content,
+.create-quote__dialog-content {
+  @apply flex flex-col gap-4;
+}
+
+.create-quote__intro {
+  @apply gap-2;
+}
+
+.create-quote__tags,
+.create-quote__header-actions,
+.create-quote__item-badges,
+.create-quote__inline-actions {
+  @apply flex flex-wrap items-center gap-2;
+}
+
+.create-quote__title {
+  @apply text-2xl font-semibold text-surface-900 dark:text-surface-0;
+}
+
+.create-quote__subtitle {
+  @apply mt-1 text-sm text-surface-500 dark:text-surface-400;
+}
+
+.create-quote__layout {
+  @apply grid gap-6 xl:grid-cols-[minmax(0,1fr)_320px];
+}
+
+.create-quote__main,
+.create-quote__sidebar {
+  @apply gap-6;
+}
+
+.create-quote__summary-card {
+  @apply xl:sticky xl:top-6;
+}
+
+.create-quote__fields-grid {
+  @apply grid gap-4 md:grid-cols-2;
+}
+
+.create-quote__field {
+  @apply space-y-2;
+}
+
+.create-quote__field--full {
+  @apply md:col-span-2;
+}
+
+.create-quote__field-header {
+  @apply flex items-center justify-between gap-3;
+}
+
+.create-quote__field-header--compact {
+  @apply gap-2;
+}
+
+.create-quote__label {
+  @apply text-sm font-medium text-surface-700 dark:text-surface-200;
+}
+
+.create-quote__input,
+.create-quote__save-button {
+  @apply w-full;
+}
+
+.create-quote__client-picker {
+  @apply relative;
+}
+
+.create-quote__client-dropdown {
+  @apply absolute top-[calc(100%+0.5rem)] right-0 left-0 z-20 shadow-lg dark:border-surface-700;
+}
+
+.create-quote__client-dropdown-content {
+  @apply flex max-h-64 flex-col overflow-auto;
+}
+
+.create-quote__client-state {
+  @apply flex items-center gap-2 px-2 py-3 text-sm text-surface-500;
+}
+
+.create-quote__client-option {
+  @apply justify-start rounded-none;
+}
+
+.create-quote__section-title-row,
+.create-quote__item-header {
+  @apply flex flex-wrap items-center justify-between gap-3;
+}
+
+.create-quote__tabs {
+  @apply block;
+}
+
+.create-quote__tab-header {
+  @apply flex min-w-0 flex-col items-start gap-1 py-1;
+}
+
+.create-quote__tab-title {
+  @apply truncate text-sm font-medium;
+}
+
+.create-quote__tab-subtitle,
+.create-quote__summary-caption,
+.create-quote__line-total-label {
+  @apply text-xs tracking-wide text-surface-500;
+}
+
+.create-quote__item-grid {
+  @apply grid gap-4;
+}
+
+.create-quote__item-grid--split {
+  @apply md:grid-cols-2;
+}
+
+.create-quote__item-grid--triple {
+  @apply md:grid-cols-3;
+}
+
+.create-quote__line-total {
+  @apply rounded-xl bg-surface-50 px-4 py-3 dark:bg-surface-900/60;
+}
+
+.create-quote__line-total-value {
+  @apply mt-1 text-lg font-semibold text-surface-900 dark:text-surface-0;
+}
+
+.create-quote__group-action {
+  @apply flex justify-end;
+}
+
+.create-quote__summary-total {
+  @apply rounded-2xl bg-surface-50 p-4 dark:bg-surface-900/60;
+}
+
+.create-quote__summary-amount {
+  @apply mt-2 text-3xl font-semibold text-surface-900 dark:text-surface-0;
+}
+
+.create-quote__summary-stats {
+  @apply grid grid-cols-2 gap-3;
+}
+
+.create-quote__summary-stat {
+  @apply rounded-xl border border-surface-200 p-3 text-center dark:border-surface-700;
+}
+
+.create-quote__summary-stat-value {
+  @apply mt-1 text-xl font-semibold text-surface-900 dark:text-surface-0;
+}
+
+.create-quote__summary-breakdown {
+  @apply space-y-3;
+}
+
+.create-quote__summary-row {
+  @apply flex items-center justify-between gap-3 rounded-xl border border-surface-200 px-3 py-2 dark:border-surface-700;
+}
+
+.create-quote__summary-row-label {
+  @apply truncate text-sm text-surface-600 dark:text-surface-300;
+}
+
+.create-quote__summary-row-value {
+  @apply text-sm font-medium text-surface-900 dark:text-surface-0;
+}
+
+.create-quote__product-option {
+  @apply flex items-center;
+}
+
+.create-quote__product-option-unit {
+  @apply ml-2 text-xs text-surface-500;
+}

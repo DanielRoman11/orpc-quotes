@@ -1,0 +1,123 @@
+@reference '../assets/styles/main.css';
+
+.principal-aside-container {
+  @apply h-svh w-[260px] shrink-0;
+}
+
+.principal-aside__panel {
+  @apply flex h-full flex-col border-r border-surface-200 bg-surface-0 px-3 pb-4 pt-10 dark:border-surface-800 dark:bg-surface-950;
+}
+
+.principal-aside__brand-block {
+  @apply flex items-center justify-center gap-2 mb-15;
+}
+
+.principal-aside__logo {
+  @apply size-9 rounded object-contain;
+}
+
+.principal-aside__brand-name {
+  @apply text-sm font-semibold text-surface-900 dark:text-surface-400;
+}
+
+.principal-aside__section-title {
+  @apply mb-2 pl-1 text-xs font-semibold uppercase tracking-wider text-surface-400;
+}
+
+.principal-aside-content {
+  @apply flex flex-1 flex-col gap-1;
+}
+
+.router-link-icons {
+  @apply text-surface-600 transition dark:text-surface-400;
+}
+
+.router-link-icons.router-link-active {
+  @apply text-surface-900 dark:text-surface-0;
+}
+
+.router-link-icons.router-link-active .button-container {
+  @apply bg-surface-100 text-surface-900 dark:bg-surface-800 dark:text-surface-0;
+}
+
+.quick-actions__button-container {
+  @apply flex items-center gap-3 rounded-md px-3 py-1.5 transition bg-primary-100 text-surface-900 dark:bg-primary-contrast dark:text-surface-0 mb-5 hover:bg-primary-200 hover:dark:bg-primary-contrast/80;
+}
+
+.button-container {
+  @apply flex items-center gap-3 rounded-md px-3 py-1.5 transition hover:bg-surface-100 hover:text-surface-900 dark:hover:bg-surface-800 dark:hover:text-surface-0;
+}
+
+.custom-icon {
+  @apply text-base;
+}
+
+.principal-aside__nav-label {
+  @apply text-sm font-medium;
+}
+
+.principal-aside__user-section {
+  @apply relative;
+}
+
+.principal-aside__user-section {
+  @apply relative;
+}
+
+.principal-aside__user-button {
+  @apply flex w-full items-center gap-3 rounded-md px-3 py-2.5 transition;
+  background-color: transparent !important;
+  border: none !important;
+}
+
+.principal-aside__user-button:hover {
+	border: 1px dashed var(--surface-200) !important;
+}
+
+.principal-aside__avatar {
+  @apply h-8 w-8 rounded-full object-cover;
+}
+
+.principal-aside__avatar--fallback {
+  @apply flex items-center justify-center text-primary;
+}
+
+.principal-aside__user-info {
+  @apply flex min-w-0 flex-1 flex-col text-left;
+}
+
+.principal-aside__user-name {
+  @apply truncate text-sm font-medium text-surface-900 dark:text-surface-0;
+}
+
+.principal-aside__user-email {
+  @apply truncate text-xs text-surface-500 dark:text-surface-400;
+}
+
+.principal-aside__user-actions {
+  @apply flex items-center gap-1 text-surface-400;
+}
+
+.principal-aside__logout-button {
+  @apply hover:text-red-500;
+}
+
+.principal-aside__settings-group {
+  @apply relative;
+}
+
+.principal-aside__settings-panel {
+  @apply absolute bottom-full left-0 right-0 mb-2 flex flex-col gap-3 rounded-lg border border-surface-200 bg-surface-0 p-3 shadow-md dark:border-surface-800 dark:bg-surface-900;
+}
+
+.principal-aside__theme-toggle-row {
+  @apply flex items-center justify-between;
+}
+
+.principal-aside__theme-label {
+  @apply text-xs font-medium text-surface-500;
+}
+
+.principal-aside__theme-toggle {
+  @apply text-surface-600 hover:text-surface-900 dark:text-surface-400 dark:hover:text-surface-0;
+}

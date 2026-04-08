@@ -1,0 +1,147 @@
+@reference '../../../../src/assets/styles/main.css';
+
+.quotes-table {
+  @apply mx-auto flex w-full max-w-7xl flex-col gap-6 p-4 md:p-6;
+}
+
+.quotes-table__hero {
+  @apply flex flex-col gap-6 rounded-3xl border border-surface-200 bg-surface-0 p-6 shadow-sm dark:border-surface-800 dark:bg-surface-900 lg:flex-row lg:items-end lg:justify-between;
+}
+
+.quotes-table__hero-copy {
+  @apply max-w-2xl space-y-2;
+}
+
+.quotes-table__eyebrow {
+  @apply text-xs font-medium uppercase tracking-[0.2em] text-surface-500;
+}
+
+.quotes-table__title {
+  @apply text-3xl font-semibold tracking-tight text-surface-900 dark:text-surface-0;
+}
+
+.quotes-table__subtitle {
+  @apply text-sm leading-6 text-surface-600 dark:text-surface-300;
+}
+
+.quotes-table__hero-actions {
+  @apply flex w-full flex-col gap-3 lg:w-auto lg:min-w-[24rem];
+}
+
+.quotes-table__search {
+  @apply flex items-center gap-3 rounded-2xl px-4 py-3;
+}
+
+.quotes-table__search-icon {
+  @apply text-surface-500;
+}
+
+.quotes-table__stats {
+  @apply grid gap-4 md:grid-cols-2 xl:grid-cols-4;
+}
+
+.quotes-table__stat-card,
+.quotes-table__table-card,
+.quotes-table__dialog-summary {
+  @apply rounded-3xl border border-surface-200 shadow-sm dark:border-surface-800;
+}
+
+.quotes-table__stat-label,
+.quotes-table__dialog-label {
+  @apply text-xs font-medium uppercase tracking-wide text-surface-500;
+}
+
+.quotes-table__stat-value {
+  @apply mt-3 text-3xl font-semibold tracking-tight text-surface-900 dark:text-surface-0;
+}
+
+.quotes-table__stat-meta,
+.quotes-table__entity-secondary,
+.quotes-table__quote-date,
+.quotes-table__approved-by {
+  @apply mt-1 text-sm text-surface-500 dark:text-surface-400;
+}
+
+.quotes-table__table-header {
+  @apply mb-5 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between;
+}
+
+.quotes-table__section-title {
+  @apply text-xl font-semibold text-surface-900 dark:text-surface-0;
+}
+
+.quotes-table__section-copy {
+  @apply mt-1 text-sm text-surface-600 dark:text-surface-300;
+}
+
+.quotes-table__table-controls {
+  @apply flex items-center justify-between gap-2 lg:items-end;
+}
+
+.quotes-table__page-note {
+  @apply text-sm text-surface-500;
+}
+
+.quotes-table__data-table,
+.quotes-table__items-table {
+  @apply text-sm;
+}
+
+.quotes-table__quote-id-wrap,
+.quotes-table__entity-cell {
+  @apply flex flex-col gap-1;
+}
+
+.quotes-table__quote-id,
+.quotes-table__entity-primary,
+.quotes-table__dialog-value {
+  @apply font-medium text-surface-900 dark:text-surface-0;
+}
+
+.quotes-table__count-pill {
+  @apply inline-flex min-w-9 items-center justify-center rounded-full bg-surface-100 px-2.5 py-1 text-xs font-medium text-surface-700 dark:bg-surface-800 dark:text-surface-200;
+}
+
+.quotes-table__dialog-layout {
+  @apply flex flex-col gap-4;
+}
+
+.quotes-table__dialog-grid {
+  @apply grid gap-4 md:grid-cols-2;
+}
+
+.quotes-table__pagination {
+  @apply flex items-center justify-between gap-4 rounded-2xl border border-surface-200 bg-surface-0 p-3 shadow-sm dark:border-surface-800 dark:bg-surface-900;
+}
+
+.quotes-table__pagination-info {
+  @apply flex items-center gap-2;
+}
+
+.quotes-table__client-info {
+  @apply flex items-center gap-3;
+}
+
+.quotes-table__avatar-fallback {
+  @apply flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary object-cover;
+}
+
+.quotes-table__status-indicator {
+  @apply flex items-center gap-2 text-sm;
+}
+
+.quotes-table__status-text {
+  @apply font-medium text-surface-700 dark:text-surface-200;
+}
+
+.quotes-table__actions {
+  @apply flex items-center gap-1;
+}
+
+.text-success {
+  @apply text-green-500;
+}
+
+.text-info {
+  @apply text-blue-500;
+}

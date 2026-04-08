@@ -1,0 +1,196 @@
+@reference '../../../src/assets/styles/main.css';
+
+.quotes-view {
+  @apply p-4;
+}
+
+.quotes-view__hero-card,
+.quotes-view__dialog-card {
+  @apply rounded-3xl border-0 shadow-none;
+}
+
+.quotes-view__hero-card {
+  @apply mb-4;
+}
+
+.quotes-view__hero-header,
+.quotes-view__hero-meta,
+.quotes-view__hero-stats,
+.quotes-view__filters-row,
+.quotes-view__filters-groups,
+.quotes-view__paginator-group,
+.quotes-view__actions-cell,
+.quotes-view__inline-meta,
+.quotes-view__dialog-title-row,
+.quotes-view__category-meta {
+  @apply flex items-center gap-2;
+}
+
+.quotes-view__hero-header,
+.quotes-view__filters-row,
+.quotes-view__manual-pagination,
+.quotes-view__category-header {
+  @apply justify-between;
+}
+
+.quotes-view__hero-header,
+.quotes-view__filters-row,
+.quotes-view__manual-pagination {
+  @apply gap-4;
+}
+
+.quotes-view__hero-title {
+  @apply text-2xl font-semibold text-primary;
+}
+
+.quotes-view__hero-badge,
+.quotes-view__id-badge {
+  @apply inline-block rounded bg-primary px-2 py-1 text-xs font-bold text-primary-contrast;
+}
+
+.quotes-view__hero-page,
+.quotes-view__paginator-label,
+.quotes-view__category-count,
+.quotes-view__category-subtotal,
+.quotes-view__detail-label {
+  @apply text-sm text-surface-600 dark:text-surface-400;
+}
+
+.quotes-view__add-button {
+  @apply bg-primary text-primary-contrast hover:bg-primary-700;
+}
+
+.quotes-view__filters-card {
+  @apply mb-6 rounded-3xl bg-white p-4 shadow-none dark:bg-surface-800;
+}
+
+.quotes-view__filters-title {
+  @apply mb-4 flex items-center gap-2 text-lg font-medium text-primary;
+}
+
+.quotes-view__filters-icon {
+  @apply mr-2;
+}
+
+.quotes-view__filter-dropdown-wrap {
+  @apply relative;
+}
+
+.quotes-view__filter-trigger {
+  @apply flex items-center gap-2 rounded-lg px-3 py-2 transition-colors hover:bg-surface-100 dark:hover:bg-surface-700;
+}
+
+.quotes-view__filter-label {
+  @apply text-sm font-medium text-surface-700 dark:text-surface-300;
+}
+
+.quotes-view__filter-icon,
+.quotes-view__inline-icon {
+  @apply text-primary;
+}
+
+.quotes-view__filter-popover {
+  @apply absolute top-full left-0 z-50 mt-2 min-w-48 rounded-xl border border-surface-200 bg-white p-3 shadow-lg dark:border-surface-700 dark:bg-surface-800;
+}
+
+.quotes-view__filter-select,
+.quotes-view__rows-select {
+  @apply w-full;
+}
+
+.quotes-view__search-wrap {
+  @apply flex items-center gap-2;
+}
+
+.quotes-view__search-input {
+  @apply w-64 rounded-2xl border-0 bg-transparent focus:ring-1 focus:ring-primary/30;
+}
+
+.quotes-view__table-card {
+  @apply rounded-3xl border border-surface-200 p-4 dark:border-surface-800;
+}
+
+.quotes-view__table {
+  @apply whitespace-nowrap;
+}
+
+.quotes-view__action-button {
+  @apply transition-colors duration-150;
+}
+
+.quotes-view__action-button--view {
+  @apply text-primary hover:bg-primary/10;
+}
+
+.quotes-view__action-button--edit {
+  @apply text-amber-500 hover:bg-amber-500/10;
+}
+
+.quotes-view__action-button--delete {
+  @apply text-red-500 hover:bg-red-500/10;
+}
+
+.quotes-view__date-cell {
+  @apply flex flex-col;
+}
+
+.quotes-view__date-main,
+.quotes-view__client-name,
+.quotes-view__detail-strong {
+  @apply font-medium;
+}
+
+.quotes-view__date-sub,
+.quotes-view__empty {
+  @apply text-xs text-surface-500;
+}
+
+.quotes-view__price-value {
+  @apply font-bold text-primary;
+}
+
+.quotes-view__approved-icon,
+.quotes-view__subtotal-value {
+  @apply text-green-500;
+}
+
+.quotes-view__manual-pagination {
+  @apply mt-4 flex items-center;
+}
+
+.quotes-view__dialog {
+  @apply rounded-3xl;
+}
+
+.quotes-view__dialog-stack,
+.quotes-view__category-block {
+  @apply space-y-6;
+}
+
+.quotes-view__details-grid {
+  @apply grid grid-cols-2 gap-4 md:grid-cols-4;
+}
+
+.quotes-view__status-detail {
+  @apply flex flex-col;
+}
+
+.quotes-view__status-detail > * {
+  @apply w-fit;
+}
+
+.quotes-view__category-header {
+  @apply flex items-center border-b border-surface-200 pb-2 dark:border-surface-700;
+}
+
+.quotes-view__table-overflow {
+  @apply overflow-x-auto;
+}
+
+.quotes-view__nested-table {
+  @apply min-w-full;
+}
+
+.quotes-view__confirm-body {
+  @apply py-4;
+}

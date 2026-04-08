@@ -1,0 +1,13 @@
+@reference '@/assets/styles/main.css';
+
+.primary-section {
+  @apply flex h-svh bg-surface-50 dark:bg-surface-950;
+}
+
+.scroll-panel {
+  @apply h-screen w-full overflow-hidden py-6 pr-4;
+}
+
+.container-div {
+  @apply mx-auto my-0 flex w-full max-w-7xl flex-col gap-6;
+}

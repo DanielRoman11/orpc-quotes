@@ -67,36 +67,36 @@
 
 ## Traceability
 
-| Requirement | Phase    | Status  |
-| ----------- | -------- | ------- |
-| ACCESS-01   | Unmapped | Pending |
-| ATTM-01     | Unmapped | Pending |
-| ATTM-02     | Unmapped | Pending |
-| ATTM-03     | Unmapped | Pending |
-| ATTM-04     | Unmapped | Pending |
-| ATTM-05     | Unmapped | Pending |
-| ATTM-06     | Unmapped | Pending |
-| ATTM-07     | Unmapped | Pending |
-| ATTM-08     | Unmapped | Pending |
-| UPLD-01     | Unmapped | Pending |
-| UPLD-02     | Unmapped | Pending |
-| UPLD-03     | Unmapped | Pending |
-| UPLD-04     | Unmapped | Pending |
-| UPLD-05     | Unmapped | Pending |
-| LINK-01     | Unmapped | Pending |
-| LINK-02     | Unmapped | Pending |
-| READ-01     | Unmapped | Pending |
-| READ-02     | Unmapped | Pending |
-| ACTN-01     | Unmapped | Pending |
-| ACTN-02     | Unmapped | Pending |
-| ACTN-03     | Unmapped | Pending |
-| ACTN-04     | Unmapped | Pending |
+| Requirement | Phase   | Status  |
+| ----------- | ------- | ------- |
+| ACCESS-01   | Phase 2 | Pending |
+| ATTM-01     | Phase 1 | Pending |
+| ATTM-02     | Phase 1 | Pending |
+| ATTM-03     | Phase 1 | Pending |
+| ATTM-04     | Phase 3 | Pending |
+| ATTM-05     | Phase 3 | Pending |
+| ATTM-06     | Phase 1 | Pending |
+| ATTM-07     | Phase 2 | Pending |
+| ATTM-08     | Phase 4 | Pending |
+| UPLD-01     | Phase 2 | Pending |
+| UPLD-02     | Phase 2 | Pending |
+| UPLD-03     | Phase 2 | Pending |
+| UPLD-04     | Phase 2 | Pending |
+| UPLD-05     | Phase 4 | Pending |
+| LINK-01     | Phase 3 | Pending |
+| LINK-02     | Phase 2 | Pending |
+| READ-01     | Phase 1 | Pending |
+| READ-02     | Phase 1 | Pending |
+| ACTN-01     | Phase 3 | Pending |
+| ACTN-02     | Phase 3 | Pending |
+| ACTN-03     | Phase 4 | Pending |
+| ACTN-04     | Phase 3 | Pending |
 
 **Coverage:**
 
 - v1 requirements: 22 total
-- Mapped to phases: 0
-- Unmapped: 22 ⚠️
+- Mapped to phases: 22
+- Unmapped: 0 ✓
 
 ---
 

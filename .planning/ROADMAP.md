@@ -31,8 +31,6 @@ Decimal phases appear between their surrounding integers in numeric order.
 2. Each returned attachment record has one centralized shape that can represent either an uploaded file or a manual link.
 3. Each returned attachment exposes a category string and flexible metadata without returning file bytes through the API.
 
-**Plans**: TBD
-
 ### Phase 2: Drive Upload & Attachment Persistence
 
 **Goal**: Internal staff can use guarded backend attachment endpoints that validate uploads, store files in Google Drive, and persist Drive-backed attachment records.
@@ -45,7 +43,12 @@ Decimal phases appear between their surrounding integers in numeric order.
 3. After a successful upload, the saved attachment record keeps the Drive link and Drive descriptor metadata instead of file bytes.
 4. The API can also persist a manual link attachment record with the provided link and metadata for a quote.
 
-**Plans**: TBD
+**Plans**: 2 plans
+
+Plans:
+
+- [ ] 02-01-PLAN.md — Define the attachment contract surface and Drive credential config so the upload flow has typed inputs and secrets (Phase 2 plan 1).
+- [ ] 02-02-PLAN.md — Implement the Drive upload helper plus QuoteService/QuoteController wiring to persist attachment metadata (Phase 2 plan 2).
 
 ### Phase 3: Quote Attachment Workflow UI
 
@@ -59,8 +62,14 @@ Decimal phases appear between their surrounding integers in numeric order.
 3. The quote interface shows upload lifecycle states for uploading, saved, and failed attachments.
 4. Staff can open an attachment from the quote workflow and copy its stored link without leaving the workflow confused about the current state.
 
-**Plans**: TBD
+**Plans**: 3 plans
 **UI hint**: yes
+
+Plans:
+
+- [ ] 03-01-PLAN.md — Define the attachment workflow contracts and composable so the dialog can load quote detail plus submit upload/manual-link states without frontend-only models.
+- [ ] 03-02-PLAN.md — Build the polished attachment cards and hidden stepper UI for saved records, category presets, custom categories, and lifecycle feedback.
+- [ ] 03-03-PLAN.md — Wire the new attachment components into the existing quote view dialog and finish with a human visual verification checkpoint.
 
 ### Phase 4: Detach Safety & Rollout Hardening
 

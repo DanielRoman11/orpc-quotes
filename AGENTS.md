@@ -62,6 +62,7 @@
 - Verify cross-stack changes with `bun run check-types` at the repo root; add package-local checks if you touched only one side.
 
 <!-- GSD:project-start source:PROJECT.md -->
+
 ## Project
 
 **oRPC Quotes Attachment Centralization**
@@ -79,21 +80,27 @@ This is an existing quotes management monorepo with a NestJS API, shared oRPC co
 <!-- GSD:project-end -->
 
 <!-- GSD:stack-start source:codebase/STACK.md -->
+
 ## Technology Stack
 
 ## Languages
+
 - TypeScript - primary language across the monorepo root in `package.json`, the Nest backend in `apps/api/package.json`, the Vue frontend in `apps/webVue/package.json`, and the shared contract package in `packages/contract/package.json`.
 - Vue Single-File Components - UI layer in `apps/webVue/src/**/*.vue`, compiled through Vite and `vue-tsc` from `apps/webVue/package.json`.
 - CSS - frontend styling entrypoint in `apps/webVue/src/assets/styles/main.css`, with Tailwind integration configured in `apps/webVue/vite.config.ts`.
 - JSON config - workspace and tool configuration in `package.json`, `turbo.json`, `apps/api/nest-cli.json`, `apps/api/tsconfig.json`, `apps/webVue/tsconfig.app.json`, and `packages/contract/tsconfig.json`.
+
 ## Runtime
+
 - Bun 1.3.9 is the workspace package manager from `package.json`.
 - Node.js >=18 is required at the root per `package.json`.
 - `apps/webVue/package.json` raises the frontend engine requirement to `^20.19.0 || >=22.12.0`.
 - The backend runs on Node with NestJS and Fastify in `apps/api/src/main.ts`.
 - Bun 1.3.9 - workspace package manager declared in `package.json`.
 - Lockfile: present as `bun.lock`.
+
 ## Frameworks
+
 - NestJS 11 - backend application framework in `apps/api/package.json`, bootstrapped from `apps/api/src/main.ts` and wired in `apps/api/src/app.module.ts`.
 - Fastify adapter for NestJS - HTTP server runtime in `apps/api/src/main.ts` via `@nestjs/platform-fastify`.
 - Vue 3.5 - frontend application framework in `apps/webVue/package.json`, mounted in `apps/webVue/src/main.ts`.
@@ -110,7 +117,9 @@ This is an existing quotes management monorepo with a NestJS API, shared oRPC co
 - TypeORM 0.3 - backend ORM configured in `apps/api/src/app.module.ts`.
 - Prettier 3 - formatting from `package.json`, `apps/api/package.json`, `apps/webVue/package.json`, and shared config in `packages/prettier-config/index.json`.
 - ESLint 9 - linting shared through `packages/eslint-config/package.json` and consumed by `apps/api/package.json` and `apps/webVue/package.json`.
+
 ## Key Dependencies
+
 - `@repo/contract` - shared API contract package exported directly from `packages/contract/src/index.ts`, consumed by both `apps/api` and `apps/webVue`.
 - `@orpc/nest`, `@orpc/openapi`, `@orpc/server`, `@orpc/zod` - backend contract implementation and OpenAPI generation in `apps/api/package.json`, used in `apps/api/src/app.module.ts` and `apps/api/src/main.ts`.
 - `@orpc/client`, `@orpc/openapi-client`, `@orpc/vue-query`, `@tanstack/vue-query` - frontend typed API client stack in `apps/webVue/package.json`, instantiated in `apps/webVue/src/lib/orpc.ts` and installed in `apps/webVue/src/main.ts`.
@@ -122,7 +131,9 @@ This is an existing quotes management monorepo with a NestJS API, shared oRPC co
 - `primevue`, `primeicons`, `@primeuix/themes` - UI component system in `apps/webVue/package.json`, configured in `apps/webVue/src/plugins/primevue.ts` and installed from `apps/webVue/src/main.ts`.
 - `tailwindcss`, `@tailwindcss/vite`, `tailwindcss-primeui` - frontend styling pipeline in `apps/webVue/package.json` and `apps/webVue/vite.config.ts`.
 - `bignumber.js` - numeric calculations in both backend and frontend from `apps/api/package.json` and `apps/webVue/package.json`.
+
 ## Configuration
+
 - Backend environment variables are loaded by `ConfigModule.forRoot` in `apps/api/src/app.module.ts` using the file order `.env.development.local`, `.env.development`, `.env`, `.env.test`.
 - Backend variables validated in `apps/api/src/app.module.ts`: `NODE_ENV`, `PORT`, `DATABASE_URL`, `BREVO_KEY`, `BREVO_SENDER_NAME`, `BREVO_SENDER_EMAIL`, `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, `GOOGLE_OAUTH_REDIRECT_URI`, `AUTH_TOKEN_SECRET`, and `AUTH_ALLOWED_DOMAIN`.
 - Frontend runtime API base URL is `VITE_API_URL`, used in `apps/webVue/src/lib/orpc.ts`, `apps/webVue/src/lib/http.ts`, and `apps/webVue/src/stores/auth.ts`.
@@ -132,7 +143,9 @@ This is an existing quotes management monorepo with a NestJS API, shared oRPC co
 - Frontend compile and alias settings live in `apps/webVue/tsconfig.app.json`, `apps/webVue/tsconfig.json`, and `apps/webVue/vite.config.ts`.
 - Shared contract compile settings live in `packages/contract/tsconfig.json`.
 - Shared formatting rules live in `packages/prettier-config/index.json`.
+
 ## Platform Requirements
+
 - Bun workspaces are required by `package.json` and the workspace layout in `package.json`.
 - Node.js must satisfy the root and app engine ranges in `package.json` and `apps/webVue/package.json`.
 - A PostgreSQL database connection is required through `DATABASE_URL` in `apps/api/src/app.module.ts`.
@@ -144,9 +157,11 @@ This is an existing quotes management monorepo with a NestJS API, shared oRPC co
 <!-- GSD:stack-end -->
 
 <!-- GSD:conventions-start source:CONVENTIONS.md -->
+
 ## Conventions
 
 ## Naming Patterns
+
 - Use kebab-case for backend TypeScript files in `apps/api/src`, including DTOs such as `apps/api/src/quote/dto/create-quote.dto.ts`, `apps/api/src/quote/dto/find-all-quotes.input.ts`, and services/controllers like `apps/api/src/client/client.service.ts`.
 - Use PascalCase for Vue single-file components in `apps/webVue/src`, such as `apps/webVue/src/views/quotes/components/CreateQuoteView.vue`, `apps/webVue/src/views/quotes/components/QuotesTableView.vue`, and `apps/webVue/src/views/auth/LoginView.vue`.
 - Use lower-case feature folders for domain grouping: `apps/api/src/quote`, `apps/api/src/auth`, `apps/webVue/src/views/quotes`, and `packages/contract/src/quote`.
@@ -158,7 +173,9 @@ This is an existing quotes management monorepo with a NestJS API, shared oRPC co
 - Use singular names for entity/repository pairs in Nest services: `quoteRepo` in `apps/api/src/quote/quote.service.ts` and `clientRepo` in `apps/api/src/client/client.service.ts`.
 - Use PascalCase for classes, interfaces, and exported types: `CreateQuoteDto` in `apps/api/src/quote/dto/create-quote.dto.ts`, `PaginationResult` in `apps/api/src/utils/common.ts`, `AuthSession` in `packages/contract/src/auth/schemas/index.ts`, and `QuoteListOutput` in `apps/webVue/src/views/quotes/composables/useQuotes.ts`.
 - Use `type` aliases for frontend composition helpers and ORPC inference output: `QuoteClientInput`, `ClientInputs`, and `EditableQuoteResponse` in `apps/webVue/src/views/quotes/composables/useQuotes.ts`.
+
 ## Code Style
+
 - Use Prettier via the shared config in `packages/prettier-config/index.json`.
 - Current enforced settings from `packages/prettier-config/index.json`: no semicolons, single quotes, `printWidth: 100`, `trailingComma: 'all'`, and `tabWidth: 2`.
 - Both app-level Prettier configs point to the shared package: `apps/api/.prettierrc` and `apps/webVue/.prettierrc`.
@@ -168,30 +185,40 @@ This is an existing quotes management monorepo with a NestJS API, shared oRPC co
 - The shared config disables strict TypeScript rules like `@typescript-eslint/no-explicit-any` and explicit return type requirements in `packages/eslint-config/base.mjs`.
 - Backend adds only one local override: warn on `console` in `apps/api/eslint.config.mjs`.
 - Vue config turns off `vue/multi-word-component-names` in `packages/eslint-config/vue.mjs`.
+
 ## Import Organization
+
 - Use `@/*` for app-local imports in both apps: defined in `apps/api/tsconfig.json` and `apps/webVue/tsconfig.app.json`.
 - Use `@repo/contract` for shared API types/contracts across `apps/api/src/main.ts`, `apps/api/src/auth/auth.service.ts`, `apps/webVue/src/lib/orpc.ts`, and `apps/webVue/src/views/quotes/composables/useQuotes.ts`.
 - `packages/contract` uses relative imports with explicit `.ts` extensions, such as `packages/contract/src/index.ts` and `packages/contract/src/quote/routes/contracts.ts`.
+
 ## Error Handling
+
 - In backend services, prefer domain-specific exceptions instead of silent failures. Current pattern is `ORPCError` for API-visible failures in `apps/api/src/client/client.service.ts`, `apps/api/src/auth/auth.guard.ts`, and `apps/api/src/auth/auth.service.ts`.
 - Use the tuple helpers `to()` and `safe()` from `apps/api/src/utils/common.ts` to avoid repeated `try/catch` blocks around repository and parsing calls.
 - For missing HTTP auth state, throw early with a specific message, as in `extractBearerToken()` inside `apps/api/src/auth/auth.guard.ts`.
 - Backend also still mixes Nest exceptions and generic `Error` throws in `apps/api/src/quote/quote.service.ts`; when editing that service, preserve the externally visible message format and prefer existing `ORPCError` branches over introducing ad hoc return values.
 - Frontend network helpers throw on non-OK responses in `apps/webVue/src/lib/http.ts`, and callers convert unknown errors into toast text with `getErrorMessage()` in `apps/webVue/src/views/quotes/composables/useQuotes.ts`.
 - Frontend components/composables usually log the raw error and keep UI responsive rather than rethrowing, as in `apps/webVue/src/stores/auth.ts`, `apps/webVue/src/views/quotes/composables/useQuotes.ts`, and `apps/webVue/src/views/quotes/components/QuotesTableView.vue`.
+
 ## Logging
+
 - Backend app bootstrap installs Pino through `LoggerModule.forRoot()` in `apps/api/src/app.module.ts` and `app.useLogger(app.get(Logger))` in `apps/api/src/main.ts`.
 - Nest controllers may allocate `Logger` instances, as in `apps/api/src/quote/quote.controller.ts`, although current handlers mostly delegate without explicit log calls.
 - Frontend uses `console.error(...)` for recoverable UI/network failures in `apps/webVue/src/stores/auth.ts`, `apps/webVue/src/views/quotes/composables/useQuotes.ts`, and `apps/webVue/src/views/quotes/components/QuotesTableView.vue`.
 - Avoid adding new `console.log(...)` calls; one debug log still exists in `apps/webVue/src/views/quotes/composables/useQuotes.ts`.
+
 ## Comments
+
 - Keep comments sparse and practical.
 - Use inline comments to explain non-obvious intent, such as cache behavior in `apps/webVue/src/stores/auth.ts`, async placeholder notes in `apps/webVue/src/views/quotes/composables/useQuotes.ts`, and fallback lookup behavior in `apps/api/src/user/user.service.ts`.
 - Use grouping comments in large Vue `<script setup>` destructures to document UI sections, as seen in `apps/webVue/src/views/quotes/components/CreateQuoteView.vue`.
 - Use JSDoc selectively for shared helpers, not for most application code.
 - Current examples are in `apps/api/src/utils/common.ts` and `apps/api/src/mail/mail.service.ts`.
 - Do not expect consistent documentation coverage on services, controllers, or composables.
+
 ## Function Design
+
 - Small Nest services like `apps/api/src/client/client.service.ts` keep one method per CRUD action.
 - Frontend composables may be large and stateful; `apps/webVue/src/views/quotes/composables/useQuotes.ts` centralizes normalization, queries, mutations, validation, and UI state in one module.
 - Use typed DTO/classes on the backend (`CreateQuoteDto`, `UpdateClientDto`) and inferred contract types on the frontend (`CreateQuoteInput`, `UpdateQuoteInput`).
@@ -200,13 +227,17 @@ This is an existing quotes management monorepo with a NestJS API, shared oRPC co
 - Backend service methods usually return ORM results directly (`Quote`, `Client`, `UpdateResult`, `DeleteResult`) rather than wrapper objects; see `apps/api/src/client/client.service.ts` and `apps/api/src/quote/quote.service.ts`.
 - Shared pagination helpers return structured objects with `data`, `total`, `page`, `limit`, and booleans from `apps/api/src/utils/common.ts`.
 - Vue composables return a flat object of refs, computed state, and handlers for template consumption, as in the return blocks of `apps/webVue/src/views/quotes/composables/useQuotes.ts`.
+
 ## Module Design
+
 - Nest backend favors one class per file with named exports, such as `QuoteService`, `AuthGuard`, and `CreateQuoteDto` in `apps/api/src/**`.
 - Frontend utilities/composables export named helpers or one default composable plus named secondary composables, as in `apps/webVue/src/views/quotes/composables/useQuotes.ts`.
 - Contract package exports constants and types from per-feature `index.ts` files, then re-exports them from `packages/contract/src/index.ts`.
 - Use barrel files in `packages/contract/src/*/index.ts` and `apps/api/src/mail/index.ts`.
 - App code outside those areas imports concrete files directly instead of creating broad barrels.
+
 ## Repository-Specific Guidance
+
 - Follow app-level formatting rules (no semicolons, single quotes) in `apps/api/src/**` and `apps/webVue/src/**`.
 - Preserve the current contract package style when editing `packages/contract/src/**`; those files currently use double quotes and semicolons in `packages/contract/src/index.ts` and `packages/contract/src/quote/routes/contracts.ts`.
 - For cross-stack API changes, type the contract first in `packages/contract/src/**`, then update Nest handlers in `apps/api/src/**`, then update Vue consumers in `apps/webVue/src/**`.
@@ -214,13 +245,17 @@ This is an existing quotes management monorepo with a NestJS API, shared oRPC co
 <!-- GSD:conventions-end -->
 
 <!-- GSD:architecture-start source:ARCHITECTURE.md -->
+
 ## Architecture
 
 ## Pattern Overview
+
 - Keep shared API shape definitions in `packages/contract/src`, then consume them from both `apps/api/src` and `apps/webVue/src`.
 - Organize backend business logic by domain module under `apps/api/src/{auth,client,order,product,quote,user}` with Nest controllers, services, DTOs, and TypeORM entities.
 - Organize frontend by application shell plus feature-first view folders under `apps/webVue/src/views`, with shared transport code in `apps/webVue/src/lib` and global state in `apps/webVue/src/stores`.
+
 ## Layers
+
 - Purpose: Define the repo-level build graph and workspace boundaries.
 - Location: `package.json`, `turbo.json`, `apps/`, `packages/`.
 - Contains: Bun workspace config, Turborepo tasks, app packages, shared packages.
@@ -261,12 +296,16 @@ This is an existing quotes management monorepo with a NestJS API, shared oRPC co
 - Contains: Vue views, feature components, CSS files, composables like `useQuotes` and `useStats`.
 - Depends on: Router, shared lib helpers, stores, and API calls.
 - Used by: Route records in `apps/webVue/src/router/index.ts` and `router-view` in `apps/webVue/src/App.vue`.
+
 ## Data Flow
+
 - Server state is primarily handled with Vue Query in `apps/webVue/src/main.ts` and feature composables such as `apps/webVue/src/views/quotes/composables/useQuotes.ts`.
 - Session-like client state is handled in `apps/webVue/src/stores/auth.ts` with module-level refs and browser storage.
 - Layout/UI state is isolated in `apps/webVue/src/stores/layout.ts`.
 - Persistent backend state is managed with TypeORM entities and repositories in `apps/api/src/*/entities/*.entity.ts` and services.
+
 ## Key Abstractions
+
 - Purpose: Centralize the app-wide API surface.
 - Examples: `packages/contract/src/index.ts`, `packages/contract/src/quote/index.ts`, `packages/contract/src/auth/index.ts`.
 - Pattern: Compose feature routers into one exported `contract` object, then reuse it in both apps.
@@ -285,7 +324,9 @@ This is an existing quotes management monorepo with a NestJS API, shared oRPC co
 - Purpose: Support both typed oRPC access and direct HTTP access.
 - Examples: `apps/webVue/src/lib/orpc.ts` and `apps/webVue/src/lib/http.ts`.
 - Pattern: Use `client.user.image(...)` from oRPC where adopted, but still call `requestJson('/quote?...')` and raw `fetch` for several feature paths.
+
 ## Entry Points
+
 - Location: `apps/api/src/main.ts`
 - Triggers: `bun --cwd apps/api run dev`, `bun --cwd apps/api run build`, and production start for the API package.
 - Responsibilities: Create the Fastify-backed Nest app, register validation, logging, CORS, and serve API reference docs generated from the shared contract.
@@ -304,36 +345,47 @@ This is an existing quotes management monorepo with a NestJS API, shared oRPC co
 - Location: `packages/contract/src/index.ts`
 - Triggers: Imported by both `apps/api/src/main.ts` and `apps/webVue/src/lib/orpc.ts`.
 - Responsibilities: Export shared schemas and the root contract router that drives API route generation and typed clients.
+
 ## Error Handling
+
 - Throw `ORPCError` from backend services and guards for request-facing failures, as seen in `apps/api/src/auth/auth.guard.ts`, `apps/api/src/client/client.service.ts`, and `apps/api/src/quote/quote.service.ts`.
 - Use `ValidationPipe` in `apps/api/src/main.ts` plus Zod contract schemas in `packages/contract/src/*/routes/contracts.ts` for request validation.
 - Wrap repository calls with helper functions from `apps/api/src/utils/common.ts` such as `to(...)` and `safe(...)` to normalize error capture.
 - Convert fetch failures to thrown JSON payloads in `apps/webVue/src/lib/http.ts`, then normalize them with helpers like `getErrorMessage(...)` in `apps/webVue/src/views/quotes/composables/useQuotes.ts`.
+
 ## Cross-Cutting Concerns
+
 <!-- GSD:architecture-end -->
 
 <!-- GSD:skills-start source:skills/ -->
+
 ## Project Skills
 
 No project skills found. Add skills to any of: `.claude/skills/`, `.agents/skills/`, `.cursor/skills/`, or `.github/skills/` with a `SKILL.md` index file.
+
 <!-- GSD:skills-end -->
 
 <!-- GSD:workflow-start source:GSD defaults -->
+
 ## GSD Workflow Enforcement
 
 Before using Edit, Write, or other file-changing tools, start work through a GSD command so planning artifacts and execution context stay in sync.
 
 Use these entry points:
+
 - `/gsd-quick` for small fixes, doc updates, and ad-hoc tasks
 - `/gsd-debug` for investigation and bug fixing
 - `/gsd-execute-phase` for planned phase work
 
 Do not make direct repo edits outside a GSD workflow unless the user explicitly asks to bypass it.
+
 <!-- GSD:workflow-end -->
 
 <!-- GSD:profile-start -->
+
 ## Developer Profile
 
 > Profile not yet configured. Run `/gsd-profile-user` to generate your developer profile.
 > This section is managed by `generate-claude-profile` -- do not edit manually.
+
 <!-- GSD:profile-end -->

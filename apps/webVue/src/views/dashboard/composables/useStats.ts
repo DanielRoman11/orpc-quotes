@@ -1,69 +1,69 @@
-import { requestJson } from "@/lib/http";
-import BigNumber from "bignumber.js";
-import * as Chartjs from "chart.js";
-import { computed, onMounted, ref } from "vue";
+import { requestJson } from '@/lib/http'
+import BigNumber from 'bignumber.js'
+import * as Chartjs from 'chart.js'
+import { computed, onMounted, ref } from 'vue'
 
-type QuoteCurrency = "COP" | "USD" | "EUR";
+type QuoteCurrency = 'COP' | 'USD' | 'EUR'
 
 type QuoteSummary = {
-  id: string;
-  createdAt: string;
-  currency: QuoteCurrency;
-  totalPrice: number | string;
-  order?: unknown;
-};
+  id: string
+  createdAt: string
+  currency: QuoteCurrency
+  totalPrice: number | string
+  order?: unknown
+}
 
 type QuotesResponse = {
-  data: QuoteSummary[];
-};
+  data: QuoteSummary[]
+}
 
 type StatsSnapshot = {
-  totalquotes: number;
-  totalorders: number;
-  revenue: number;
-  success: number;
-  quotedusd: number;
-  quotedeur: number;
-  quotedcop: number;
-};
+  totalquotes: number
+  totalorders: number
+  revenue: number
+  success: number
+  quotedusd: number
+  quotedeur: number
+  quotedcop: number
+}
 
 type StatCard = {
-  title: string;
-  icon: string;
+  title: string
+  icon: string
   value: {
-    current: number | string;
-    last: number | string;
-  };
-  subtitle: string;
-};
+    current: number | string
+    last: number | string
+  }
+  subtitle: string
+}
 
 type ChartModel = {
-  type: "line" | "bar";
+  type: 'line' | 'bar'
   data: {
-    labels: string[];
+    labels: string[]
     datasets: Array<{
-      label: string;
-      data: number[];
-      backgroundColor: string;
-      borderColor?: string;
-      fill: boolean;
-      tension?: number;
-    }>;
-  };
+      label: string
+      data: number[]
+      backgroundColor: string
+      borderColor?: string
+      fill: boolean
+      tension?: number
+    }>
+  }
   options: {
-    responsive: boolean;
+    responsive: boolean
     plugins: {
       title: {
-        display: boolean;
-        text: string;
-      };
+        display: boolean
+        text: string
+      }
       legend: {
-        display: boolean;
-        position: "top";
-      };
-    };
-  };
-};
+        display: boolean
+        position: 'top'
+      }
+    }
+  }
+}
 
 const emptyStatsSnapshot = (): StatsSnapshot => ({
   totalquotes: 0,
@@ -73,47 +73,47 @@ const emptyStatsSnapshot = (): StatsSnapshot => ({
   quotedusd: 0,
   quotedeur: 0,
   quotedcop: 0,
-});
+})
 
 function toNumber(value: number | string | null | undefined) {
-  if (value === null || value === undefined || value === "") return 0;
+  if (value === null || value === undefined || value === '') return 0
 
-  const parsed = Number(value);
-  return Number.isFinite(parsed) ? parsed : 0;
+  const parsed = Number(value)
+  return Number.isFinite(parsed) ? parsed : 0
 }
 
 function isSameMonth(date: Date, reference: Date) {
   return (
     date.getUTCFullYear() === reference.getUTCFullYear() &&
     date.getUTCMonth() === reference.getUTCMonth()
-  );
+  )
 }
 
 function aggregateQuotes(quotes: QuoteSummary[]): StatsSnapshot {
-  if (quotes.length === 0) return emptyStatsSnapshot();
+  if (quotes.length === 0) return emptyStatsSnapshot()
 
   const aggregated = quotes.reduce<StatsSnapshot>((acc, quote) => {
-    const totalPrice = toNumber(quote.totalPrice);
+    const totalPrice = toNumber(quote.totalPrice)
 
-    acc.totalquotes += 1;
-    if (quote.order) acc.totalorders += 1;
-    acc.revenue += totalPrice;
+    acc.totalquotes += 1
+    if (quote.order) acc.totalorders += 1
+    acc.revenue += totalPrice
 
     switch (quote.currency) {
-      case "USD":
-        acc.quotedusd += totalPrice;
-        break;
-      case "EUR":
-        acc.quotedeur += totalPrice;
-        break;
-      case "COP":
+      case 'USD':
+        acc.quotedusd += totalPrice
+        break
+      case 'EUR':
+        acc.quotedeur += totalPrice
+        break
+      case 'COP':
       default:
-        acc.quotedcop += totalPrice;
-        break;
+        acc.quotedcop += totalPrice
+        break
     }
 
-    return acc;
-  }, emptyStatsSnapshot());
+    return acc
+  }, emptyStatsSnapshot())
 
   aggregated.success = aggregated.totalquotes
     ? Number(
@@ -122,33 +122,33 @@ function aggregateQuotes(quotes: QuoteSummary[]): StatsSnapshot {
           .times(100)
           .toFixed(2),
       )
-    : 0;
+    : 0
 
-  return aggregated;
+  return aggregated
 }
 
 function buildQuotesChart(stats: StatCard[]): ChartModel {
-  const totalQuotes = stats[0]?.value;
-  const totalOrders = stats[1]?.value;
+  const totalQuotes = stats[0]?.value
+  const totalOrders = stats[1]?.value
 
   return {
-    type: "line",
+    type: 'line',
     data: {
-      labels: ["Last Month", "Current Month"],
+      labels: ['Last Month', 'Current Month'],
       datasets: [
         {
-          label: "Total Quotes",
+          label: 'Total Quotes',
           data: [toNumber(totalQuotes?.last), toNumber(totalQuotes?.current)],
-          backgroundColor: "rgba(255, 206, 86, 0.4)",
-          borderColor: "#FFCE56",
+          backgroundColor: 'rgba(255, 206, 86, 0.4)',
+          borderColor: '#FFCE56',
           fill: true,
           tension: 0.4,
         },
         {
-          label: "Total Orders",
+          label: 'Total Orders',
           data: [toNumber(totalOrders?.last), toNumber(totalOrders?.current)],
-          backgroundColor: "rgba(54, 162, 235, 0.4)",
-          borderColor: "#36A2EB",
+          backgroundColor: 'rgba(54, 162, 235, 0.4)',
+          borderColor: '#36A2EB',
           fill: true,
           tension: 0.4,
         },
@@ -159,15 +159,15 @@ function buildQuotesChart(stats: StatCard[]): ChartModel {
       plugins: {
         title: {
           display: true,
-          text: "Quotes with Orders",
+          text: 'Quotes with Orders',
         },
         legend: {
           display: true,
-          position: "top",
+          position: 'top',
         },
       },
     },
-  };
+  }
 }
 
 function buildCurrencyChart(
@@ -175,33 +175,33 @@ function buildCurrencyChart(
   lastMonthStats: StatsSnapshot,
 ): ChartModel {
   return {
-    type: "bar",
+    type: 'bar',
     data: {
-      labels: ["Last Month", "Current Month"],
+      labels: ['Last Month', 'Current Month'],
       datasets: [
         {
-          label: "USD",
+          label: 'USD',
           data: [
             Number(BigNumber(lastMonthStats.quotedusd).times(4400).toFixed(2)),
             Number(BigNumber(currentStats.quotedusd).times(4400).toFixed(2)),
           ],
-          backgroundColor: "#36A2EB",
+          backgroundColor: '#36A2EB',
           fill: false,
         },
         {
-          label: "EUR",
+          label: 'EUR',
           data: [
             Number(BigNumber(lastMonthStats.quotedeur).times(4500).toFixed(2)),
             Number(BigNumber(currentStats.quotedeur).times(4500).toFixed(2)),
           ],
-          backgroundColor: "#FFCE56",
+          backgroundColor: '#FFCE56',
           fill: false,
         },
         {
-          label: "COP",
+          label: 'COP',
           data: [lastMonthStats.quotedcop, currentStats.quotedcop],
-          backgroundColor: "#4BC0C0",
-          borderColor: "#4BC0C0",
+          backgroundColor: '#4BC0C0',
+          borderColor: '#4BC0C0',
           fill: false,
         },
       ],
@@ -211,144 +211,125 @@ function buildCurrencyChart(
       plugins: {
         title: {
           display: true,
-          text: "Currency Trend in COP",
+          text: 'Currency Trend in COP',
         },
         legend: {
           display: true,
-          position: "top",
+          position: 'top',
         },
       },
     },
-  };
+  }
 }
 
-Chartjs.Chart.register(Chartjs.Title, Chartjs.Legend, Chartjs.Tooltip);
+Chartjs.Chart.register(Chartjs.Title, Chartjs.Legend, Chartjs.Tooltip)
 
 export default function useStats() {
-  const quotes = ref<QuoteSummary[]>([]);
-  const quotesData = ref<ChartModel>(buildQuotesChart([]));
+  const quotes = ref<QuoteSummary[]>([])
+  const quotesData = ref<ChartModel>(buildQuotesChart([]))
   const currencyData = ref<ChartModel>(
     buildCurrencyChart(emptyStatsSnapshot(), emptyStatsSnapshot()),
-  );
+  )
 
   async function fetchStats() {
     try {
       const params = new URLSearchParams({
-        page: "1",
-        limit: "100",
-        search: "",
-      });
+        page: '1',
+        limit: '100',
+        search: '',
+      })
 
-      const data = await requestJson<QuotesResponse>(
-        `/quote?${params.toString()}`,
-      );
-      quotes.value = data.data ?? [];
+      const data = await requestJson<QuotesResponse>(`/quote?${params.toString()}`)
+      quotes.value = data.data ?? []
     } catch (error) {
-      console.error(error);
-      quotes.value = [];
+      console.error(error)
+      quotes.value = []
     }
   }
 
   const currentStats = computed<StatsSnapshot>(() => {
-    const now = new Date();
+    const now = new Date()
     return aggregateQuotes(
-      quotes.value.filter((quote) =>
-        isSameMonth(new Date(quote.createdAt), now),
-      ),
-    );
-  });
+      quotes.value.filter((quote) => isSameMonth(new Date(quote.createdAt), now)),
+    )
+  })
 
   const lastMonthStats = computed<StatsSnapshot>(() => {
-    const now = new Date();
-    const lastMonth = new Date(
-      Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1),
-    );
+    const now = new Date()
+    const lastMonth = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1))
 
     return aggregateQuotes(
-      quotes.value.filter((quote) =>
-        isSameMonth(new Date(quote.createdAt), lastMonth),
-      ),
-    );
-  });
+      quotes.value.filter((quote) => isSameMonth(new Date(quote.createdAt), lastMonth)),
+    )
+  })
 
   const stats = computed<StatCard[]>(() => [
     {
-      title: "Total Quotes",
-      icon: "pi-shopping-cart",
+      title: 'Total Quotes',
+      icon: 'pi-shopping-cart',
       value: {
         current: currentStats.value.totalquotes,
         last: lastMonthStats.value.totalquotes,
       },
-      subtitle: "Quotes",
+      subtitle: 'Quotes',
     },
     {
-      title: "Total Orders",
-      icon: "pi-list",
+      title: 'Total Orders',
+      icon: 'pi-list',
       value: {
         current: currentStats.value.totalorders,
         last: lastMonthStats.value.totalorders,
       },
-      subtitle: "Orders",
+      subtitle: 'Orders',
     },
     {
-      title: "Revenue",
-      icon: "pi-dollar",
+      title: 'Revenue',
+      icon: 'pi-dollar',
       value: {
         current: Number(currentStats.value.revenue.toFixed(2)),
         last: Number(lastMonthStats.value.revenue.toFixed(2)),
       },
-      subtitle: "Revenue",
+      subtitle: 'Revenue',
     },
     {
-      title: "Success Rate",
-      icon: "pi-chart-line",
+      title: 'Success Rate',
+      icon: 'pi-chart-line',
       value: {
         current: `${currentStats.value.success}%`,
         last: `${lastMonthStats.value.success}%`,
       },
-      subtitle: "Success",
+      subtitle: 'Success',
     },
-  ]);
+  ])
 
   const currencyTrend = computed(() => ({
-    title: "Currency Trend",
-    icon: "pi-chart-line",
+    title: 'Currency Trend',
+    icon: 'pi-chart-line',
     data: {
-      dolarCurrent: Number(
-        BigNumber(currentStats.value.quotedusd).times(4400).toFixed(2),
-      ),
-      dolarLast: Number(
-        BigNumber(lastMonthStats.value.quotedusd).times(4400).toFixed(2),
-      ),
-      euroCurrent: Number(
-        BigNumber(currentStats.value.quotedeur).times(4500).toFixed(2),
-      ),
-      euroLast: Number(
-        BigNumber(lastMonthStats.value.quotedeur).times(4500).toFixed(2),
-      ),
+      dolarCurrent: Number(BigNumber(currentStats.value.quotedusd).times(4400).toFixed(2)),
+      dolarLast: Number(BigNumber(lastMonthStats.value.quotedusd).times(4400).toFixed(2)),
+      euroCurrent: Number(BigNumber(currentStats.value.quotedeur).times(4500).toFixed(2)),
+      euroLast: Number(BigNumber(lastMonthStats.value.quotedeur).times(4500).toFixed(2)),
       copCurrent: Number(BigNumber(currentStats.value.quotedcop).toFixed(2)),
       copLast: Number(BigNumber(lastMonthStats.value.quotedcop).toFixed(2)),
     },
-    subtitle: "Quoted By Currency",
-  }));
+    subtitle: 'Quoted By Currency',
+  }))
 
   const refreshCharts = () => {
-    quotesData.value = buildQuotesChart(stats.value);
-    currencyData.value = buildCurrencyChart(
-      currentStats.value,
-      lastMonthStats.value,
-    );
-  };
+    quotesData.value = buildQuotesChart(stats.value)
+    currencyData.value = buildCurrencyChart(currentStats.value, lastMonthStats.value)
+  }
 
   onMounted(async () => {
-    await fetchStats();
-    refreshCharts();
-  });
+    await fetchStats()
+    refreshCharts()
+  })
 
   return {
     stats,
     currencyTrend,
     quotesData,
     currencyData,
-  };
+  }
 }

@@ -1,6 +1,6 @@
 import { Test, TestingModule } from '@nestjs/testing'
-import { QuoteController } from './quote.controller'
-import { QuoteService } from './quote.service'
+import { QuoteController } from '../quote.controller'
+import { QuoteService } from '../services/quote.service'
 
 describe('QuoteController', () => {
   let controller: QuoteController

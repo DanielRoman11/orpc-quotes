@@ -1,27 +1,30 @@
 <script setup lang="ts">
-import './LoginView.css'
+import "./LoginView.css";
 
-import { useAuth } from '@/stores/auth'
-import Button from 'primevue/button'
-import { computed, ref } from 'vue'
-import { useRoute } from 'vue-router'
+import { useAuth } from "@/stores/auth";
+import Button from "primevue/button";
+import { computed, ref } from "vue";
+import { useRoute } from "vue-router";
 
-const route = useRoute()
-const { isInitializing, startGoogleLogin } = useAuth()
-const errorMessage = ref('')
+const route = useRoute();
+const { isInitializing, startGoogleLogin } = useAuth();
+const errorMessage = ref("");
 
 const redirectPath = computed(() => {
-  const redirect = route.query.redirect
-  return typeof redirect === 'string' && redirect.startsWith('/') ? redirect : '/'
-})
+  const redirect = route.query.redirect;
+  return typeof redirect === "string" && redirect.startsWith("/")
+    ? redirect
+    : "/";
+});
 
 async function login() {
-  errorMessage.value = ''
+  errorMessage.value = "";
 
   try {
-    await startGoogleLogin(redirectPath.value)
+    await startGoogleLogin(redirectPath.value);
   } catch (error) {
-    errorMessage.value = error instanceof Error ? error.message : 'No fue posible iniciar sesión.'
+    errorMessage.value =
+      error instanceof Error ? error.message : "No fue posible iniciar sesión.";
   }
 }
 </script>
@@ -35,13 +38,15 @@ async function login() {
         </div>
         <div>
           <p class="login-view__title">Hidroconsulting Quotes</p>
-          <p class="login-view__subtitle">Acceso restringido a cuentas corporativas de Google.</p>
+          <p class="login-view__subtitle">
+            Acceso restringido a cuentas corporativas de Google.
+          </p>
         </div>
       </div>
 
       <div class="login-view__panel">
-        Inicia sesión con tu cuenta <code>@hidroconsulting.com</code> para entrar al sistema de
-        cotizaciones.
+        Inicia sesión con tu cuenta <code>@hidroconsulting.com</code> para
+        entrar al sistema de cotizaciones.
       </div>
 
       <div v-if="errorMessage" class="login-view__error">

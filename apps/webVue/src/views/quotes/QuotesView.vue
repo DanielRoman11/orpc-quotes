@@ -102,7 +102,12 @@ async function fetchQuotes() {
     hasPrev.value = response.hasPrev
   } catch (error) {
     loading.value = false
-    console.log('Algo salió mal', error)
+    toast.add({
+      severity: 'error',
+      summary: 'Error al cargar las cotizaciones',
+      detail: (error as { message: string }).message,
+      life: 4000,
+    })
   } finally {
     loading.value = false
   }

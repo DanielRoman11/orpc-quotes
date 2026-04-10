@@ -71,7 +71,7 @@
 }
 
 .principal-aside__user-button:hover {
-	border: 1px dashed var(--surface-200) !important;
+  border: 1px dashed var(--surface-200) !important;
 }
 
 .principal-aside__avatar {

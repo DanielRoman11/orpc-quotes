@@ -5,18 +5,25 @@ import { Logger } from 'nestjs-pino'
 import { ValidationPipe } from '@nestjs/common'
 import { apiReference } from '@scalar/nestjs-api-reference'
 import { OpenAPIGenerator } from '@orpc/openapi'
-import { ZodToJsonSchemaConverter } from '@orpc/zod'
+import { ZodToJsonSchemaConverter } from '@orpc/zod/zod4'
 import { contract } from '@repo/contract'
+import fastifyMultipart from '@fastify/multipart'
 
 async function bootstrap() {
   const app = await NestFactory.create<NestFastifyApplication>(
     AppModule,
-    new FastifyAdapter({ logger: { timestamp: true } }),
+    new FastifyAdapter({ logger: { timestamp: true }, disableRequestLogging: true }),
     {
       bodyParser: false,
       bufferLogs: true,
     },
   )
+  await app.register(fastifyMultipart, {
+    limits: {
+      files: 1,
+      fileSize: 10 * 1024 * 1024, // (<cantidad> * 1024 * 1024) en MB
+    },
+  })
   app.useGlobalPipes(
     new ValidationPipe({
       transform: true,
@@ -42,6 +49,7 @@ async function bootstrap() {
     apiReference({
       withFastify: true,
       content: spec,
+      favicon: 'http://localhost:5173/favicon.ico',
     }),
   )
 

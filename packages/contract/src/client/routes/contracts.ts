@@ -20,7 +20,7 @@ export const listClientContract = oc.route({
 });
 
 export const suggestionsClientContract = oc
-  .input(z.object({ companyName: z.string() }))
+  .input(z.object({ companyName: z.string().min(1) }))
   .route({
     method: "GET",
     path: "/client/suggestions",

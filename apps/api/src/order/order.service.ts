@@ -5,7 +5,7 @@ import { InjectRepository } from '@nestjs/typeorm'
 import { Repository } from 'typeorm'
 import { Order } from './entities/order.entity'
 import { formatDateString } from '../utils/common'
-import { QuoteService } from '../quote/quote.service'
+import { QuoteService } from '../quote/services/quote.service'
 
 @Injectable()
 export class OrderService {

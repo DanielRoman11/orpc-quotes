@@ -1,15 +1,18 @@
 import { Module } from '@nestjs/common'
-import { QuoteService } from './quote.service'
+import { QuoteService } from './services/quote.service'
 import { QuoteController } from './quote.controller'
 import { TypeOrmModule } from '@nestjs/typeorm'
 import { Quote } from './entities/quote.entity'
 import { QuoteItem } from './entities/quoteItem.entity'
+import { Attachment } from './entities/attachment.entity'
 import { UserModule } from '@/user/user.module'
+import { QuoteDriveService } from './services/quote-drive.service'
+import { QuoteDriveConfigProvider } from './config/quote-drive.config'
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Quote, QuoteItem]), UserModule],
+  imports: [TypeOrmModule.forFeature([Quote, QuoteItem, Attachment]), UserModule],
   controllers: [QuoteController],
-  providers: [QuoteService],
+  providers: [QuoteService, QuoteDriveService, QuoteDriveConfigProvider],
   exports: [QuoteService],
 })
 export class QuoteModule {}

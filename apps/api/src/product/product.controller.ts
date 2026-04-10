@@ -2,8 +2,6 @@ import { Controller } from '@nestjs/common'
 import { Implement, implement } from '@orpc/nest'
 import { contract } from '@repo/contract'
 import { ProductService } from './product.service'
-import { CreateProductDto } from './dto/create-product.dto'
-import { UpdateProductDto } from './dto/update-product.dto'
 
 @Controller()
 export class ProductController {
@@ -17,11 +15,11 @@ export class ProductController {
       }),
 
       create: implement(contract.product.create).handler(async ({ input }) => {
-        return this.productService.create(input as CreateProductDto)
+        return this.productService.create(input)
       }),
 
-      list: implement(contract.product.list).handler(async () => {
-        return this.productService.findAll()
+      list: implement(contract.product.list).handler(async ({ input }) => {
+        return this.productService.findAll(input)
       }),
 
       find: implement(contract.product.find).handler(async ({ input }) => {
@@ -29,7 +27,7 @@ export class ProductController {
       }),
 
       update: implement(contract.product.update).handler(async ({ input }) => {
-        return this.productService.update(input.id, input as UpdateProductDto)
+        return this.productService.update(input)
       }),
 
       delete: implement(contract.product.delete).handler(async ({ input }) => {

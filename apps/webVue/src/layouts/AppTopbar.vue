@@ -1,12 +1,12 @@
 <script setup>
-import './AppTopbar.css'
+import "./AppTopbar.css";
 
-import { useAuth } from '@/stores/auth'
-import { useLayout } from '@/stores/layout'
-import Configurator from './Configurator.vue'
+import { useAuth } from "@/stores/auth";
+import { useLayout } from "@/stores/layout";
+import Configurator from "./Configurator.vue";
 
-const { isDarkMode, toggleDarkMode } = useLayout()
-const { user } = useAuth()
+const { isDarkMode, toggleDarkMode } = useLayout();
+const { user } = useAuth();
 </script>
 
 <template>
@@ -14,13 +14,19 @@ const { user } = useAuth()
     <div class="app-topbar__content">
       <span class="app-topbar__eyebrow">Resumen</span>
       <h1 class="app-topbar__title">
-        Bienvenido <span class="app-topbar__title-highlight">{{ user?.name }}</span>
+        Bienvenido
+        <span class="app-topbar__title-highlight">{{ user?.name }}</span>
       </h1>
     </div>
 
     <div class="app-topbar__actions">
       <div class="app-topbar__profile" v-if="user">
-        <img v-if="user.picture" :src="user.picture" :alt="user.name" class="app-topbar__avatar" />
+        <img
+          v-if="user.picture"
+          :src="user.picture"
+          :alt="user.name"
+          class="app-topbar__avatar"
+        />
         <div v-else class="app-topbar__avatar app-topbar__avatar--fallback">
           <i class="pi pi-user" />
         </div>
@@ -30,7 +36,11 @@ const { user } = useAuth()
         </div>
       </div>
 
-      <button type="button" class="app-topbar__theme-toggle" @click="toggleDarkMode">
+      <button
+        type="button"
+        class="app-topbar__theme-toggle"
+        @click="toggleDarkMode"
+      >
         <i
           :class="[
             'pi',

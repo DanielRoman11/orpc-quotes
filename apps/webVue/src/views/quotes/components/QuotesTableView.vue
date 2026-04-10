@@ -2,6 +2,12 @@
 import './QuotesTableView.css'
 
 import { api } from '@/lib/http'
+import QuoteAttachmentStepper from '@/views/quotes/components/QuoteAttachmentStepper.vue'
+import QuoteAttachmentsPanel from '@/views/quotes/components/QuoteAttachmentsPanel.vue'
+import {
+  getQuoteAuthorName,
+  useQuoteAttachments,
+} from '@/views/quotes/composables/useQuoteAttachments'
 import Button from 'primevue/button'
 import Card from 'primevue/card'
 import Column from 'primevue/column'
@@ -25,7 +31,7 @@ interface QuoteItem {
   }
 }
 
-interface Quote {
+interface QuoteTableItem {
   id: string
   createdAt: string
   author: string
@@ -39,7 +45,7 @@ interface Quote {
   items: QuoteItem[]
 }
 
-type QuoteResponse = Omit<Quote, 'author' | 'authorImage' | 'client' | 'items'> & {
+type QuoteResponse = Omit<QuoteTableItem, 'author' | 'authorImage' | 'client' | 'items'> & {
   author?: string | { id?: number; name?: string | null; picture?: string | null } | null
   client?: { companyName?: string | null } | null
   items?: QuoteItem[]
@@ -52,18 +58,19 @@ interface QuotesResponse {
 }
 
 const router = useRouter()
-const quotes = ref<Quote[]>([])
+const quotes = ref<QuoteTableItem[]>([])
 const total = ref(0)
 const page = ref(1)
 const limit = ref(10)
 const loading = ref(false)
-const selectedQuote = ref<Quote | null>(null)
 const showDialog = ref(false)
+const selectedQuoteId = ref<string | null>(null)
 const search = ref('')
 const brokenAuthorImages = ref(new Set<string>())
+const attachmentWorkflow = useQuoteAttachments()
 let searchTimeout: ReturnType<typeof setTimeout> | null = null
 
-function normalizeQuote(quote: QuoteResponse): Quote {
+function normalizeQuote(quote: QuoteResponse): QuoteTableItem {
   const authorName =
     typeof quote.author === 'string'
       ? quote.author
@@ -82,7 +89,7 @@ function normalizeQuote(quote: QuoteResponse): Quote {
   }
 }
 
-function hasAuthorImage(quote: Quote) {
+function hasAuthorImage(quote: QuoteTableItem) {
   return Boolean(quote.authorImage) && !brokenAuthorImages.value.has(quote.id)
 }
 
@@ -119,9 +126,16 @@ function onPageChange(event: { page: number }) {
   void fetchQuotes(event.page + 1)
 }
 
-function showDetails(quote: Quote) {
-  selectedQuote.value = quote
+async function showDetails(quote: QuoteTableItem) {
+  selectedQuoteId.value = quote.id
   showDialog.value = true
+  await attachmentWorkflow.loadQuote(quote.id)
+}
+
+function closeDialog() {
+  showDialog.value = false
+  selectedQuoteId.value = null
+  attachmentWorkflow.clearQuote()
 }
 
 function goToCreate() {
@@ -152,12 +166,25 @@ function getStatusIcon(status: string) {
   }
 }
 
-function formatMoney(value: number | string, currency: string) {
+function formatMoney(value: number | string | null | undefined, currency: string) {
   return Number(value || 0).toLocaleString('es-CO', {
     style: 'currency',
     currency,
     maximumFractionDigits: 2,
   })
+}
+
+function getClientName(client: unknown) {
+  if (
+    client &&
+    typeof client === 'object' &&
+    'companyName' in client &&
+    typeof client.companyName === 'string'
+  ) {
+    return client.companyName
+  }
+
+  return 'No client'
 }
 
 const totalRevenue = computed(() => {
@@ -170,6 +197,24 @@ const approvedQuotes = computed(() => {
 
 const visibleItems = computed(() => {
   return quotes.value.reduce((sum, quote) => sum + quote.items.length, 0)
+})
+
+const dialogTitle = computed(() => {
+  if (attachmentWorkflow.quote.value) {
+    return `Quote ${attachmentWorkflow.quote.value.id}`
+  }
+
+  if (selectedQuoteId.value) {
+    return `Quote ${selectedQuoteId.value}`
+  }
+
+  return 'Quote detail'
+})
+
+watch(showDialog, (visible) => {
+  if (!visible) {
+    closeDialog()
+  }
 })
 
 watch(search, () => {
@@ -241,7 +286,9 @@ onMounted(() => {
       <Card class="quotes-table__stat-card">
         <template #content>
           <div class="quotes-table__stat-label">Revenue in view</div>
-          <div class="quotes-table__stat-value">{{ totalRevenue.toLocaleString('es-CO') }}</div>
+          <div class="quotes-table__stat-value">
+            {{ totalRevenue.toLocaleString('es-CO') }}
+          </div>
           <div class="quotes-table__stat-meta">Raw total for loaded page</div>
         </template>
       </Card>
@@ -383,58 +430,102 @@ onMounted(() => {
       v-model:visible="showDialog"
       modal
       :draggable="false"
-      :style="{ width: '56rem', maxWidth: '95vw' }"
-      :header="selectedQuote ? `Quote ${selectedQuote.id}` : 'Quote items'"
+      :style="{ width: '64rem', maxWidth: '95vw' }"
+      :header="dialogTitle"
+      @hide="closeDialog"
     >
-      <div v-if="selectedQuote" class="quotes-table__dialog-layout">
-        <Card class="quotes-table__dialog-summary">
-          <template #content>
-            <div class="quotes-table__dialog-grid">
-              <div>
-                <div class="quotes-table__dialog-label">Client</div>
-                <div class="quotes-table__dialog-value">
-                  {{ selectedQuote.client?.companyName ?? 'No client' }}
-                </div>
-              </div>
-              <div>
-                <div class="quotes-table__dialog-label">Author</div>
-                <div class="quotes-table__dialog-value">{{ selectedQuote.author }}</div>
-              </div>
-              <div>
-                <div class="quotes-table__dialog-label">Status</div>
-                <div class="quotes-table__dialog-value">{{ selectedQuote.status }}</div>
-              </div>
-              <div>
-                <div class="quotes-table__dialog-label">Total</div>
-                <div class="quotes-table__dialog-value">
-                  {{ formatMoney(selectedQuote.totalPrice, selectedQuote.currency) }}
-                </div>
-              </div>
-            </div>
-          </template>
-        </Card>
+      <div class="quotes-table__dialog-layout">
+        <div v-if="attachmentWorkflow.isLoadingQuote.value" class="quotes-table__dialog-state">
+          Loading quote detail and attachments...
+        </div>
 
-        <DataTable
-          :value="selectedQuote.items"
-          responsiveLayout="scroll"
-          class="quotes-table__items-table"
+        <div
+          v-else-if="attachmentWorkflow.quoteError.value"
+          class="quotes-table__dialog-state quotes-table__dialog-state--error"
         >
-          <Column field="category" header="Category" />
-          <Column field="product.description" header="Description">
-            <template #body="{ data }">
-              <div class="quotes-table__entity-cell">
-                <span class="quotes-table__entity-primary">{{ data.product.description }}</span>
-                <span class="quotes-table__entity-secondary">{{ data.product.unit }}</span>
+          {{ attachmentWorkflow.quoteError.value }}
+        </div>
+
+        <template v-else-if="attachmentWorkflow.quote.value">
+          <QuoteAttachmentsPanel
+            :attachments="attachmentWorkflow.attachments.value"
+            :is-loading="attachmentWorkflow.isLoadingQuote.value"
+            :error-message="attachmentWorkflow.quoteError.value"
+          />
+
+          <QuoteAttachmentStepper
+            :visible="attachmentWorkflow.isAddFlowOpen.value"
+            :draft="attachmentWorkflow.draft"
+            :stage="attachmentWorkflow.workflowStage.value"
+            :submission="attachmentWorkflow.submission.value"
+            :quote-id="attachmentWorkflow.quoteId.value"
+            :is-submitting="attachmentWorkflow.isSubmitting.value"
+            :can-submit="attachmentWorkflow.canSubmit.value"
+            @open="attachmentWorkflow.openAddFlow"
+            @close="attachmentWorkflow.closeAddFlow"
+            @restart="attachmentWorkflow.openAddFlow"
+            @submit="attachmentWorkflow.submitAttachment"
+            @patch-draft="attachmentWorkflow.patchDraft"
+          />
+
+          <Card class="quotes-table__dialog-summary">
+            <template #content>
+              <div class="quotes-table__dialog-grid">
+                <div>
+                  <div class="quotes-table__dialog-label">Client</div>
+                  <div class="quotes-table__dialog-value">
+                    {{ getClientName(attachmentWorkflow.quote.value.client) }}
+                  </div>
+                </div>
+                <div>
+                  <div class="quotes-table__dialog-label">Author</div>
+                  <div class="quotes-table__dialog-value">
+                    {{ getQuoteAuthorName(attachmentWorkflow.quote.value) }}
+                  </div>
+                </div>
+                <div>
+                  <div class="quotes-table__dialog-label">Status</div>
+                  <div class="quotes-table__dialog-value">
+                    {{ attachmentWorkflow.quote.value.status }}
+                  </div>
+                </div>
+                <div>
+                  <div class="quotes-table__dialog-label">Total</div>
+                  <div class="quotes-table__dialog-value">
+                    {{
+                      formatMoney(
+                        attachmentWorkflow.quote.value.totalPrice,
+                        attachmentWorkflow.quote.value.currency,
+                      )
+                    }}
+                  </div>
+                </div>
               </div>
             </template>
-          </Column>
-          <Column field="quantity" header="Qty" />
-          <Column field="price" header="Price">
-            <template #body="{ data }">
-              {{ formatMoney(data.price, selectedQuote.currency) }}
-            </template>
-          </Column>
-        </DataTable>
+          </Card>
+
+          <DataTable
+            :value="attachmentWorkflow.quote.value.items"
+            responsiveLayout="scroll"
+            class="quotes-table__items-table"
+          >
+            <Column field="category" header="Category" />
+            <Column field="product.description" header="Description">
+              <template #body="{ data }">
+                <div class="quotes-table__entity-cell">
+                  <span class="quotes-table__entity-primary">{{ data.product.description }}</span>
+                  <span class="quotes-table__entity-secondary">{{ data.product.unit }}</span>
+                </div>
+              </template>
+            </Column>
+            <Column field="quantity" header="Qty" />
+            <Column field="price" header="Price">
+              <template #body="{ data }">
+                {{ formatMoney(data.price, attachmentWorkflow.quote.value.currency) }}
+              </template>
+            </Column>
+          </DataTable>
+        </template>
       </div>
     </Dialog>
   </section>

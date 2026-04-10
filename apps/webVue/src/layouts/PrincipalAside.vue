@@ -1,52 +1,54 @@
 <script setup lang="ts">
-import Button from 'primevue/button'
-import Menu from 'primevue/menu'
-import Configurator from './Configurator.vue'
-import { useRouter } from 'vue-router'
-import { useAuth } from '@/stores/auth'
-import { useLayout } from '@/stores/layout'
-import { ref } from 'vue'
-import './PrincipalAside.css'
+import Button from "primevue/button";
+import Menu from "primevue/menu";
+import Configurator from "./Configurator.vue";
+import { useRouter } from "vue-router";
+import { useAuth } from "@/stores/auth";
+import { useLayout } from "@/stores/layout";
+import { ref } from "vue";
+import "./PrincipalAside.css";
 
 const menuItems = [
-  { icon: 'pi pi-home', title: 'Home', path: '/' },
-  { icon: 'pi pi-book', title: 'Quotes', path: '/quotes' },
-]
+  { icon: "pi pi-home", title: "Home", path: "/" },
+  { icon: "pi pi-book", title: "Quotes", path: "/quotes" },
+];
 
-const quickActions = [{ icon: 'pi pi-plus-circle', title: 'Quick Quote', path: '/quotes/create' }]
+const quickActions = [
+  { icon: "pi pi-plus-circle", title: "Quick Quote", path: "/quotes/create" },
+];
 
-const router = useRouter()
-const { logout, user } = useAuth()
-const { isDarkMode, toggleDarkMode } = useLayout()
+const router = useRouter();
+const { logout, user } = useAuth();
+const { isDarkMode, toggleDarkMode } = useLayout();
 
-const showSettings = ref(false)
-const userMenu = ref()
+const showSettings = ref(false);
+const userMenu = ref();
 
 const userMenuItems = ref([
   {
     items: [
       {
-        label: 'Theme',
-        icon: isDarkMode ? 'pi pi-sun' : 'pi pi-moon',
+        label: "Theme",
+        icon: isDarkMode ? "pi pi-sun" : "pi pi-moon",
         command: () => toggleDarkMode(),
       },
       { separator: true },
       {
-        label: 'Logout',
-        icon: 'pi pi-sign-out',
+        label: "Logout",
+        icon: "pi pi-sign-out",
         command: () => onLogout(),
       },
     ],
   },
-])
+]);
 
 function toggleUserMenu(event: Event) {
-  userMenu.value.toggle(event)
+  userMenu.value.toggle(event);
 }
 
 async function onLogout() {
-  logout()
-  await router.push('/login')
+  logout();
+  await router.push("/login");
 }
 </script>
 
@@ -109,14 +111,21 @@ async function onLogout() {
           <Configurator />
         </div>
 
-        <Button type="button" class="principal-aside__user-button" @click="toggleUserMenu">
+        <Button
+          type="button"
+          class="principal-aside__user-button"
+          @click="toggleUserMenu"
+        >
           <img
             v-if="user?.picture"
             :src="user.picture"
             :alt="user.name"
             class="principal-aside__avatar"
           />
-          <div v-else class="principal-aside__avatar principal-aside__avatar--fallback">
+          <div
+            v-else
+            class="principal-aside__avatar principal-aside__avatar--fallback"
+          >
             <i class="pi pi-user" />
           </div>
 

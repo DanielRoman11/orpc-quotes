@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import useStats from '../composables/useStats'
-import { formatCurrency } from '@/utils/common'
+import useStats from "../composables/useStats";
+import { formatCurrency } from "@/utils/common";
 
-import './StatsWidget.css'
+import "./StatsWidget.css";
 
-const { stats, currencyData, quotesData } = useStats()
+const { stats, currencyData, quotesData } = useStats();
 </script>
 
 <template>
@@ -25,8 +25,8 @@ const { stats, currencyData, quotesData } = useStats()
       <div class="stats-widget__value-wrap">
         <div class="stats-widget__value-current">
           {{
-            ['Revenue', 'Currency Trend'].includes(stat.title) &&
-            typeof stat.value.current === 'number'
+            ["Revenue", "Currency Trend"].includes(stat.title) &&
+            typeof stat.value.current === "number"
               ? formatCurrency(stat.value.current)
               : stat.value.current
           }}
@@ -35,8 +35,8 @@ const { stats, currencyData, quotesData } = useStats()
 
         <div class="stats-widget__value-last">
           {{
-            ['Revenue', 'Currency Trend'].includes(stat.title) &&
-            typeof stat.value.last === 'number'
+            ["Revenue", "Currency Trend"].includes(stat.title) &&
+            typeof stat.value.last === "number"
               ? formatCurrency(stat.value.last)
               : stat.value.last
           }}

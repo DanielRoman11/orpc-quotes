@@ -1,0 +1,110 @@
+@reference '../../../../src/assets/styles/main.css';
+
+.quote-attachments {
+  @apply flex flex-col gap-4;
+}
+
+.quote-attachments__header {
+  @apply flex flex-col gap-2 md:flex-row md:items-end md:justify-between;
+}
+
+.quote-attachments__title {
+  @apply text-lg font-semibold text-surface-900 dark:text-surface-0;
+}
+
+.quote-attachments__copy,
+.quote-attachments__meta,
+.quote-attachments__url-note,
+.quote-attachments__supporting-copy {
+  @apply text-sm text-surface-600 dark:text-surface-300;
+}
+
+.quote-attachments__grid {
+  @apply grid gap-4;
+}
+
+.quote-attachments__card,
+.quote-attachments__state,
+.quote-attachments__stepper,
+.quote-attachments__result {
+  @apply rounded-3xl border border-surface-200 bg-surface-0 p-5 shadow-sm dark:border-surface-800 dark:bg-surface-900;
+}
+
+.quote-attachments__card-header,
+.quote-attachments__result-header,
+.quote-attachments__stepper-header {
+  @apply flex flex-col gap-3 md:flex-row md:items-start md:justify-between;
+}
+
+.quote-attachments__pill,
+.quote-attachments__stage-pill {
+  @apply inline-flex items-center rounded-full border border-surface-200 px-3 py-1 text-xs font-medium uppercase tracking-wide text-surface-600 dark:border-surface-700 dark:text-surface-300;
+}
+
+.quote-attachments__card-title,
+.quote-attachments__result-title,
+.quote-attachments__stage-title {
+  @apply text-base font-semibold text-surface-900 dark:text-surface-0;
+}
+
+.quote-attachments__url,
+.quote-attachments__text-input,
+.quote-attachments__file-input {
+  @apply mt-3 w-full rounded-2xl border border-surface-200 bg-surface-50 px-4 py-3 text-sm text-surface-700 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20 dark:border-surface-700 dark:bg-surface-950 dark:text-surface-100;
+}
+
+.quote-attachments__card-actions,
+.quote-attachments__stepper-actions,
+.quote-attachments__result-actions,
+.quote-attachments__mode-toggle,
+.quote-attachments__category-pills {
+  @apply flex flex-wrap items-center gap-2;
+}
+
+.quote-attachments__steps {
+  @apply flex flex-col gap-3 md:flex-row;
+}
+
+.quote-attachments__stage {
+  @apply flex-1 rounded-2xl border border-surface-200 bg-surface-50 p-4 dark:border-surface-700 dark:bg-surface-950;
+}
+
+.quote-attachments__stage--active {
+  @apply border-primary/40 bg-primary/5;
+}
+
+.quote-attachments__stage--done {
+  @apply border-green-300 bg-green-50 dark:border-green-800 dark:bg-green-950/40;
+}
+
+.quote-attachments__form {
+  @apply mt-5 grid gap-4;
+}
+
+.quote-attachments__field {
+  @apply flex flex-col gap-2;
+}
+
+.quote-attachments__label {
+  @apply text-sm font-medium text-surface-700 dark:text-surface-200;
+}
+
+.quote-attachments__row {
+  @apply grid gap-4 md:grid-cols-2;
+}
+
+.quote-attachments__result--saved {
+  @apply border-green-300 bg-green-50 dark:border-green-800 dark:bg-green-950/40;
+}
+
+.quote-attachments__result--failed {
+  @apply border-red-300 bg-red-50 dark:border-red-800 dark:bg-red-950/40;
+}
+
+.quote-attachments__error {
+  @apply text-sm font-medium text-red-600 dark:text-red-300;
+}
+
+.quote-attachments__status-copy {
+  @apply mt-2 text-sm leading-6 text-surface-600 dark:text-surface-300;
+}

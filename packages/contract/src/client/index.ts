@@ -10,7 +10,16 @@ import {
 export * from "./schemas/index.ts";
 export * from "./routes/contracts.ts";
 
-export const clientContractRouter = {
+export type ClientContractRouter = {
+  list: typeof listClientContract;
+  create: typeof createClientContract;
+  suggestions: typeof suggestionsClientContract;
+  find: typeof findClientContract;
+  update: typeof updateClientContract;
+  remove: typeof removeClientContract;
+};
+
+export const clientContractRouter: ClientContractRouter = {
   list: listClientContract,
   create: createClientContract,
   suggestions: suggestionsClientContract,

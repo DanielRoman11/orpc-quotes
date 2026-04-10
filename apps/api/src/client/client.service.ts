@@ -1,20 +1,19 @@
 import { Injectable } from '@nestjs/common'
-import { CreateClientDto } from './dto/create-client.dto'
-import { UpdateClientDto } from './dto/update-client.dto'
 import { InjectRepository } from '@nestjs/typeorm'
 import { Client } from './entities/client.entity'
 import { ILike, Repository } from 'typeorm'
 import { to } from '@/utils/common'
 import { ORPCError } from '@orpc/server'
+import { CreateClientInput, UpdateClientInput } from '@repo/contract'
 
 @Injectable()
 export class ClientService {
   constructor(@InjectRepository(Client) private readonly clientRepo: Repository<Client>) {}
-  async create(createClientDto: CreateClientDto) {
-    const [result, resultError] = await to(this.clientRepo.save(createClientDto))
+  async create(input: CreateClientInput) {
+    const [result, resultError] = await to(this.clientRepo.save(input))
     if (resultError) {
       throw new ORPCError('INTERNAL_SERVER_ERROR', {
-        message: 'Error al crear el cliente',
+        message: 'Error creating client',
         cause: resultError,
       })
     }
@@ -25,7 +24,7 @@ export class ClientService {
     const [result, resultError] = await to(this.clientRepo.find())
     if (resultError) {
       throw new ORPCError('INTERNAL_SERVER_ERROR', {
-        message: 'Error al buscar los clientes',
+        message: 'Error finding clients',
         cause: resultError,
       })
     }
@@ -36,18 +35,18 @@ export class ClientService {
     const [result, resultError] = await to(this.clientRepo.findOne({ where: { id } }))
     if (resultError) {
       throw new ORPCError('INTERNAL_SERVER_ERROR', {
-        message: 'Error al buscar el cliente',
+        message: 'Error finding client',
         cause: resultError,
       })
     }
     return result
   }
 
-  async update(id: number, updateClientDto: UpdateClientDto) {
-    const [result, resultError] = await to(this.clientRepo.update(id, updateClientDto))
+  async update(input: UpdateClientInput) {
+    const [result, resultError] = await to(this.clientRepo.update(input.id, { ...input }))
     if (resultError) {
       throw new ORPCError('INTERNAL_SERVER_ERROR', {
-        message: 'Error al actualizar el cliente',
+        message: 'Error updating client',
         cause: resultError,
       })
     }
@@ -58,7 +57,7 @@ export class ClientService {
     const [result, resultError] = await to(this.clientRepo.delete(id))
     if (resultError) {
       throw new ORPCError('INTERNAL_SERVER_ERROR', {
-        message: 'Error al eliminar el cliente',
+        message: 'Error deleting client',
         cause: resultError,
       })
     }
@@ -74,7 +73,7 @@ export class ClientService {
     )
     if (resultError) {
       throw new ORPCError('INTERNAL_SERVER_ERROR', {
-        message: 'Error al buscar sugerencias de clientes',
+        message: 'Error searching for client suggestions',
         cause: resultError,
       })
     }

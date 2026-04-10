@@ -20,7 +20,6 @@ export class QuoteItem {
   annotations?: string
 
   @ManyToOne(() => Product, (product) => product.quoteItem, {
-    eager: true,
     cascade: ['insert', 'update'],
     onUpdate: 'CASCADE',
   })

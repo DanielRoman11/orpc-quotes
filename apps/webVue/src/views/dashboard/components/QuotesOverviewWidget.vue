@@ -1,10 +1,17 @@
 <script setup lang="ts">
-import './QuotesOverviewWidget.css'
+import "./QuotesOverviewWidget.css";
 
-import useQuotes from '@/views/quotes/composables/useQuotes'
-import { formatCurrency, formatDate } from '@/utils/common'
-import { Column, DataTable, Dialog, InputNumber, InputText, Tag } from 'primevue'
-import { Currency, ApprovedBy, QuoteStatus } from '@/utils/enums'
+import useQuotes from "@/views/quotes/composables/useQuotes";
+import { formatCurrency, formatDate } from "@/utils/common";
+import {
+  Column,
+  DataTable,
+  Dialog,
+  InputNumber,
+  InputText,
+  Tag,
+} from "primevue";
+import { Currency, ApprovedBy, QuoteStatus } from "@/utils/enums";
 
 const {
   errors,
@@ -22,24 +29,26 @@ const {
   getSuccessByAuthor,
   getQuotesByAuthor,
   authorImages,
-} = useQuotes()
+} = useQuotes();
 
 function getErrorMessages(error: unknown) {
-  if (typeof error !== 'object' || error === null) return [] as string[]
+  if (typeof error !== "object" || error === null) return [] as string[];
 
   const maybeError = error as {
-    response?: { data?: { message?: string | string[] } }
-    data?: { message?: string | string[] }
-    message?: string | string[]
-  }
+    response?: { data?: { message?: string | string[] } };
+    data?: { message?: string | string[] };
+    message?: string | string[];
+  };
 
   const message =
-    maybeError.response?.data?.message ?? maybeError.data?.message ?? maybeError.message
+    maybeError.response?.data?.message ??
+    maybeError.data?.message ??
+    maybeError.message;
 
-  if (Array.isArray(message)) return message
-  if (typeof message === 'string' && message.length > 0) return [message]
+  if (Array.isArray(message)) return message;
+  if (typeof message === "string" && message.length > 0) return [message];
 
-  return [] as string[]
+  return [] as string[];
 }
 </script>
 <template>
@@ -63,7 +72,9 @@ function getErrorMessages(error: unknown) {
       :pt="{
         column: {
           bodycell: ({ state }: any) => ({
-            style: state['d_editing'] && 'padding-top: 0.75rem; padding-bottom: 0.75rem',
+            style:
+              state['d_editing'] &&
+              'padding-top: 0.75rem; padding-bottom: 0.75rem',
           }),
         },
       }"
@@ -77,10 +88,15 @@ function getErrorMessages(error: unknown) {
           style="vertical-align: middle; display: inline-block"
           class="quotes-overview__group-avatar"
         />
-        <span v-else class="quotes-overview__group-avatar quotes-overview__group-avatar--fallback">
+        <span
+          v-else
+          class="quotes-overview__group-avatar quotes-overview__group-avatar--fallback"
+        >
           <i class="pi pi-user" />
         </span>
-        <span class="quotes-overview__group-author">{{ slotProps.data.author }}</span>
+        <span class="quotes-overview__group-author">{{
+          slotProps.data.author
+        }}</span>
         <span class="quotes-overview__group-meta">
           ({{ getQuotesByAuthor(slotProps.data.author) }} cotizaciones)
         </span>
@@ -93,11 +109,19 @@ function getErrorMessages(error: unknown) {
           <InputText v-model="search" placeholder="Busqueda Global" />
         </IconField>
       </template>
-      <Column rowEditor style="width: 5rem" bodyStyle="text-align:center" :frozen="true" />
+      <Column
+        rowEditor
+        style="width: 5rem"
+        bodyStyle="text-align:center"
+        :frozen="true"
+      />
 
       <Column field="priority" header="Priority">
         <template #body="slotProps">
-          <Tag :value="slotProps.data.priority" :severity="getSeverity(slotProps.data.priority)" />
+          <Tag
+            :value="slotProps.data.priority"
+            :severity="getSeverity(slotProps.data.priority)"
+          />
         </template>
       </Column>
 
@@ -146,16 +170,25 @@ function getErrorMessages(error: unknown) {
 
       <Column field="status" header="Status">
         <template #editor="{ data, field }">
-          <Dropdown v-model="data[field]" :options="Object.values(QuoteStatus)" />
+          <Dropdown
+            v-model="data[field]"
+            :options="Object.values(QuoteStatus)"
+          />
         </template>
         <template #body="slotProps">
-          <Tag :value="slotProps.data.status" :severity="getSeverity(slotProps.data.status)" />
+          <Tag
+            :value="slotProps.data.status"
+            :severity="getSeverity(slotProps.data.status)"
+          />
         </template>
       </Column>
 
       <Column field="approvedBy" header="Approved By">
         <template #editor="{ data, field }">
-          <Dropdown v-model="data[field]" :options="Object.values(ApprovedBy)" />
+          <Dropdown
+            v-model="data[field]"
+            :options="Object.values(ApprovedBy)"
+          />
         </template>
       </Column>
 
@@ -215,7 +248,9 @@ function getErrorMessages(error: unknown) {
             <template #groupheader="slotProps">
               <p class="font-bold">
                 Category
-                <span class="quotes-overview__category-name">"{{ slotProps.data.category }}"</span>
+                <span class="quotes-overview__category-name"
+                  >"{{ slotProps.data.category }}"</span
+                >
               </p>
             </template>
 
@@ -294,7 +329,10 @@ function getErrorMessages(error: unknown) {
         </div>
 
         <ul class="quotes-overview__error-list">
-          <li v-for="(message, msgIndex) in getErrorMessages(error)" :key="msgIndex">
+          <li
+            v-for="(message, msgIndex) in getErrorMessages(error)"
+            :key="msgIndex"
+          >
             {{ message }}
           </li>
         </ul>

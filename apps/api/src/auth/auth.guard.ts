@@ -1,9 +1,8 @@
-import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common'
+import { safe } from '@/utils/common'
+import { CanActivate, ExecutionContext, Injectable, UnauthorizedException } from '@nestjs/common'
 import { Reflector } from '@nestjs/core'
 import { AuthService } from './auth.service'
 import { IS_PUBLIC_KEY } from './public.decorator'
-import { ORPCError } from '@orpc/server'
-import { safe } from '@/utils/common'
 
 @Injectable()
 export class AuthGuard implements CanActivate {
@@ -31,30 +30,19 @@ export class AuthGuard implements CanActivate {
 
     const [user, userError] = safe(() => this.authService.getUserFromToken(accessToken))
     request.user = user
-    if (userError) {
-      throw new ORPCError('UNAUTHORIZED', {
-        message: 'You are not authorized to perform this action',
-        cause: userError,
-      })
-    }
+
+    if (userError) throw new UnauthorizedException('You are not authorized to perform this action')
 
     return true
   }
 
   private extractBearerToken(authorizationHeader?: string) {
-    if (!authorizationHeader) {
-      throw new ORPCError('UNAUTHORIZED', {
-        message: 'Missing Authorization header',
-      })
-    }
+    if (!authorizationHeader) throw new UnauthorizedException('Missing Authorization header')
 
     const [scheme, token] = authorizationHeader.split(' ')
 
-    if (scheme !== 'Bearer' || !token) {
-      throw new ORPCError('UNAUTHORIZED', {
-        message: 'Invalid Authorization header',
-      })
-    }
+    if (scheme !== 'Bearer' || !token)
+      throw new UnauthorizedException('Invalid Authorization header')
 
     return token
   }

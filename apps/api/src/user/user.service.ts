@@ -2,6 +2,8 @@ import { Injectable } from '@nestjs/common'
 import { InjectRepository } from '@nestjs/typeorm'
 import { Repository, Like } from 'typeorm'
 import { User } from './entities/user.entity'
+import { to } from '@/utils/common'
+import { ORPCError } from '@orpc/server'
 
 @Injectable()
 export class UserService {
@@ -15,60 +17,109 @@ export class UserService {
       throw new Error('Email is required to find or create user')
     }
 
-    // First try to find by email (more reliable unique identifier)
-    let user = await this.userRepository.findOne({ where: { email } })
+    const [user, userError] = await to(
+      this.userRepository.findOne({ where: [{ name }, { email }] }),
+    )
 
-    if (!user) {
-      // If not found by email, try by name as fallback
-      user = await this.userRepository.findOne({ where: { name } })
+    if (userError) {
+      throw new ORPCError('INTERNAL_SERVER_ERROR', {
+        message: 'Error finding user',
+        cause: userError,
+      })
     }
 
     if (!user) {
-      user = this.userRepository.create({
+      const user = this.userRepository.create({
         name,
         email,
-        picture: picture ?? null,
+        picture,
       })
-      await this.userRepository.save(user)
-    } else {
-      // Update existing user info if needed
-      let needsUpdate = false
-      if (user.name !== name) {
-        user.name = name
-        needsUpdate = true
+      const [newUser, newUserError] = await to(this.userRepository.save(user))
+
+      if (newUserError) {
+        throw new ORPCError('INTERNAL_SERVER_ERROR', {
+          message: 'Error creating user',
+          cause: newUserError,
+        })
       }
-      if (picture && user.picture !== picture) {
-        user.picture = picture
-        needsUpdate = true
-      }
-      if (needsUpdate) {
-        await this.userRepository.save(user)
-      }
+
+      return newUser
     }
 
     return user
   }
 
   async findOne(id: number) {
-    return this.userRepository.findOne({ where: { id } })
+    const [user, userError] = await to(this.userRepository.findOne({ where: { id } }))
+
+    if (userError) {
+      throw new ORPCError('INTERNAL_SERVER_ERROR', {
+        message: 'Error finding user',
+        cause: userError,
+      })
+    }
+
+    if (!user) {
+      throw new ORPCError('NOT_FOUND', { message: 'User not found' })
+    }
+
+    return user
   }
 
   async findByName(name: string): Promise<User | null> {
-    return this.userRepository.findOne({ where: { name } })
+    const [user, userError] = await to(this.userRepository.findOne({ where: { name } }))
+
+    if (userError) {
+      throw new ORPCError('INTERNAL_SERVER_ERROR', {
+        message: 'Error finding user',
+        cause: userError,
+      })
+    }
+
+    return user
   }
 
   async findByEmail(email: string): Promise<User | null> {
-    return this.userRepository.findOne({ where: { email } })
+    const [user, userError] = await to(this.userRepository.findOne({ where: { email } }))
+
+    if (userError) {
+      throw new ORPCError('INTERNAL_SERVER_ERROR', {
+        message: 'Error finding user',
+        cause: userError,
+      })
+    }
+
+    return user
   }
 
   async findAll(search?: string): Promise<User[]> {
     if (search) {
-      return this.userRepository.find({
-        where: [{ name: Like(`%${search}%`) }, { email: Like(`%${search}%`) }],
-        order: { name: 'ASC' },
+      const [users, usersError] = await to(
+        this.userRepository.find({
+          where: [{ name: Like(`%${search}%`) }, { email: Like(`%${search}%`) }],
+          order: { name: 'ASC' },
+        }),
+      )
+
+      if (usersError) {
+        throw new ORPCError('INTERNAL_SERVER_ERROR', {
+          message: 'Error finding users',
+          cause: usersError,
+        })
+      }
+
+      return users
+    }
+
+    const [users, usersError] = await to(this.userRepository.find({ order: { name: 'ASC' } }))
+
+    if (usersError) {
+      throw new ORPCError('INTERNAL_SERVER_ERROR', {
+        message: 'Error finding users',
+        cause: usersError,
       })
     }
 
-    return this.userRepository.find({ order: { name: 'ASC' } })
+    return users
   }
 }

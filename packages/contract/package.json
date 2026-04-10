@@ -15,7 +15,8 @@
 	},
 	"dependencies": {
 		"@orpc/contract": "1.13.13",
-		"zod": "^3.23.8"
+		"@orpc/zod": "1.13.13",
+		"zod": "4.3.6"
 	},
 	"devDependencies": {
 		"@types/node": "^25.5.2",

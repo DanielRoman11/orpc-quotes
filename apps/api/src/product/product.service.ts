@@ -1,11 +1,10 @@
 import { Injectable } from '@nestjs/common'
 import { InjectRepository } from '@nestjs/typeorm'
 import { Repository, ILike } from 'typeorm'
-import { CreateProductDto } from './dto/create-product.dto'
-import { UpdateProductDto } from './dto/update-product.dto'
 import { Product } from './entities/product.entity'
-import { to } from '@/utils/common'
+import { createPaginationResult, to, type PaginationResult } from '@/utils/common'
 import { ORPCError } from '@orpc/server'
+import { CreateProductInput, ListProductInput, UpdateProductInput } from '@repo/contract'
 
 @Injectable()
 export class ProductService {
@@ -14,8 +13,8 @@ export class ProductService {
     private readonly productRepository: Repository<Product>,
   ) {}
 
-  async create(createProductDto: CreateProductDto) {
-    const [result, resultError] = await to(this.productRepository.save(createProductDto))
+  async create(input: CreateProductInput) {
+    const [result, resultError] = await to(this.productRepository.save(input))
 
     if (resultError) {
       throw new ORPCError('INTERNAL_ERROR', { message: 'Error creating product' })
@@ -28,14 +27,28 @@ export class ProductService {
     return result
   }
 
-  async findAll() {
-    const [result, resultError] = await to(this.productRepository.find())
+  async findAll({
+    search,
+    page = 1,
+    limit = 10,
+  }: ListProductInput): Promise<PaginationResult<Product>> {
+    const searchTerm = search?.trim()
+    const [result, resultError] = await to(
+      this.productRepository.findAndCount({
+        where: searchTerm ? { description: ILike(`%${searchTerm}%`) } : undefined,
+        order: { createdAt: 'DESC', id: 'DESC' },
+        skip: (page - 1) * limit,
+        take: limit,
+      }),
+    )
 
     if (resultError) {
       throw resultError
     }
 
-    return result
+    const [data, total] = result
+
+    return createPaginationResult(data, total, page, limit)
   }
 
   async findOne(id: number) {
@@ -52,8 +65,8 @@ export class ProductService {
     return result
   }
 
-  async update(id: number, updateProductDto: UpdateProductDto) {
-    const [result, resultError] = await to(this.productRepository.update(id, updateProductDto))
+  async update(input: UpdateProductInput) {
+    const [result, resultError] = await to(this.productRepository.update(input.id, input))
 
     if (resultError) {
       throw new ORPCError('INTERNAL_ERROR', { message: 'Error updating product' })
@@ -81,9 +94,18 @@ export class ProductService {
   }
 
   async suggestions(description: string) {
-    return this.productRepository.find({
-      where: { description: ILike(`%${description}%`) },
-      take: 10,
-    })
+    const [result, resultError] = await to(
+      this.productRepository.find({
+        where: { description: ILike(`%${description}%`) },
+        order: { createdAt: 'DESC', id: 'DESC' },
+        take: 10,
+      }),
+    )
+
+    if (resultError) {
+      throw new ORPCError('INTERNAL_ERROR', { message: 'Error getting product suggestions' })
+    }
+
+    return result
   }
 }

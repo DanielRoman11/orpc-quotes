@@ -18,6 +18,7 @@
   "dependencies": {
     "@orpc/client": "^1.13.13",
     "@orpc/contract": "^1.13.13",
+    "@orpc/openapi-client": "^1.13.13",
     "@orpc/tanstack-query": "^1.13.13",
     "@orpc/vue-query": "^1.13.13",
     "@primeuix/themes": "^1.0.1",

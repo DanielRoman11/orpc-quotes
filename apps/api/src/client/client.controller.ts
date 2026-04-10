@@ -2,8 +2,6 @@ import { Controller } from '@nestjs/common'
 import { ClientService } from './client.service'
 import { Implement, implement } from '@orpc/nest'
 import { contract } from '@repo/contract'
-import { UpdateClientDto } from './dto/update-client.dto'
-import { CreateClientDto } from './dto/create-client.dto'
 
 @Controller()
 export class ClientController {
@@ -13,7 +11,7 @@ export class ClientController {
   client() {
     return {
       create: implement(contract.client.create).handler(async ({ input }) => {
-        return this.clientService.create(input as CreateClientDto)
+        return this.clientService.create(input)
       }),
 
       list: implement(contract.client.list).handler(async () => {
@@ -29,8 +27,7 @@ export class ClientController {
       }),
 
       update: implement(contract.client.update).handler(async ({ input }) => {
-        const { id, ...updateData } = input
-        return this.clientService.update(id, updateData as UpdateClientDto)
+        return this.clientService.update(input)
       }),
 
       remove: implement(contract.client.remove).handler(async ({ input }) => {

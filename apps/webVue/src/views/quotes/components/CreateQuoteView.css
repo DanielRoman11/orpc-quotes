@@ -132,7 +132,9 @@
 
 .create-quote__tab-subtitle,
 .create-quote__summary-caption,
-.create-quote__line-total-label {
+.create-quote__line-total-label,
+.create-quote__field-note,
+.create-quote__dialog-pagination-note {
   @apply text-xs tracking-wide text-surface-500;
 }
 
@@ -197,9 +199,24 @@
 }
 
 .create-quote__product-option {
-  @apply flex items-center;
+  @apply flex w-full items-center justify-between gap-3 text-left;
 }
 
 .create-quote__product-option-unit {
-  @apply ml-2 text-xs text-surface-500;
+  @apply text-xs text-surface-500;
+}
+
+.create-quote__dialog-search-row,
+.create-quote__dialog-pagination,
+.create-quote__dialog-create-action {
+  @apply flex flex-col gap-3 md:flex-row md:items-center md:justify-between;
+}
+
+.create-quote__dialog-results,
+.create-quote__dialog-create {
+  @apply flex flex-col gap-3;
+}
+
+.create-quote__product-result {
+  @apply justify-start rounded-xl border border-surface-200 px-4 py-3 dark:border-surface-700;
 }

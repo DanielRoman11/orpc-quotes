@@ -7,7 +7,13 @@ import {
 export * from "./schemas/index.ts";
 export * from "./routes/contracts.ts";
 
-export const userContractRouter = {
+export type UserContractRouter = {
+  current: typeof currentUserContract;
+  list: typeof listUsersContract;
+  image: typeof getUserImageContract;
+};
+
+export const userContractRouter: UserContractRouter = {
   current: currentUserContract,
   list: listUsersContract,
   image: getUserImageContract,

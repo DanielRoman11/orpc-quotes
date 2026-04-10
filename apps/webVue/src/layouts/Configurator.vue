@@ -1,8 +1,9 @@
 <script setup>
-import { useLayout } from '@/stores/layout'
-import './Configurator.css'
+import { useLayout } from "@/stores/layout";
+import "./Configurator.css";
 
-const { primaryColors, surfaces, primary, surface, isDarkMode, updateColors } = useLayout()
+const { primaryColors, surfaces, primary, surface, isDarkMode, updateColors } =
+  useLayout();
 </script>
 
 <template>
@@ -54,7 +55,7 @@ const { primaryColors, surfaces, primary, surface, isDarkMode, updateColors } = 
         <div class="config-summary-chip-row">
           <span class="config-summary-chip">Primary: {{ primary }}</span>
           <span class="config-summary-chip"
-            >Surface: {{ surface || (isDarkMode ? 'zinc' : 'slate') }}</span
+            >Surface: {{ surface || (isDarkMode ? "zinc" : "slate") }}</span
           >
         </div>
       </div>

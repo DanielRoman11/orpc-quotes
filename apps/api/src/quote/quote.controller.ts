@@ -1,9 +1,7 @@
 import { Controller, Logger } from '@nestjs/common'
-import { QuoteService } from './quote.service'
+import { QuoteService } from './services/quote.service'
 import { Implement, implement } from '@orpc/nest'
 import { contract } from '@repo/contract'
-import { CreateQuoteDto } from './dto/create-quote.dto'
-import { UpdateQuoteDto } from './dto/update-quote.dto'
 
 @Controller()
 export class QuoteController {
@@ -14,21 +12,19 @@ export class QuoteController {
   quote() {
     return {
       create: implement(contract.quote.create).handler(async ({ input, context }) => {
-        return this.quoteService.create(input as CreateQuoteDto, context.request.user)
+        return this.quoteService.create(input, context.request.user)
       }),
 
-      list: implement(contract.quote.list).handler(async ({ input, context }) => {
-        this.logger.debug('Contexto de la respuesta', context)
+      list: implement(contract.quote.list).handler(async ({ input }) => {
         return this.quoteService.findAll(input)
       }),
 
       find: implement(contract.quote.find).handler(async ({ input }) => {
-        return this.quoteService.findOne(input.id)
+        return this.quoteService.findOneQuoteWithCriteria(input)
       }),
 
-      update: implement(contract.quote.update).handler(async ({ input }) => {
-        const { id, ...updateDto } = input
-        return this.quoteService.update(id, updateDto as UpdateQuoteDto)
+      update: implement(contract.quote.update).handler(async ({ input, context }) => {
+        return this.quoteService.update(input, context.request.user)
       }),
 
       remove: implement(contract.quote.remove).handler(async ({ input }) => {
@@ -38,6 +34,18 @@ export class QuoteController {
       updateItemPrice: implement(contract.quote.updateItemPrice).handler(async ({ input }) => {
         return this.quoteService.updateItemPrice(input.id, input.itemId, input.price)
       }),
+
+      uploadAttachment: implement(contract.quote.uploadAttachment).handler(
+        async ({ input, context }) => {
+          return this.quoteService.uploadAttachment(input, context.request.user)
+        },
+      ),
+
+      manualLinkAttachment: implement(contract.quote.manualLinkAttachment).handler(
+        async ({ input }) => {
+          return this.quoteService.manualLinkAttachment(input)
+        },
+      ),
 
       getItemsWithoutPrice: implement(contract.quote.getItemsWithoutPrice).handler(
         async ({ input }) => {

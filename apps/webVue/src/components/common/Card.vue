@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import './Card.css'
+import "./Card.css";
 
 defineProps<{
-  title: string
-  description: string
-}>()
+  title: string;
+  description: string;
+}>();
 </script>
 
 <template>

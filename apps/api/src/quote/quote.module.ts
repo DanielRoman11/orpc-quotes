@@ -8,11 +8,12 @@ import { Attachment } from './entities/attachment.entity'
 import { UserModule } from '@/user/user.module'
 import { QuoteDriveService } from './services/quote-drive.service'
 import { QuoteDriveConfigProvider } from './config/quote-drive.config'
+import { QuoteFilesService } from './services/quote-files.service'
 
 @Module({
   imports: [TypeOrmModule.forFeature([Quote, QuoteItem, Attachment]), UserModule],
   controllers: [QuoteController],
-  providers: [QuoteService, QuoteDriveService, QuoteDriveConfigProvider],
+  providers: [QuoteService, QuoteDriveService, QuoteDriveConfigProvider, QuoteFilesService],
   exports: [QuoteService],
 })
 export class QuoteModule {}

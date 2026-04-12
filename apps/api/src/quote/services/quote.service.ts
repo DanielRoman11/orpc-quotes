@@ -1,6 +1,12 @@
 import { Injectable, Logger } from '@nestjs/common'
 import { InjectRepository } from '@nestjs/typeorm'
-import { FindOneOptions, ILike, Repository, type DeepPartial } from 'typeorm'
+import {
+  FindOneOptions,
+  ILike,
+  Repository,
+  type DeepPartial,
+  type FindOptionsRelations,
+} from 'typeorm'
 import { Quote } from '../entities/quote.entity'
 import {
   addDaysToDate,
@@ -35,26 +41,16 @@ import {
 export class QuoteService {
   private readonly logger = new Logger(QuoteService.name)
   private today = formatDateString(new Date())
-  private static readonly ALLOWED_ATTACHMENT_MIME_TYPES = new Set([
-    'application/pdf',
-    'image/png',
-    'image/jpeg',
-    'image/jpg',
-    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-    'text/plain',
-  ])
+
   constructor(
     @InjectRepository(Quote)
     private readonly quoteRepo: Repository<Quote>,
-    @InjectRepository(Attachment)
-    private readonly attachmentRepo: Repository<Attachment>,
     private readonly userService: UserService,
     private readonly quoteDriveService: QuoteDriveService,
   ) {}
 
   private async generateConsecutive() {
-    const [last, error] = await to(
+    const [last, lastError] = await to(
       this.quoteRepo.find({
         select: ['id'],
         order: { id: 'DESC' },
@@ -62,10 +58,10 @@ export class QuoteService {
       }),
     )
 
-    if (error) {
+    if (lastError) {
       throw new ORPCError('INTERNAL_SERVER_ERROR', {
         message: 'Error getting last quote',
-        cause: error,
+        cause: lastError,
       })
     }
 
@@ -180,7 +176,7 @@ export class QuoteService {
 
     const [[data, total], findCountError] = await to(
       this.quoteRepo.findAndCount({
-        relations: ['order', 'client', 'items', 'author'],
+        relations: ['client', 'items', 'author'],
         where: whereConditions,
         skip,
         take: limit,
@@ -219,12 +215,25 @@ export class QuoteService {
     return quote
   }
 
+  private buildQuoteRelations(
+    relations?: FindQuoteInput['relations'],
+  ): FindOptionsRelations<Quote> {
+    return {
+      items: {
+        product: true,
+      },
+      client: relations?.client ?? false,
+      author: relations?.author ?? false,
+      attachments: relations?.attachments ?? false,
+    }
+  }
+
   async findOneQuoteWithCriteria(input: FindQuoteInput) {
     const { id, relations } = input
     const [quote, quoteError] = await to(
       this.quoteRepo.findOne({
         where: { id },
-        relations: { ...relations },
+        relations: this.buildQuoteRelations(relations),
       }),
     )
     if (quoteError) {
@@ -236,157 +245,6 @@ export class QuoteService {
       throw new ORPCError('NOT_FOUND', { message: 'No quote found' })
     }
     return quote
-  }
-
-  async uploadAttachment(input: UploadAttachmentInput, authUser: AuthUser) {
-    if (!authUser) {
-      throw new ORPCError('UNAUTHORIZED', { message: 'Unauthorized' })
-    }
-    const file = input.file
-    if (!file) {
-      throw new ORPCError('BAD_REQUEST', { message: 'Attachment file is required' })
-    }
-
-    const mimeType = file.type
-    if (!mimeType || !QuoteService.ALLOWED_ATTACHMENT_MIME_TYPES.has(mimeType)) {
-      throw new ORPCError('UNSUPPORTED_MEDIA_TYPE', { message: 'Unsupported file type' })
-    }
-
-    const [quote, quoteError] = await to(this.findOne(input.id))
-    if (quoteError) {
-      throw new ORPCError('INTERNAL_SERVER_ERROR', {
-        message: `Error fetching quote: ${quoteError}`,
-      })
-    }
-    const displayName = input.metadata?.name ?? file.name ?? 'attachment'
-
-    const [arrayBuffer, errorArrayBuffer] = await to(file.arrayBuffer())
-    if (errorArrayBuffer) {
-      throw new ORPCError('INTERNAL_SERVER_ERROR', {
-        message: `Error converting file to array buffer: ${errorArrayBuffer}`,
-      })
-    }
-    const buffer = Buffer.from(arrayBuffer)
-    const fileStream = Readable.from(buffer)
-
-    const [user, userError] = await to(
-      this.userService.findOrCreateUser(
-        authUser.name,
-        authUser.email,
-        authUser.picture ?? undefined,
-      ),
-    )
-
-    if (userError) {
-      throw new ORPCError('INTERNAL_SERVER_ERROR', {
-        message: 'Error fetching user',
-        cause: userError,
-      })
-    }
-
-    const [driveMetadata, driveError] = await to(
-      this.quoteDriveService.uploadFile({
-        fileStream,
-        fileName: displayName,
-        mimeType,
-      }),
-    )
-
-    if (driveError) {
-      throw new ORPCError('INTERNAL_SERVER_ERROR', {
-        message: `Error uploading file: ${driveError}`,
-      })
-    }
-
-    if (driveMetadata.size <= 0) {
-      const [, deleteError] = await to(this.quoteDriveService.deleteFile(driveMetadata.fileId))
-      if (deleteError) {
-        throw new ORPCError('BAD_REQUEST', { message: 'Uploaded file cannot be empty' })
-      }
-    }
-
-    const attachment = this.attachmentRepo.create({
-      name: displayName,
-      user,
-      type: AttachmentTypeSchema.enum.upload,
-      category: input.category,
-      link: driveMetadata.url,
-      metadata: {
-        fileId: driveMetadata.fileId,
-        url: driveMetadata.url,
-        name: driveMetadata.name,
-        mimeType: driveMetadata.mimeType,
-        size: driveMetadata.size,
-        createdAt: driveMetadata.createdAt,
-        updatedAt: driveMetadata.updatedAt,
-      },
-      quote: { id: quote.id },
-    })
-
-    const [saved, saveError] = await to(this.attachmentRepo.save(attachment))
-
-    if (saveError) {
-      throw new ORPCError('INTERNAL_SERVER_ERROR', {
-        message: 'Error saving attachment',
-        cause: saveError,
-      })
-    }
-
-    if (!saved) {
-      throw new ORPCError('INTERNAL_SERVER_ERROR', { message: 'Attachment could not be created' })
-    }
-
-    this.logger.debug(`'Attachment created'${JSON.stringify(saved, null, 2)}`)
-    return saved
-  }
-
-  async manualLinkAttachment(input: ManualLinkAttachmentInput) {
-    const [quote, quoteError] = await to(this.findOne(input.id))
-
-    if (quoteError) {
-      throw new ORPCError('INTERNAL_SERVER_ERROR', {
-        message: 'Error fetching quote',
-        cause: quoteError,
-      })
-    }
-
-    if (!quote) {
-      throw new ORPCError('NOT_FOUND', { message: 'Quote not found' })
-    }
-
-    const timestamp = new Date().toISOString()
-    const metadataName = input.metadata?.name ?? input.link ?? 'file'
-
-    const attachment = this.attachmentRepo.create({
-      type: AttachmentTypeSchema.enum.link,
-      category: input.category,
-      link: input.link,
-      metadata: {
-        driveFileId: null,
-        driveWebViewLink: null,
-        name: metadataName,
-        mimeType: input.metadata?.mimeType ?? null,
-        size: null,
-        createdAt: timestamp,
-        updatedAt: timestamp,
-      },
-      quote: { id: quote.id },
-    })
-
-    const [saved, saveError] = await to(this.attachmentRepo.save(attachment))
-
-    if (saveError) {
-      throw new ORPCError('INTERNAL_SERVER_ERROR', {
-        message: 'Error saving manual link attachment',
-        cause: saveError,
-      })
-    }
-
-    if (!saved) {
-      throw new ORPCError('INTERNAL_SERVER_ERROR', { message: 'Attachment could not be created' })
-    }
-
-    return saved
   }
 
   async update(input: UpdateQuoteInput, user: AuthUser) {

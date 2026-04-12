@@ -2,11 +2,15 @@ import { Controller, Logger } from '@nestjs/common'
 import { QuoteService } from './services/quote.service'
 import { Implement, implement } from '@orpc/nest'
 import { contract } from '@repo/contract'
+import { QuoteFilesService } from './services/quote-files.service'
 
 @Controller()
 export class QuoteController {
   private readonly logger = new Logger(QuoteController.name)
-  constructor(private readonly quoteService: QuoteService) {}
+  constructor(
+    private readonly quoteService: QuoteService,
+    private readonly quoteFileService: QuoteFilesService,
+  ) {}
 
   @Implement(contract.quote)
   quote() {
@@ -35,21 +39,21 @@ export class QuoteController {
         return this.quoteService.updateItemPrice(input.id, input.itemId, input.price)
       }),
 
+      getItemsWithoutPrice: implement(contract.quote.getItemsWithoutPrice).handler(
+        async ({ input }) => {
+          return this.quoteService.getItemsWithoutPrice(input.id)
+        },
+      ),
+
       uploadAttachment: implement(contract.quote.uploadAttachment).handler(
         async ({ input, context }) => {
-          return this.quoteService.uploadAttachment(input, context.request.user)
+          return this.quoteFileService.uploadAttachment(input, context.request.user)
         },
       ),
 
       manualLinkAttachment: implement(contract.quote.manualLinkAttachment).handler(
         async ({ input }) => {
-          return this.quoteService.manualLinkAttachment(input)
-        },
-      ),
-
-      getItemsWithoutPrice: implement(contract.quote.getItemsWithoutPrice).handler(
-        async ({ input }) => {
-          return this.quoteService.getItemsWithoutPrice(input.id)
+          return this.quoteFileService.manualLinkAttachment(input)
         },
       ),
     }

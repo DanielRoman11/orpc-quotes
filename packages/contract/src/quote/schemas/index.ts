@@ -1,16 +1,14 @@
-import { ClientSchema } from "../../client/schemas/index.ts";
-import { AbstractOrderSchema } from "../../order/schemas/index.ts";
 import { ProductSchema } from "../../product/schemas/index.ts";
 import { UserSchema } from "../../user/index.ts";
+
 import z from "zod/v4";
 import "@orpc/zod/zod4";
-import { Readable } from "node:stream";
 
 export const CurrencySchema = z.enum(["COP", "USD", "EUR"]);
 export type Currency = z.infer<typeof CurrencySchema>;
 export const QuoteStatusSchema = z.enum(["En Progreso", "Aprobada"]);
 export type QuoteStatus = z.infer<typeof QuoteStatusSchema>;
-const DateInputSchema = z.string().date().or(z.string().datetime());
+const DateInputSchema = z.iso.date().or(z.iso.datetime());
 export const ApprovedBySchema = z.enum([
   "JOSE GUILLERMO MORA PINILLA",
   "CLAUDIA MILENA ROMÁN HENAO",
@@ -41,9 +39,6 @@ export const CreateQuoteInputSchema = z.object({
   status: QuoteStatusSchema.optional(),
   approvedBy: ApprovedBySchema.optional(),
   items: z.array(QuoteItemInputSchema).min(1),
-  client: ClientSchema.omit({ id: true }).extend({
-    id: z.number().positive().optional(),
-  }),
   createdAt: DateInputSchema.optional(),
 });
 export type CreateQuoteInput = z.infer<typeof CreateQuoteInputSchema>;
@@ -87,8 +82,23 @@ export const AttachmentMetadataSchema = z.object({
 });
 export type AttachmentMetadata = z.infer<typeof AttachmentMetadataSchema>;
 
+type UploadFileStream = {
+  pipe: (...args: unknown[]) => unknown;
+};
+
+const isStreamLike = (value: unknown): value is UploadFileStream => {
+  return (
+    value !== null &&
+    typeof value === "object" &&
+    "pipe" in value &&
+    typeof (value as { pipe?: unknown }).pipe === "function"
+  );
+};
+
 export const UploadFileSchema = z.object({
-  fileStream: z.instanceof(Readable),
+  fileStream: z.custom<UploadFileStream>(isStreamLike, {
+    message: "Expected a stream-like object",
+  }),
   fileName: z.string().min(1),
   mimeType: z.string().min(1).optional(),
 });
@@ -163,9 +173,7 @@ export const AbstractQuoteSchema = z.object({
 });
 
 export const QuoteSchema = AbstractQuoteSchema.extend({
-  client: ClientSchema.nullish(),
   items: z.array(QuoteItemSchema),
-  order: z.lazy(() => AbstractOrderSchema.nullish()),
   author: z.lazy(() => UserSchema).optional(),
   attachments: z.array(AttachmentSchema).optional(),
 });

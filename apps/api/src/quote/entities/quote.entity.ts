@@ -1,4 +1,3 @@
-import { Order } from '../../order/entities/order.entity'
 import { Client } from '../../client/entities/client.entity'
 import { User } from '../../user/entities/user.entity'
 import {
@@ -105,11 +104,4 @@ export class Quote {
     eager: false,
   })
   client: Relation<Client>
-
-  @OneToOne(() => Order, (order) => order.quote, {
-    cascade: ['insert', 'update'],
-    onUpdate: 'CASCADE',
-    eager: false,
-  })
-  order: Relation<Order>
 }

@@ -20,7 +20,6 @@ import { userContractRouter, type UserContractRouter } from "./user/index.ts";
 export * from "./auth/index.ts";
 export * from "./client/index.ts";
 export * from "./quote/index.ts";
-export * from "./order/index.ts";
 export * from "./product/index.ts";
 export * from "./user/index.ts";
 

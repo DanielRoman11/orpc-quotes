@@ -6,7 +6,6 @@ import { ClientModule } from './client/client.module'
 import * as Joi from 'joi'
 import { Logger, LoggerModule } from 'nestjs-pino'
 import { QuoteModule } from './quote/quote.module'
-import { OrderModule } from './order/order.module'
 import { AppController } from './app.controller'
 import { AppService } from './app.service'
 import { ProductModule } from './product/product.module'
@@ -120,7 +119,6 @@ declare module '@orpc/nest' {
     }),
     ClientModule,
     QuoteModule,
-    OrderModule,
     ProductModule,
     MailModule,
     AuthModule,

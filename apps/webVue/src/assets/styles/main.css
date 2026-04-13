@@ -38,8 +38,11 @@
   --radius-card: 12px;
   --radius-interactive: 8px;
 
-  --font-display: 'Inter', 'system-ui', 'sans-serif';
-  --font-body: 'Inter', 'system-ui', 'sans-serif';
+  --font-display: 'Nunito', 'system-ui', 'sans-serif';
+  --font-body: 'Inter Variable', 'Inter', 'system-ui', 'sans-serif';
+  --font-accent: 'Nunito Sans', 'system-ui', 'sans-serif';
+  --font-mono: 'Azeret Mono', 'monospace';
+  --font-rounded: 'Open Runde', 'sans-serif';
 }
 
 :root {

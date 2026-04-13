@@ -4,6 +4,25 @@ import './HomeView.css'
 
 <template>
   <div class="home-view">
+    <!-- Navbar -->
+    <nav class="home-nav">
+      <div class="home-nav__container">
+        <div class="home-nav__logo">
+          <img
+            src="https://hidroconsulting.com.co/svg/HidroLogoNoTxt.svg"
+            alt="Hidroconsulting"
+            class="home-nav__logo-img"
+          />
+          <span class="home-nav__logo-text">Hidroconsulting</span>
+        </div>
+        <div class="home-nav__links">
+          <a href="#resources" class="home-nav__link">Resources</a>
+          <a href="#features" class="home-nav__link">Features</a>
+          <router-link to="/login" class="home-nav__cta"> Login </router-link>
+        </div>
+      </div>
+    </nav>
+
     <!-- Hero Section -->
     <section class="home-hero">
       <div class="home-hero__container">

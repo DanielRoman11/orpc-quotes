@@ -4,6 +4,39 @@
   @apply void-canvas min-h-screen text-foreground selection:bg-primary selection:text-white;
 }
 
+/* Navbar */
+.home-nav {
+  @apply fixed top-0 left-0 right-0 z-50 px-6 py-4 transition-all duration-300;
+}
+
+.home-nav__container {
+  @apply max-w-7xl mx-auto flex items-center justify-between px-6 py-3 rounded-full bg-black/50 backdrop-blur-md;
+}
+
+.home-nav__logo {
+  @apply flex items-center gap-2;
+}
+
+.home-nav__logo-img {
+  @apply size-6;
+}
+
+.home-nav__logo-text {
+  @apply text-white font-medium text-sm tracking-tight;
+}
+
+.home-nav__links {
+  @apply flex items-center gap-8;
+}
+
+.home-nav__link {
+  @apply text-white text-sm font-normal opacity-80 hover:opacity-100 transition-opacity;
+}
+
+.home-nav__cta {
+  @apply bg-white text-black px-5 py-2 rounded-full text-sm font-medium transition-transform active:scale-95 hover:bg-white/90;
+}
+
 /* Hero Section */
 .home-hero {
   @apply relative pt-32 pb-20 px-6 overflow-hidden;

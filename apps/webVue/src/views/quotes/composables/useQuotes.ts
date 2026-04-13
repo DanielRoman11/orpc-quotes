@@ -6,9 +6,9 @@ import type { InferClientInputs, InferClientOutputs } from '@orpc/client'
 import type { Client as QuoteClient, Product, Quote, QuoteItem } from '@repo/contract'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
 import BigNumber from 'bignumber.js'
-import { useToast } from 'primevue'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
+import { toast } from 'vue-sonner'
 
 type QuoteClientInput = Pick<QuoteClient, 'companyName'> & Partial<Omit<QuoteClient, 'companyName'>>
 type ClientInputs = InferClientInputs<typeof client>
@@ -127,7 +127,6 @@ function getErrorMessage(error: unknown, fallback = 'Error desconocido') {
 
 export default function useQuotes() {
   const { getAuthorImage: fetchAuthorImage } = useAuth()
-  const toast = useToast()
   const queryClient = useQueryClient()
   const search = ref<string>('')
   const debouncedSearch = ref('')
@@ -214,12 +213,12 @@ export default function useQuotes() {
   }
 
   const getQuotesByAuthor = (author: string) => {
-    return quotes.value.filter((q) => q.author === author).length
+    return quotes.value.filter((q) => q.author?.name === author).length
   }
 
   const getTotalByAuthor = (author: string) => {
     return quotes.value
-      .filter((q) => q.author === author)
+      .filter((q) => q.author?.name === author)
       .reduce((sum, q) => {
         const price = new BigNumber(q.totalPrice || 0)
         let multiplier = new BigNumber(1)
@@ -243,13 +242,12 @@ export default function useQuotes() {
   }
 
   const getSuccessByAuthor = (author: string) => {
-    const authorQuotes = quotes.value.filter((q) => q.author === author)
+    const authorQuotes = quotes.value.filter((q) => q.author?.name === author)
     const authorTotalQuotes = new BigNumber(authorQuotes.length)
-    const authorTotalOrders = new BigNumber(authorQuotes.filter((q) => q.order).length)
 
     return authorTotalQuotes.isZero()
       ? '0.00'
-      : authorTotalOrders.dividedBy(authorTotalQuotes).times(100).toFixed(2)
+      : authorTotalQuotes.dividedBy(authorTotalQuotes).times(100).toFixed(2)
   }
 
   async function getQuotes(searchParam?: string) {
@@ -260,14 +258,6 @@ export default function useQuotes() {
     try {
       const result = await quotesQuery.refetch()
       quotes.value = ((result.data as { data?: Quote[] } | undefined)?.data ?? []) as Quote[]
-
-      // Fetch author images
-      for (const quote of quotes.value) {
-        if (!authorImages.value.has(quote.author)) {
-          authorImages.value.set(quote.author, null) // Placeholder for loading state
-          void getAuthorImage(quote.author) // Call async function without awaiting
-        }
-      }
     } catch (error) {
       console.error(error)
     }
@@ -287,22 +277,10 @@ export default function useQuotes() {
       try {
         await updateQuoteMutation.mutateAsync(normalizeQuoteUpdateInput(newData))
         await getQuotes(debouncedSearch.value)
-        toast.add({
-          severity: 'success',
-          summary: 'Actualizado',
-          detail: 'Los datos se actualizaron correctamente',
-          life: 3000,
-        })
       } catch (error) {
         console.error('Error al actualizar:', error)
         errors.value.push(error)
-        toast.add({
-          severity: 'error',
-          summary: 'Error',
-          detail: 'Error al actualizar los datos, se revirtió el cambio',
-          life: 3000,
-        })
-
+        toast.error('Error al actualizar los datos, se revirtió el cambio')
         quotes.value.splice(index, 1, prevData)
       }
     }
@@ -366,7 +344,6 @@ type EditableQuoteResponse = Quote & {
 
 export function useCreateQuote(quoteId?: string) {
   const { user } = useAuth()
-  const toast = useToast()
   const router = useRouter()
   const queryClient = useQueryClient()
   const isEditMode = computed(() => Boolean(quoteId))
@@ -795,12 +772,7 @@ export function useCreateQuote(quoteId?: string) {
       const quote = await requestJson<EditableQuoteResponse>(`/quote/${quoteId}`)
       populateFormFromQuote(quote)
     } catch (error) {
-      toast.add({
-        severity: 'error',
-        summary: 'Error loading quote',
-        detail: getErrorMessage(error),
-        life: 3000,
-      })
+      toast.error('Error loading quote', { description: getErrorMessage(error) })
       router.push('/quotes')
     } finally {
       isLoadingQuote.value = false
@@ -841,23 +813,17 @@ export function useCreateQuote(quoteId?: string) {
           })
         : await createQuoteMutation.mutateAsync(payload as CreateQuoteInput)
 
-      toast.add({
-        severity: 'success',
-        summary: quoteId ? 'Cotizacion actualizada' : 'Cotizacion creada',
-        detail: quoteId
+      toast.success(quoteId ? 'Cotizacion actualizada' : 'Cotizacion creada', {
+        description: quoteId
           ? `La cotizacion ${data.id} se actualizo correctamente.`
           : `La cotizacion ${data.id} se ha generado de manera exitosa. Con el estado "${data.status}"`,
-        life: 3000,
       })
 
       router.push('/quotes')
     } catch (error) {
       console.error(error)
-      toast.add({
-        severity: 'error',
-        summary: quoteId ? 'Error al actualizar la cotizacion' : 'Error al crear una cotizacion',
-        detail: getErrorMessage(error),
-        life: 3000,
+      toast.error(quoteId ? 'Error al actualizar la cotizacion' : 'Error al crear una cotizacion', {
+        description: getErrorMessage(error),
       })
     }
   }

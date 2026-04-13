@@ -3,17 +3,8 @@ import './QuotesView.css'
 
 import { ref, onMounted, computed, watch } from 'vue'
 import { useRouter } from 'vue-router'
-import DataTable from 'primevue/datatable'
-import Column from 'primevue/column'
-import Button from 'primevue/button'
-import Dialog from 'primevue/dialog'
-import Card from 'primevue/card'
-import InputText from 'primevue/inputtext'
-import Dropdown from 'primevue/dropdown'
-import Tag from 'primevue/tag'
 import { api } from '@/lib/http'
 import { formatCurrency } from '@/utils/common'
-import { useToast } from 'primevue/usetoast'
 
 interface QuoteItem {
   id: number | string
@@ -58,7 +49,6 @@ const statusFilter = ref('')
 const priorityFilter = ref('')
 const showStatusCard = ref(false)
 const showPriorityCard = ref(false)
-const toast = useToast()
 const confirmDeleteDialog = ref(false)
 const quoteIdToDelete = ref<string | null>(null)
 
@@ -102,12 +92,6 @@ async function fetchQuotes() {
     hasPrev.value = response.hasPrev
   } catch (error) {
     loading.value = false
-    toast.add({
-      severity: 'error',
-      summary: 'Error al cargar las cotizaciones',
-      detail: (error as { message: string }).message,
-      life: 4000,
-    })
   } finally {
     loading.value = false
   }
@@ -222,29 +206,8 @@ async function deleteQuote(quoteId: string) {
   try {
     const response = await api.delete(`/quote/${quoteId}`)
     const data = response.data
-    if (Array.isArray(data.raw) && data.raw.length === 0) {
-      toast.add({
-        severity: 'warn',
-        summary: 'Cotización eliminada',
-        detail: `Se eliminó la cotización ID: ${quoteId} (afectadas: ${data.affected})`,
-        life: 4000,
-      })
-    } else {
-      toast.add({
-        severity: 'warn',
-        summary: 'Cotización eliminada',
-        detail: `ID: ${quoteId} | Respuesta: ${JSON.stringify(data)}`,
-        life: 4000,
-      })
-    }
   } catch (error) {
     quotes.value = prevQuotes
-    toast.add({
-      severity: 'error',
-      summary: 'Error al eliminar',
-      detail: `No se pudo eliminar la cotización. Intenta de nuevo. ${(error as { message: string }).message}`,
-      life: 4000,
-    })
   }
 }
 
@@ -273,28 +236,24 @@ onMounted(() => {
 
 <template>
   <div class="quotes-view">
-    <Card class="quotes-view__hero-card">
-      <template #title>
-        <div class="quotes-view__hero-header">
-          <div class="quotes-view__hero-meta">
-            <span class="quotes-view__hero-title">Gestión de Cotizaciones</span>
-            <div class="quotes-view__hero-stats">
-              <span class="quotes-view__hero-badge">{{ total }}</span>
-              <span class="quotes-view__hero-page"> (Página {{ page }}/{{ totalPages }}) </span>
-            </div>
+    <div class="quotes-view__hero-card">
+      <div class="quotes-view__hero-header">
+        <div class="quotes-view__hero-meta">
+          <span class="quotes-view__hero-title">Gestión de Cotizaciones</span>
+          <div class="quotes-view__hero-stats">
+            <span class="quotes-view__hero-badge">{{ total }}</span>
+            <span class="quotes-view__hero-page"> (Página {{ page }}/{{ totalPages }} ) </span>
           </div>
-          <Button
-            label="Añadir cotización"
-            icon="pi pi-plus"
-            class="quotes-view__add-button"
-            @click="goToCreate"
-          />
         </div>
-      </template>
-
-      <template #content>
-        <!-- Filtros -->
-        <div class="quotes-view__filters-card">
+        <button
+          class="quotes-view__add-button"
+          @click="goToCreate"
+        >
+          Añadir cotización
+        </button>
+      </div>
+      <!-- Filtros -->
+      <div class="quotes-view__filters-card">
           <h3 class="quotes-view__filters-title">
             <i class="pi pi-filter quotes-view__filters-icon"></i>Filtros
           </h3>
@@ -309,17 +268,45 @@ onMounted(() => {
                   <i class="pi pi-filter quotes-view__filter-icon"></i>
                 </button>
 
-                <div v-if="showStatusCard" class="quotes-view__filter-popover">
-                  <Dropdown
-                    v-model="statusFilter"
-                    :options="statusOptions"
-                    optionLabel="label"
-                    optionValue="value"
-                    placeholder="Seleccionar estado"
-                    class="quotes-view__filter-select"
-                    :showClear="true"
-                  />
-                </div>
+                 <div v-if="showStatusCard" class="quotes-view__filter-popover">
+                   <select
+                     v-model="statusFilter"
+                     class="quotes-view__filter-select"
+                   >
+                     <option v-for="opt in statusOptions" :key="opt.value" :value="opt.value">
+                       {{ opt.label }}
+                     </option>
+                   </select>
+                 </div>
+               </div>
+               <div class="quotes-view__filter-dropdown-wrap">
+                 <button
+                   @click="showPriorityCard = !showPriorityCard"
+                   class="quotes-view__filter-trigger"
+                 >
+                   <span class="quotes-view__filter-label">Prioridad</span>
+                   <i class="pi pi-filter quotes-view__filter-icon"></i>
+                 </button>
+                 <div v-if="showPriorityCard" class="quotes-view__filter-popover">
+                   <select
+                     v-model="priorityFilter"
+                     class="quotes-view__filter-select"
+                   >
+                     <option v-for="opt in priorityOptions" :key="opt.value" :value="opt.value">
+                       {{ opt.label }}
+                     </option>
+                   </select>
+                 </div>
+               </div>
+             </div>
+             <div class="quotes-view__search-wrap">
+               <input
+                 v-model="searchTerm"
+                 placeholder="Buscar palabra clave..."
+                 class="quotes-view__search-input"
+                 @keyup.enter="applyFilters"
+               />
+             </div>
               </div>
 
               <div class="quotes-view__filter-dropdown-wrap">

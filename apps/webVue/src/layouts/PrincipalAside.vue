@@ -1,153 +1,87 @@
 <script setup lang="ts">
-import Button from "primevue/button";
-import Menu from "primevue/menu";
-import Configurator from "./Configurator.vue";
-import { useRouter } from "vue-router";
-import { useAuth } from "@/stores/auth";
-import { useLayout } from "@/stores/layout";
-import { ref } from "vue";
-import "./PrincipalAside.css";
+import { useRouter } from 'vue-router'
+import { useAuth } from '@/stores/auth'
 
 const menuItems = [
-  { icon: "pi pi-home", title: "Home", path: "/" },
-  { icon: "pi pi-book", title: "Quotes", path: "/quotes" },
-];
+  { icon: 'pi pi-home', title: 'Home', path: '/' },
+  { icon: 'pi pi-book', title: 'Quotes', path: '/quotes' },
+]
 
-const quickActions = [
-  { icon: "pi pi-plus-circle", title: "Quick Quote", path: "/quotes/create" },
-];
+const quickActions = [{ icon: 'pi pi-plus-circle', title: 'Quick Quote', path: '/quotes/create' }]
 
-const router = useRouter();
-const { logout, user } = useAuth();
-const { isDarkMode, toggleDarkMode } = useLayout();
-
-const showSettings = ref(false);
-const userMenu = ref();
-
-const userMenuItems = ref([
-  {
-    items: [
-      {
-        label: "Theme",
-        icon: isDarkMode ? "pi pi-sun" : "pi pi-moon",
-        command: () => toggleDarkMode(),
-      },
-      { separator: true },
-      {
-        label: "Logout",
-        icon: "pi pi-sign-out",
-        command: () => onLogout(),
-      },
-    ],
-  },
-]);
-
-function toggleUserMenu(event: Event) {
-  userMenu.value.toggle(event);
-}
+const router = useRouter()
+const { logout, user } = useAuth()
 
 async function onLogout() {
-  logout();
-  await router.push("/login");
+  logout()
+  await router.push('/login')
 }
 </script>
 
 <template>
-  <aside class="principal-aside-container">
-    <div class="principal-aside__panel">
-      <div class="principal-aside__brand-block">
+  <aside class="w-64 h-full flex flex-col bg-background border-r border-white/10 py-6 px-4">
+    <div class="flex items-center gap-3 mb-10 px-2">
+      <img
+        src="https://hidroconsulting.com.co/svg/HidroLogoNoTxt.svg"
+        alt="Hidroconsulting"
+        class="w-8 h-8"
+      />
+      <span class="text-white font-medium text-lg tracking-tight">Hidroconsulting</span>
+    </div>
+
+    <div class="mb-8">
+      <router-link
+        v-for="item in quickActions"
+        :key="item.path"
+        :to="item.path"
+        class="flex items-center gap-3 px-3 py-2 rounded-full bg-white text-black font-medium transition-transform active:scale-95 hover:bg-white/90 mb-2"
+      >
+        <i :class="['text-lg', item.icon]" />
+        <span>{{ item.title }}</span>
+      </router-link>
+    </div>
+
+    <div class="text-xs font-semibold text-muted uppercase tracking-widest mb-4 px-3">
+      Navegación
+    </div>
+
+    <nav class="flex-1">
+      <router-link
+        v-for="item in menuItems"
+        :key="item.path"
+        :to="item.path"
+        class="flex items-center gap-3 px-3 py-2 rounded-lg text-muted hover:text-white hover:bg-white/5 transition-colors mb-1"
+      >
+        <i :class="['text-lg', item.icon]" />
+        <span class="text-sm">{{ item.title }}</span>
+      </router-link>
+    </nav>
+
+    <div class="mt-auto pt-6 border-t border-white/10">
+      <div class="flex items-center gap-3 p-2 rounded-xl bg-surface blue-ring">
         <img
-          src="https://hidroconsulting.com.co/svg/HidroLogoNoTxt.svg"
-          alt="Hidroconsulting"
-          class="principal-aside__logo"
+          v-if="user?.picture"
+          :src="user.picture"
+          :alt="user.name"
+          class="w-10 h-10 rounded-full border border-white/10"
         />
-        <span class="principal-aside__brand-name">Hidroconsulting</span>
-      </div>
-
-      <nav>
-        <router-link
-          v-for="item in quickActions"
-          :key="item.icon"
-          :to="item.path"
-          class="router-link-icons"
-        >
-          <div class="quick-actions__button-container">
-            <i :class="['custom-icon', item.icon]" />
-            <span class="principal-aside__nav-label">{{ item.title }}</span>
-          </div>
-        </router-link>
-      </nav>
-
-      <div class="principal-aside__section-title">Navegación</div>
-
-      <nav class="principal-aside-content">
-        <router-link
-          v-for="item in menuItems"
-          :key="item.icon"
-          :to="item.path"
-          class="router-link-icons"
-        >
-          <div class="button-container">
-            <i :class="['custom-icon', item.icon]" />
-            <span class="principal-aside__nav-label">{{ item.title }}</span>
-          </div>
-        </router-link>
-      </nav>
-
-      <div style="margin-top: auto"></div>
-
-      <div class="principal-aside__user-section">
-        <div v-if="showSettings" class="principal-aside__settings-panel">
-          <div class="principal-aside__theme-toggle-row">
-            <span class="principal-aside__theme-label">Theme</span>
-            <Button
-              :icon="isDarkMode ? 'pi pi-moon' : 'pi pi-sun'"
-              text
-              rounded
-              class="principal-aside__theme-toggle"
-              @click="toggleDarkMode"
-            />
-          </div>
-          <Configurator />
+        <div v-else class="w-10 h-10 rounded-full bg-muted/20 flex items-center justify-center">
+          <i class="pi pi-user text-muted" />
         </div>
 
-        <Button
-          type="button"
-          class="principal-aside__user-button"
-          @click="toggleUserMenu"
+        <div class="flex-1 min-w-0">
+          <p class="text-sm font-medium text-white truncate">{{ user?.name }}</p>
+          <p class="text-xs text-muted truncate">{{ user?.email }}</p>
+        </div>
+
+        <button
+          @click="onLogout"
+          class="p-2 text-muted hover:text-white hover:bg-white/10 rounded-lg transition-colors"
+          title="Logout"
         >
-          <img
-            v-if="user?.picture"
-            :src="user.picture"
-            :alt="user.name"
-            class="principal-aside__avatar"
-          />
-          <div
-            v-else
-            class="principal-aside__avatar principal-aside__avatar--fallback"
-          >
-            <i class="pi pi-user" />
-          </div>
-
-          <div class="principal-aside__user-info">
-            <span class="principal-aside__user-name">{{ user?.name }}</span>
-            <span class="principal-aside__user-email">{{ user?.email }}</span>
-          </div>
-
-          <div class="principal-aside__user-actions">
-            <Button
-              icon="pi pi-palette"
-              text
-              rounded
-              class="p-button-sm p-0"
-              @click.stop="showSettings = !showSettings"
-            />
-            <i class="pi pi-ellipsis-v" />
-          </div>
-        </Button>
+          <i class="pi pi-sign-out" />
+        </button>
       </div>
-
-      <Menu ref="userMenu" :model="userMenuItems" :popup="true" />
     </div>
   </aside>
 </template>

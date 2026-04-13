@@ -17,7 +17,7 @@ const routes = [
     component: GoogleCallbackView,
     meta: { public: true, shell: false },
   },
-  { path: '/', component: HomeView },
+  { path: '/', component: HomeView, meta: { public: true, shell: false } },
   { path: '/quotes', component: QuotesTableView },
   { path: '/quotes/create', component: CreateQuoteView },
   { path: '/quotes/edit/:id', component: CreateQuoteView },

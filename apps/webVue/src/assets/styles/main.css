@@ -1,19 +1,71 @@
-@import "tailwindcss";
-@import "tailwindcss-primeui";
-@import "primeicons/primeicons.css";
-@custom-variant dark (&:where(.p-dark, .p-dark *));
+@import 'tailwindcss';
+
+@theme {
+  --color-background: #000000;
+  --color-foreground: #ffffff;
+
+  --color-primary: #0099ff;
+  --color-primary-foreground: #ffffff;
+  --color-primary-100: #e6f4ff;
+  --color-primary-200: #b3dfff;
+  --color-primary-contrast: #0099ff;
+
+  --color-muted: #a6a6a6;
+  --color-muted-foreground: #a6a6a6;
+
+  --color-accent: #0099ff;
+  --color-accent-foreground: #ffffff;
+
+  --color-surface: #090909;
+  --color-surface-0: #ffffff;
+  --color-surface-50: #f9fafb;
+  --color-surface-100: #f3f4f6;
+  --color-surface-200: #e5e7eb;
+  --color-surface-300: #d1d5db;
+  --color-surface-400: #9ca3af;
+  --color-surface-500: #6b7280;
+  --color-surface-600: #4b5563;
+  --color-surface-700: #374151;
+  --color-surface-800: #1f2937;
+  --color-surface-900: #111827;
+  --color-surface-950: #030712;
+  --color-surface-foreground: #ffffff;
+
+  --color-frosted: rgba(255, 255, 255, 0.1);
+  --color-blue-glow: rgba(0, 153, 255, 0.15);
+
+  --radius-pill: 100px;
+  --radius-card: 12px;
+  --radius-interactive: 8px;
+
+  --font-display: 'Inter', 'system-ui', 'sans-serif';
+  --font-body: 'Inter', 'system-ui', 'sans-serif';
+}
 
 :root {
-  --surface-0: #ffffff;
-  --surface-50: #f9fafb;
-  --surface-100: #f3f4f6;
-  --surface-200: #e5e7eb;
-  --surface-300: #d1d5db;
-  --surface-400: #9ca3af;
-  --surface-500: #6b7280;
-  --surface-600: #4b5563;
-  --surface-700: #374151;
-  --surface-800: #1f2937;
-  --surface-900: #111827;
-  --surface-950: #030712;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-body);
+}
+
+/* Custom utilities for Framer-like effects */
+@utility compressed-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.05em; /* Approximate -5.5px at 110px */
+  line-height: 0.85;
+}
+
+@utility frosted-pill {
+  background-color: var(--color-frosted);
+  border-radius: var(--radius-pill);
+  backdrop-filter: blur(4px);
+}
+
+@utility blue-ring {
+  box-shadow: 0 0 0 1px var(--color-blue-glow);
+}
+
+@utility void-canvas {
+  background-color: var(--color-background);
 }

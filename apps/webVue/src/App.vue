@@ -1,26 +1,28 @@
 <script setup lang="ts">
-import "./App.css";
+import './App.css'
 
-import AppFooter from "@/layouts/AppFooter.vue";
-import PrincipalAside from "@/layouts/PrincipalAside.vue";
-import { ScrollPanel, Toast } from "primevue";
-import { computed } from "vue";
-import { useRoute } from "vue-router";
+import AppFooter from '@/layouts/AppFooter.vue'
+import PrincipalAside from '@/layouts/PrincipalAside.vue'
+import { Toaster } from '@/components/ui/sonner'
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
 
-const route = useRoute();
-const showShell = computed(() => route.meta.shell !== false);
+const route = useRoute()
+const showShell = computed(() => route.meta.shell !== false)
 </script>
 
 <template>
-  <section v-if="showShell" class="primary-section">
+  <div v-if="showShell" class="flex h-screen w-full bg-background text-foreground overflow-hidden">
     <PrincipalAside />
-    <ScrollPanel class="scroll-panel">
-      <div class="container-div">
+    <main class="flex-1 overflow-y-auto relative">
+      <div class="container mx-auto px-4 py-8">
         <router-view />
       </div>
       <AppFooter />
-    </ScrollPanel>
-  </section>
-  <router-view v-else />
-  <Toast position="top-right" />
+    </main>
+    <Toaster />
+  </div>
+  <div v-else class="min-h-screen bg-background text-foreground">
+    <router-view />
+  </div>
 </template>

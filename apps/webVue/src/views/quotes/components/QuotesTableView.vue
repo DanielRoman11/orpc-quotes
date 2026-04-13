@@ -8,14 +8,6 @@ import {
   getQuoteAuthorName,
   useQuoteAttachments,
 } from '@/views/quotes/composables/useQuoteAttachments'
-import Button from 'primevue/button'
-import Card from 'primevue/card'
-import Column from 'primevue/column'
-import DataTable from 'primevue/datatable'
-import Dialog from 'primevue/dialog'
-import InputText from 'primevue/inputtext'
-import Paginator from 'primevue/paginator'
-import Tag from 'primevue/tag'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 
@@ -122,8 +114,11 @@ async function fetchQuotes(pageNum = 1) {
   }
 }
 
-function onPageChange(event: { page: number }) {
-  void fetchQuotes(event.page + 1)
+function onPageChange(delta: number) {
+  const newPage = page.value + delta
+  if (newPage >= 1 && newPage <= Math.ceil(total.value / limit.value)) {
+    void fetchQuotes(newPage)
+  }
 }
 
 async function showDetails(quote: QuoteTableItem) {
@@ -145,24 +140,24 @@ function goToCreate() {
 function getPrioritySeverity(priority: string) {
   switch (priority) {
     case 'Alta':
-      return 'danger'
+      return 'bg-red-500/20 text-red-400 border-red-500/30'
     case 'Normal':
-      return 'warn'
+      return 'bg-yellow-500/20 text-yellow-400 border-yellow-500/30'
     case 'Baja':
-      return 'success'
+      return 'bg-green-500/20 text-green-400 border-green-500/30'
     default:
-      return 'secondary'
+      return 'bg-white/10 text-muted border-white/10'
   }
 }
 
 function getStatusIcon(status: string) {
   switch (status) {
     case 'Aprobada':
-      return 'pi pi-check-circle text-success'
+      return 'pi pi-check-circle text-green-400'
     case 'En Progreso':
-      return 'pi pi-spin pi-spinner text-info'
+      return 'pi pi-spin pi-spinner text-blue-400'
     default:
-      return 'pi pi-circle text-surface-400'
+      return 'pi pi-circle text-muted'
   }
 }
 
@@ -235,263 +230,287 @@ onMounted(() => {
 </script>
 
 <template>
-  <section class="quotes-table">
-    <div class="quotes-table__hero">
-      <div class="quotes-table__hero-copy">
-        <p class="quotes-table__eyebrow">Quotes Workspace</p>
-        <h1 class="quotes-table__title">Track quotes with a cleaner dashboard rhythm</h1>
-        <p class="quotes-table__subtitle">
+  <section class="quotes-table space-y-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div>
+        <p class="text-muted text-sm uppercase tracking-widest mb-2">Quotes Workspace</p>
+        <h1 class="text-white text-4xl font-medium compressed-title">
+          Track quotes with a cleaner dashboard rhythm
+        </h1>
+        <p class="text-muted mt-2 max-w-xl">
           Browse quotes, review approvals, and inspect line items from one streamlined surface.
         </p>
       </div>
 
-      <div class="quotes-table__hero-actions">
-        <div class="quotes-table__search">
-          <InputText
-            v-model="search"
-            placeholder="Search quote, client, or product"
-            size="small"
-            fluid
-          />
-          <i class="pi pi-search quotes-table__search-icon" />
+      <div class="relative w-full md:w-80">
+        <input
+          v-model="search"
+          type="text"
+          placeholder="Search quote, client, or product"
+          class="w-full bg-surface border border-white/10 rounded-full py-2 px-4 pl-10 text-sm text-white focus:outline-none focus:border-primary transition-colors"
+        />
+        <i class="pi pi-search absolute left-3 top-1/2 -translate-y-1/2 text-muted text-sm" />
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="p-6 rounded-2xl bg-surface border border-white/10 blue-ring">
+        <div class="text-muted text-xs uppercase tracking-wider mb-1">Visible quotes</div>
+        <div class="text-3xl font-medium text-white">{{ quotes.length }}</div>
+        <div class="text-muted text-xs mt-1">{{ total }} total records</div>
+      </div>
+      <div class="p-6 rounded-2xl bg-surface border border-white/10 blue-ring">
+        <div class="text-muted text-xs uppercase tracking-wider mb-1">Approved now</div>
+        <div class="text-3xl font-medium text-white">{{ approvedQuotes }}</div>
+        <div class="text-muted text-xs mt-1">Current page snapshot</div>
+      </div>
+      <div class="p-6 rounded-2xl bg-surface border border-white/10 blue-ring">
+        <div class="text-muted text-xs uppercase tracking-wider mb-1">Items in view</div>
+        <div class="text-3xl font-medium text-white">{{ visibleItems }}</div>
+        <div class="text-muted text-xs mt-1">Across loaded quotes</div>
+      </div>
+      <div class="p-6 rounded-2xl bg-surface border border-white/10 blue-ring">
+        <div class="text-muted text-xs uppercase tracking-wider mb-1">Revenue in view</div>
+        <div class="text-3xl font-medium text-white">
+          {{ totalRevenue.toLocaleString('es-CO') }}
+        </div>
+        <div class="text-muted text-xs mt-1">Raw total for loaded page</div>
+      </div>
+    </div>
+
+    <div class="rounded-2xl bg-surface border border-white/10 overflow-hidden shadow-xl">
+      <div
+        class="p-6 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+      >
+        <div>
+          <h2 class="text-white text-xl font-medium">Recent quotes</h2>
+          <p class="text-muted text-xs">A compact operational view for sales and approvals.</p>
+        </div>
+        <button
+          @click="goToCreate"
+          class="bg-white text-black px-4 py-2 rounded-full text-sm font-medium flex items-center justify-center gap-2 transition-transform active:scale-95"
+        >
+          <i class="pi pi-plus text-xs" />
+          New quote
+        </button>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead
+            class="bg-white/5 text-muted uppercase text-[10px] tracking-widest border-b border-white/10"
+          >
+            <tr>
+              <th class="px-6 py-4 font-medium">Quote</th>
+              <th class="px-6 py-4 font-medium">Client</th>
+              <th class="px-6 py-4 font-medium">Author</th>
+              <th class="px-6 py-4 font-medium">Priority</th>
+              <th class="px-6 py-4 font-medium">Status</th>
+              <th class="px-6 py-4 font-medium">Total</th>
+              <th class="px-6 py-4 font-medium">Items</th>
+              <th class="px-6 py-4 font-medium text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/5">
+            <template v-if="loading">
+              <tr v-for="i in 5" :key="i" class="animate-pulse">
+                <td colspan="8" class="px-6 py-4"><div class="h-4 bg-white/5 rounded w-full" /></td>
+              </tr>
+            </template>
+            <template v-else>
+              <tr
+                v-for="quote in quotes"
+                :key="quote.id"
+                class="hover:bg-white/[0.02] transition-colors group"
+              >
+                <td class="px-6 py-4">
+                  <div class="flex flex-col">
+                    <span class="text-white font-medium">{{ quote.id }}</span>
+                    <span class="text-muted text-[10px]">{{
+                      new Date(quote.createdAt).toLocaleDateString()
+                    }}</span>
+                  </div>
+                </td>
+                <td class="px-6 py-4 text-white/80">
+                  {{ quote.client?.companyName ?? 'No client' }}
+                </td>
+                <td class="px-6 py-4">
+                  <div class="flex items-center gap-2">
+                    <img
+                      v-if="hasAuthorImage(quote)"
+                      :src="quote.authorImage"
+                      :alt="quote.author"
+                      class="w-6 h-6 rounded-full border border-white/10"
+                      referrerpolicy="no-referrer"
+                      @error="handleAuthorImageError(quote.id)"
+                    />
+                    <div
+                      v-else
+                      class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center text-[10px] text-muted"
+                    >
+                      {{ quote.author.charAt(0).toUpperCase() }}
+                    </div>
+                    <span class="text-white/80">{{ quote.author }}</span>
+                  </div>
+                </td>
+                <td class="px-6 py-4">
+                  <span
+                    :class="[
+                      'px-2 py-0.5 rounded-full text-[10px] font-medium border',
+                      getPrioritySeverity(quote.priority),
+                    ]"
+                  >
+                    {{ quote.priority }}
+                  </span>
+                </td>
+                <td class="px-6 py-4">
+                  <div class="flex items-center gap-2">
+                    <i :class="getStatusIcon(quote.status)" class="text-xs" />
+                    <span class="text-white/80">{{ quote.status }}</span>
+                  </div>
+                </td>
+                <td class="px-6 py-4">
+                  <div class="flex flex-col">
+                    <span class="text-white font-medium">{{
+                      formatMoney(quote.totalPrice, quote.currency)
+                    }}</span>
+                    <span class="text-muted text-[10px]">{{ quote.currency }}</span>
+                  </div>
+                </td>
+                <td class="px-6 py-4">
+                  <span
+                    class="px-2 py-0.5 rounded-full bg-white/10 text-muted text-[10px] font-medium border border-white/10"
+                  >
+                    {{ quote.items.length }}
+                  </span>
+                </td>
+                <td class="px-6 py-4">
+                  <div class="flex items-center justify-end gap-2">
+                    <button
+                      @click="router.push(`/quotes/edit/${quote.id}`)"
+                      class="p-2 text-muted hover:text-white hover:bg-white/10 rounded-lg transition-colors"
+                      title="Edit"
+                    >
+                      <i class="pi pi-pencil text-xs" />
+                    </button>
+                    <button
+                      @click="showDetails(quote)"
+                      class="p-2 text-muted hover:text-white hover:bg-white/10 rounded-lg transition-colors"
+                      title="Details"
+                    >
+                      <i class="pi pi-eye text-xs" />
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr v-if="!loading && quotes.length === 0">
+                <td colspan="8" class="px-6 py-12 text-center text-muted">
+                  No quotes found matching your search.
+                </td>
+              </tr>
+            </template>
+          </tbody>
+        </table>
+      </div>
+
+      <div
+        class="p-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4"
+      >
+        <div class="text-muted text-xs">Page {{ page }} of {{ Math.ceil(total / limit) }}</div>
+        <div class="flex items-center gap-2">
+          <button
+            @click="onPageChange(-1)"
+            :disabled="page === 1"
+            class="px-3 py-1 rounded-lg bg-white/5 text-white text-xs disabled:opacity-30 hover:bg-white/10 transition-colors"
+          >
+            Previous
+          </button>
+          <button
+            @click="onPageChange(1)"
+            :disabled="page >= Math.ceil(total / limit)"
+            class="px-3 py-1 rounded-lg bg-white/5 text-white text-xs disabled:opacity-30 hover:bg-white/10 transition-colors"
+          >
+            Next
+          </button>
         </div>
       </div>
     </div>
 
-    <div class="quotes-table__stats">
-      <Card class="quotes-table__stat-card">
-        <template #content>
-          <div class="quotes-table__stat-label">Visible quotes</div>
-          <div class="quotes-table__stat-value">{{ quotes.length }}</div>
-          <div class="quotes-table__stat-meta">{{ total }} total records</div>
-        </template>
-      </Card>
-
-      <Card class="quotes-table__stat-card">
-        <template #content>
-          <div class="quotes-table__stat-label">Approved now</div>
-          <div class="quotes-table__stat-value">{{ approvedQuotes }}</div>
-          <div class="quotes-table__stat-meta">Current page snapshot</div>
-        </template>
-      </Card>
-
-      <Card class="quotes-table__stat-card">
-        <template #content>
-          <div class="quotes-table__stat-label">Items in view</div>
-          <div class="quotes-table__stat-value">{{ visibleItems }}</div>
-          <div class="quotes-table__stat-meta">Across loaded quotes</div>
-        </template>
-      </Card>
-
-      <Card class="quotes-table__stat-card">
-        <template #content>
-          <div class="quotes-table__stat-label">Revenue in view</div>
-          <div class="quotes-table__stat-value">
-            {{ totalRevenue.toLocaleString('es-CO') }}
-          </div>
-          <div class="quotes-table__stat-meta">Raw total for loaded page</div>
-        </template>
-      </Card>
-    </div>
-
-    <Card class="quotes-table__table-card">
-      <template #content>
-        <div class="quotes-table__table-header">
-          <div>
-            <h2 class="quotes-table__section-title">Recent quotes</h2>
-            <p class="quotes-table__section-copy">
-              A compact operational view for sales and approvals.
-            </p>
-          </div>
-
-          <div class="quotes-table__table-controls">
-            <Button label="New quote" icon="pi pi-plus" size="small" @click="goToCreate" />
-          </div>
-        </div>
-
-        <DataTable
-          :value="quotes"
-          :loading="loading"
-          responsiveLayout="scroll"
-          scrollable
-          class="quotes-table__data-table"
-        >
-          <Column field="id" header="Quote">
-            <template #body="{ data }">
-              <div class="quotes-table__quote-id-wrap">
-                <span class="quotes-table__quote-id">{{ data.id }}</span>
-                <span class="quotes-table__quote-date">{{
-                  new Date(data.createdAt).toLocaleDateString()
-                }}</span>
-              </div>
-            </template>
-          </Column>
-
-          <Column field="client.companyName" header="Client">
-            <template #body="{ data }">
-              <span class="quotes-table__entity-primary">{{
-                data.client?.companyName ?? 'No client'
-              }}</span>
-            </template>
-          </Column>
-
-          <Column field="author" header="Author">
-            <template #body="{ data }">
-              <div class="quotes-table__client-info">
-                <img
-                  v-if="hasAuthorImage(data)"
-                  :src="data.authorImage"
-                  :alt="data.author"
-                  class="quotes-table__avatar-image"
-                  referrerpolicy="no-referrer"
-                  @error="handleAuthorImageError(data.id)"
-                />
-                <div v-else class="quotes-table__avatar-fallback">
-                  {{ data.author.charAt(0).toUpperCase() }}
-                </div>
-                <span class="quotes-table__entity-primary">{{ data.author }}</span>
-              </div>
-            </template>
-          </Column>
-
-          <Column field="priority" header="Priority">
-            <template #body="{ data }">
-              <Tag :value="data.priority" :severity="getPrioritySeverity(data.priority)" rounded />
-            </template>
-          </Column>
-
-          <Column field="status" header="Status">
-            <template #body="{ data }">
-              <div class="quotes-table__status-indicator">
-                <i :class="getStatusIcon(data.status)" />
-                <span class="quotes-table__status-text">{{ data.status }}</span>
-              </div>
-            </template>
-          </Column>
-
-          <Column field="totalPrice" header="Total">
-            <template #body="{ data }">
-              <div class="quotes-table__entity-cell">
-                <span class="quotes-table__entity-primary">{{
-                  formatMoney(data.totalPrice, data.currency)
-                }}</span>
-                <span class="quotes-table__entity-secondary">{{ data.currency }}</span>
-              </div>
-            </template>
-          </Column>
-
-          <Column field="items" header="Items">
-            <template #body="{ data }">
-              <span class="quotes-table__count-pill">{{ data.items.length }}</span>
-            </template>
-          </Column>
-
-          <Column header="Actions">
-            <template #body="{ data }">
-              <div class="quotes-table__actions">
-                <Button
-                  icon="pi pi-pencil"
-                  text
-                  rounded
-                  severity="secondary"
-                  @click="router.push(`/quotes/edit/${data.id}`)"
-                />
-                <Button
-                  icon="pi pi-eye"
-                  text
-                  rounded
-                  severity="secondary"
-                  @click="showDetails(data)"
-                />
-              </div>
-            </template>
-          </Column>
-        </DataTable>
-      </template>
-    </Card>
-
-    <div class="quotes-table__pagination">
-      <div class="quotes-table__pagination-info">
-        <span class="quotes-table__page-note"
-          >Page {{ page }} of {{ Math.ceil(total / limit) }}</span
-        >
-      </div>
-      <Paginator
-        :rows="limit"
-        :totalRecords="total"
-        :first="(page - 1) * limit"
-        template="PrevPageLink CurrentPageReport NextPageLink"
-        currentPageReportTemplate="{first} - {last} of {totalRecords}"
-        @page="onPageChange"
-      />
-    </div>
-
-    <Dialog
-      v-model:visible="showDialog"
-      modal
-      :draggable="false"
-      :style="{ width: '64rem', maxWidth: '95vw' }"
-      :header="dialogTitle"
-      @hide="closeDialog"
+    <!-- Custom Modal Backdrop -->
+    <div
+      v-if="showDialog"
+      class="fixed inset-0 z-50 flex items-center justify-center p-6 bg-black/80 backdrop-blur-sm"
+      @click.self="closeDialog"
     >
-      <div class="quotes-table__dialog-layout">
-        <div v-if="attachmentWorkflow.isLoadingQuote.value" class="quotes-table__dialog-state">
-          Loading quote detail and attachments...
-        </div>
-
+      <div
+        class="bg-surface border border-white/10 w-full max-w-5xl max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl relative"
+      >
         <div
-          v-else-if="attachmentWorkflow.quoteError.value"
-          class="quotes-table__dialog-state quotes-table__dialog-state--error"
+          class="sticky top-0 z-10 flex items-center justify-between p-6 border-b border-white/10 bg-surface/80 backdrop-blur-md"
         >
-          {{ attachmentWorkflow.quoteError.value }}
+          <h3 class="text-white text-xl font-medium">{{ dialogTitle }}</h3>
+          <button @click="closeDialog" class="p-2 text-muted hover:text-white transition-colors">
+            <i class="pi pi-times" />
+          </button>
         </div>
 
-        <template v-else-if="attachmentWorkflow.quote.value">
-          <QuoteAttachmentsPanel
-            :attachments="attachmentWorkflow.attachments.value"
-            :is-loading="attachmentWorkflow.isLoadingQuote.value"
-            :error-message="attachmentWorkflow.quoteError.value"
-          />
+        <div class="p-6 space-y-8">
+          <div v-if="attachmentWorkflow.isLoadingQuote.value" class="py-20 text-center text-muted">
+            Loading quote detail and attachments...
+          </div>
 
-          <QuoteAttachmentStepper
-            :visible="attachmentWorkflow.isAddFlowOpen.value"
-            :draft="attachmentWorkflow.draft"
-            :stage="attachmentWorkflow.workflowStage.value"
-            :submission="attachmentWorkflow.submission.value"
-            :quote-id="attachmentWorkflow.quoteId.value"
-            :is-submitting="attachmentWorkflow.isSubmitting.value"
-            :can-submit="attachmentWorkflow.canSubmit.value"
-            @open="attachmentWorkflow.openAddFlow"
-            @close="attachmentWorkflow.closeAddFlow"
-            @restart="attachmentWorkflow.openAddFlow"
-            @submit="attachmentWorkflow.submitAttachment"
-            @patch-draft="attachmentWorkflow.patchDraft"
-          />
+          <div
+            v-else-if="attachmentWorkflow.quoteError.value"
+            class="py-20 text-center text-red-400"
+          >
+            {{ attachmentWorkflow.quoteError.value }}
+          </div>
 
-          <Card class="quotes-table__dialog-summary">
-            <template #content>
-              <div class="quotes-table__dialog-grid">
+          <template v-else-if="attachmentWorkflow.quote.value">
+            <QuoteAttachmentsPanel
+              :attachments="attachmentWorkflow.attachments.value"
+              :is-loading="attachmentWorkflow.isLoadingQuote.value"
+              :error-message="attachmentWorkflow.quoteError.value"
+            />
+
+            <QuoteAttachmentStepper
+              :visible="attachmentWorkflow.isAddFlowOpen.value"
+              :draft="attachmentWorkflow.draft"
+              :stage="attachmentWorkflow.workflowStage.value"
+              :submission="attachmentWorkflow.submission.value"
+              :quote-id="attachmentWorkflow.quoteId.value"
+              :is-submitting="attachmentWorkflow.isSubmitting.value"
+              :can-submit="attachmentWorkflow.canSubmit.value"
+              @open="attachmentWorkflow.openAddFlow"
+              @close="attachmentWorkflow.closeAddFlow"
+              @restart="attachmentWorkflow.openAddFlow"
+              @submit="attachmentWorkflow.submitAttachment"
+              @patch-draft="attachmentWorkflow.patchDraft"
+            />
+
+            <div class="p-6 rounded-2xl bg-white/5 border border-white/10 blue-ring">
+              <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
                 <div>
-                  <div class="quotes-table__dialog-label">Client</div>
-                  <div class="quotes-table__dialog-value">
+                  <div class="text-muted text-xs uppercase tracking-wider mb-1">Client</div>
+                  <div class="text-white font-medium">
                     {{ getClientName(attachmentWorkflow.quote.value.client) }}
                   </div>
                 </div>
                 <div>
-                  <div class="quotes-table__dialog-label">Author</div>
-                  <div class="quotes-table__dialog-value">
+                  <div class="text-muted text-xs uppercase tracking-wider mb-1">Author</div>
+                  <div class="text-white font-medium">
                     {{ getQuoteAuthorName(attachmentWorkflow.quote.value) }}
                   </div>
                 </div>
                 <div>
-                  <div class="quotes-table__dialog-label">Status</div>
-                  <div class="quotes-table__dialog-value">
+                  <div class="text-muted text-xs uppercase tracking-wider mb-1">Status</div>
+                  <div class="text-white font-medium">
                     {{ attachmentWorkflow.quote.value.status }}
                   </div>
                 </div>
                 <div>
-                  <div class="quotes-table__dialog-label">Total</div>
-                  <div class="quotes-table__dialog-value">
+                  <div class="text-muted text-xs uppercase tracking-wider mb-1">Total</div>
+                  <div class="text-white font-medium">
                     {{
                       formatMoney(
                         attachmentWorkflow.quote.value.totalPrice,
@@ -501,32 +520,44 @@ onMounted(() => {
                   </div>
                 </div>
               </div>
-            </template>
-          </Card>
+            </div>
 
-          <DataTable
-            :value="attachmentWorkflow.quote.value.items"
-            responsiveLayout="scroll"
-            class="quotes-table__items-table"
-          >
-            <Column field="category" header="Category" />
-            <Column field="product.description" header="Description">
-              <template #body="{ data }">
-                <div class="quotes-table__entity-cell">
-                  <span class="quotes-table__entity-primary">{{ data.product.description }}</span>
-                  <span class="quotes-table__entity-secondary">{{ data.product.unit }}</span>
-                </div>
-              </template>
-            </Column>
-            <Column field="quantity" header="Qty" />
-            <Column field="price" header="Price">
-              <template #body="{ data }">
-                {{ formatMoney(data.price, attachmentWorkflow.quote.value.currency) }}
-              </template>
-            </Column>
-          </DataTable>
-        </template>
+            <div class="overflow-x-auto rounded-xl border border-white/10">
+              <table class="w-full text-left text-sm">
+                <thead
+                  class="bg-white/5 text-muted uppercase text-[10px] tracking-widest border-b border-white/10"
+                >
+                  <tr>
+                    <th class="px-6 py-4 font-medium">Category</th>
+                    <th class="px-6 py-4 font-medium">Description</th>
+                    <th class="px-6 py-4 font-medium">Qty</th>
+                    <th class="px-6 py-4 font-medium">Price</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-white/5">
+                  <tr
+                    v-for="item in attachmentWorkflow.quote.value.items"
+                    :key="item.id"
+                    class="hover:bg-white/[0.02]"
+                  >
+                    <td class="px-6 py-4 text-muted">{{ item.category }}</td>
+                    <td class="px-6 py-4">
+                      <div class="flex flex-col">
+                        <span class="text-white font-medium">{{ item.product.description }}</span>
+                        <span class="text-muted text-[10px]">{{ item.product.unit }}</span>
+                      </div>
+                    </td>
+                    <td class="px-6 py-4 text-white">{{ item.quantity }}</td>
+                    <td class="px-6 py-4 text-white">
+                      {{ formatMoney(item.price, attachmentWorkflow.quote.value.currency) }}
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </template>
+        </div>
       </div>
-    </Dialog>
+    </div>
   </section>
 </template>

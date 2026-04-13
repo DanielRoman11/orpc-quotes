@@ -1,65 +1,212 @@
 @reference '../../assets/styles/main.css';
 
 .home-view {
-  @apply relative flex min-h-[40rem] flex-col overflow-hidden rounded-2xl bg-surface-0 dark:bg-surface-900 lg:min-h-0 lg:flex-row;
+  @apply void-canvas min-h-screen text-foreground selection:bg-primary selection:text-white;
 }
 
-.home-view__layout {
-  @apply flex h-full flex-1 flex-col justify-center md:justify-normal lg:flex-row;
+/* Hero Section */
+.home-hero {
+  @apply relative pt-32 pb-20 px-6 overflow-hidden;
 }
 
-.home-view__content-wrap {
-  @apply relative z-20 flex flex-1 items-center justify-center;
+.home-hero__container {
+  @apply max-w-7xl mx-auto text-center relative z-10;
 }
 
-.home-view__content-inner {
-  @apply flex h-full items-center justify-center;
+.home-hero__title {
+  @apply compressed-title text-white text-6xl md:text-8xl lg:text-[110px] mb-6 leading-tight;
 }
 
-.home-view__content {
-  @apply w-full max-w-2xl px-6 py-12 text-center lg:p-12 lg:text-left xl:p-16;
+.home-hero__title-accent {
+  @apply text-primary;
 }
 
-.home-view__title {
-  @apply mb-6 text-4xl font-bold !leading-tight text-surface-0 dark:text-surface-0 lg:text-surface-900 xl:text-5xl;
+.home-hero__subtitle {
+  @apply text-muted-foreground text-lg md:text-xl max-w-2xl mx-auto mb-10 font-light leading-relaxed;
 }
 
-.home-view__title-highlight {
-  @apply block text-primary;
+.home-hero__actions {
+  @apply flex flex-col sm:flex-row items-center justify-center gap-4;
 }
 
-.home-view__description {
-  @apply mb-8 max-w-xl text-xl leading-normal text-surface-0/90 dark:text-surface-200 lg:max-w-none lg:text-surface-700;
+.home-btn-primary {
+  @apply bg-white text-black px-8 py-3 rounded-full font-medium transition-transform active:scale-95 hover:bg-white/90;
 }
 
-.home-view__actions {
-  @apply flex items-center justify-center gap-4 lg:justify-start;
+.home-btn-secondary {
+  @apply frosted-pill text-white px-8 py-3 rounded-full font-medium transition-all hover:bg-white/20;
 }
 
-.home-view__action-link {
-  @apply inline-flex items-center rounded-xl px-3 py-2 text-primary-500 transition-all hover:bg-primary/5 hover:text-primary-700;
+/* Hero Visual */
+.home-hero__visual-wrap {
+  @apply mt-20 max-w-6xl mx-auto relative;
 }
 
-.home-view__action-link--ghost {
-  @apply bg-transparent;
+.home-hero__glow {
+  @apply absolute -inset-1 bg-primary/20 blur-3xl rounded-full opacity-30;
 }
 
-.home-view__action-icon {
-  @apply text-xl;
+.home-hero__mock-window {
+  @apply relative rounded-2xl border border-white/10 bg-surface overflow-hidden shadow-2xl;
 }
 
-.home-view__action-label {
-  @apply ml-2;
+.home-hero__mock-toolbar {
+  @apply bg-white/5 border-b border-white/10 p-3 flex items-center gap-2;
 }
 
-.home-view__media {
-  @apply absolute inset-0 flex-1 lg:relative lg:inset-auto;
+.home-hero__mock-dots {
+  @apply flex gap-1.5;
 }
 
-.home-view__overlay {
-  @apply absolute inset-0 z-10 bg-surface-900/60 dark:bg-surface-900/80 lg:hidden;
+.home-hero__mock-dot {
+  @apply w-3 h-3 rounded-full;
 }
 
-.home-view__image {
-  @apply h-full w-full object-cover xl:[clip-path:polygon(12%_0,100%_0%,100%_100%,0_100%)];
+.home-hero__mock-dot--red {
+  @apply bg-red-500/50;
+}
+.home-hero__mock-dot--yellow {
+  @apply bg-yellow-500/50;
+}
+.home-hero__mock-dot--green {
+  @apply bg-green-500/50;
+}
+
+.home-hero__mock-url {
+  @apply mx-auto bg-white/10 rounded-md px-3 py-1 text-[10px] text-muted-foreground font-mono;
+}
+
+.home-hero__mock-content {
+  @apply p-6 grid grid-cols-12 gap-6;
+}
+
+.home-hero__mock-sidebar {
+  @apply col-span-4 space-y-4;
+}
+
+.home-hero__mock-main {
+  @apply col-span-8 bg-white/5 rounded-xl border border-white/10 p-4;
+}
+
+.home-hero__mock-skeleton {
+  @apply bg-white/10 rounded-md animate-pulse;
+}
+
+/* Features Section */
+.home-features {
+  @apply py-24 px-6 bg-background;
+}
+
+.home-features__container {
+  @apply max-w-7xl mx-auto;
+}
+
+.home-features__header {
+  @apply text-center mb-16;
+}
+
+.home-features__title {
+  @apply compressed-title text-white text-4xl md:text-6xl mb-4;
+}
+
+.home-features__subtitle {
+  @apply text-muted-foreground text-lg max-w-2xl mx-auto;
+}
+
+.home-features__grid {
+  @apply grid grid-cols-1 md:grid-cols-3 gap-6;
+}
+
+.home-feature-card {
+  @apply p-8 rounded-2xl bg-surface border border-white/10 blue-ring hover:border-primary/50 transition-colors;
+}
+
+.home-feature-card__icon-wrap {
+  @apply w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition-colors;
+}
+
+.home-feature-card__title {
+  @apply text-xl font-medium text-white mb-3;
+}
+
+.home-feature-card__text {
+  @apply text-muted-foreground leading-relaxed;
+}
+
+/* Pricing Section */
+.home-pricing {
+  @apply py-24 px-6 bg-background border-t border-white/5;
+}
+
+.home-pricing__container {
+  @apply max-w-4xl mx-auto text-center;
+}
+
+.home-pricing__title {
+  @apply compressed-title text-white text-4xl md:text-6xl mb-12;
+}
+
+.home-pricing__card-wrap {
+  @apply p-1 rounded-3xl bg-gradient-to-b from-primary/30 to-transparent;
+}
+
+.home-pricing__card {
+  @apply bg-background rounded-[22px] p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8;
+}
+
+.home-pricing__info {
+  @apply text-left;
+}
+
+.home-pricing__badge {
+  @apply px-3 py-1 rounded-full bg-primary text-white text-xs font-bold uppercase tracking-wider;
+}
+
+.home-pricing__title {
+  @apply text-3xl font-medium text-white mt-4 mb-2;
+}
+
+.home-pricing__description {
+  @apply text-muted-foreground max-w-xs;
+}
+
+.home-pricing__price-wrap {
+  @apply text-center md:text-right;
+}
+
+.home-pricing__price {
+  @apply text-5xl font-medium text-white mb-4;
+}
+
+/* Footer */
+.home-footer {
+  @apply py-20 px-6 border-t border-white/10 bg-surface/30;
+}
+
+.home-footer__container {
+  @apply max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8;
+}
+
+.home-footer__logo {
+  @apply flex items-center gap-3;
+}
+
+.home-footer__logo-img {
+  @apply w-6 h-6;
+}
+
+.home-footer__logo-text {
+  @apply text-white font-medium;
+}
+
+.home-footer__socials {
+  @apply flex items-center gap-6;
+}
+
+.home-footer__social-link {
+  @apply text-muted-foreground hover:text-white transition-colors;
+}
+
+.home-footer__copy {
+  @apply text-muted-foreground text-xs;
 }

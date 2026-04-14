@@ -1,0 +1,245 @@
+@reference '../../assets/styles/main.css';
+
+.create-quote {
+  @apply mx-auto flex w-full max-w-6xl flex-col gap-6 p-4 md:p-6 void-canvas;
+}
+
+.create-quote__header-card,
+.create-quote__section-card,
+.create-quote__summary-card,
+.create-quote__item-card,
+.create-quote__dialog-card,
+.create-quote__client-dropdown {
+  @apply border border-white/10 bg-surface rounded-2xl blue-ring;
+}
+
+.create-quote__item-card,
+.create-quote__dialog-card {
+  @apply bg-white/5 rounded-xl;
+}
+
+.create-quote__header {
+  @apply flex flex-col gap-4 md:flex-row md:items-start md:justify-between p-6;
+}
+
+.create-quote__intro,
+.create-quote__main,
+.create-quote__sidebar,
+.create-quote__summary,
+.create-quote__items-group,
+.create-quote__item-content,
+.create-quote__dialog-content {
+  @apply flex flex-col gap-4;
+}
+
+.create-quote__intro {
+  @apply gap-2;
+}
+
+.create-quote__tags,
+.create-quote__header-actions,
+.create-quote__item-badges,
+.create-quote__inline-actions {
+  @apply flex flex-wrap items-center gap-2;
+}
+
+.create-quote__badge {
+  @apply px-2 py-0.5 rounded-full text-[10px] font-medium border border-white/10;
+}
+
+.create-quote__badge--primary {
+  @apply bg-primary text-white font-bold uppercase tracking-wider;
+}
+
+.create-quote__badge--muted {
+  @apply bg-white/10 text-muted;
+}
+
+.create-quote__badge--product {
+  @apply bg-primary/20 text-primary border-primary/30;
+}
+
+.create-quote__btn-danger {
+  @apply text-red-400 hover:text-red-300 text-xs flex items-center gap-1 disabled:opacity-50;
+}
+
+.create-quote__title {
+  @apply text-3xl font-medium text-white compressed-title;
+}
+
+.create-quote__subtitle {
+  @apply mt-1 text-sm text-muted;
+}
+
+.create-quote__layout {
+  @apply grid gap-6 grid-cols-1 lg:grid-cols-2;
+}
+
+.create-quote__main,
+.create-quote__sidebar {
+  @apply gap-6;
+}
+
+.create-quote__summary-card {
+  @apply xl:sticky xl:top-6 p-6 space-y-6;
+}
+
+.create-quote__fields-grid {
+  @apply grid gap-6 grid-cols-1 md:grid-cols-2;
+}
+
+.create-quote__field {
+  @apply space-y-2;
+}
+
+.create-quote__field--full {
+  @apply md:col-span-2;
+}
+
+.create-quote__field-header {
+  @apply flex items-center justify-between gap-3;
+}
+
+.create-quote__field-header--compact {
+  @apply gap-2;
+}
+
+.create-quote__label {
+  @apply text-xs font-medium text-muted block;
+}
+
+.create-quote__input {
+  @apply w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-primary transition-colors disabled:opacity-50;
+}
+
+.create-quote__save-button {
+  @apply w-full;
+}
+
+.create-quote__client-picker {
+  @apply relative;
+}
+
+.create-quote__client-dropdown {
+  @apply absolute top-full left-0 right-0 mt-1 z-50 p-2 max-h-60 overflow-y-auto rounded-xl shadow-2xl;
+}
+
+.create-quote__client-dropdown-content {
+  @apply flex max-h-64 flex-col overflow-auto;
+}
+
+.create-quote__client-state {
+  @apply flex items-center gap-2 px-2 py-3 text-sm text-muted text-center;
+}
+
+.create-quote__client-option {
+  @apply justify-start rounded-lg w-full text-left px-3 py-2 text-sm text-white hover:bg-white/10 transition-colors mb-1;
+}
+
+.create-quote__section-title-row,
+.create-quote__item-header {
+  @apply flex flex-wrap items-center justify-between gap-3;
+}
+
+.create-quote__tabs {
+  @apply block;
+}
+
+.create-quote__tab-header {
+  @apply flex min-w-0 flex-col items-start gap-1 py-1;
+}
+
+.create-quote__tab-title {
+  @apply truncate text-sm font-medium text-white;
+}
+
+.create-quote__tab-subtitle,
+.create-quote__summary-caption,
+.create-quote__line-total-label,
+.create-quote__field-note,
+.create-quote__dialog-pagination-note {
+  @apply text-xs tracking-wide text-muted;
+}
+
+.create-quote__item-grid {
+  @apply grid gap-4;
+}
+
+.create-quote__item-grid--split {
+  @apply md:grid-cols-2;
+}
+
+.create-quote__item-grid--triple {
+  @apply md:grid-cols-3;
+}
+
+.create-quote__line-total {
+  @apply flex flex-col justify-end items-end;
+}
+
+.create-quote__line-total-value {
+  @apply mt-1 text-white font-medium;
+}
+
+.create-quote__group-action {
+  @apply flex justify-end;
+}
+
+.create-quote__summary-total {
+  @apply text-center py-6 rounded-xl bg-white/5 border border-white/10;
+}
+
+.create-quote__summary-amount {
+  @apply mt-2 text-4xl font-medium text-white;
+}
+
+.create-quote__summary-stats {
+  @apply grid grid-cols-2 gap-4;
+}
+
+.create-quote__summary-stat {
+  @apply p-3 rounded-xl bg-white/5 border border-white/10 text-center;
+}
+
+.create-quote__summary-stat-value {
+  @apply mt-1 text-xl font-medium text-white;
+}
+
+.create-quote__summary-breakdown {
+  @apply space-y-2;
+}
+
+.create-quote__summary-row {
+  @apply flex items-center justify-between py-2 border-b border-white/5 last:border-0;
+}
+
+.create-quote__summary-row-label {
+  @apply truncate text-xs text-muted;
+}
+
+.create-quote__summary-row-value {
+  @apply text-xs font-medium text-white;
+}
+
+.create-quote__product-option {
+  @apply flex w-full items-center justify-between gap-3 text-left p-3 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 transition-colors;
+}
+
+.create-quote__product-option-unit {
+  @apply text-xs text-muted font-mono;
+}
+
+.create-quote__dialog-search-row,
+.create-quote__dialog-pagination,
+.create-quote__dialog-create-action {
+  @apply flex flex-col gap-3 md:flex-row md:items-center md:justify-between;
+}
+
+.create-quote__dialog-results,
+.create-quote__dialog-create {
+  @apply flex flex-col gap-3;
+}
+
+.create-quote__product-result {
+  @apply justify-start rounded-xl border border-white/10 px-4 py-3 bg-white/5;
+}

@@ -23,6 +23,9 @@ export class User {
   })
   quotes: Relation<Quote[]>
 
+  @OneToMany(() => Quote, (quote) => quote.approvedBy)
+  approvedQuotes: Relation<Quote[]>
+
   @OneToMany(() => Attachment, (attachment) => attachment.user, {
     eager: false,
     onDelete: 'CASCADE',

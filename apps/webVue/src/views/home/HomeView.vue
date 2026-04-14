@@ -8,12 +8,7 @@ import './HomeView.css'
     <nav class="home-nav">
       <div class="home-nav__container">
         <div class="home-nav__logo">
-          <img
-            src="https://hidroconsulting.com.co/svg/HidroLogoNoTxt.svg"
-            alt="Hidroconsulting"
-            class="home-nav__logo-img"
-          />
-          <span class="home-nav__logo-text">Hidroconsulting</span>
+          <img src="/QuoterLogo.webp" alt="Quoter" class="home-nav__logo-img" />
         </div>
         <div class="home-nav__links">
           <a href="#resources" class="home-nav__link">Resources</a>
@@ -27,12 +22,12 @@ import './HomeView.css'
     <section class="home-hero">
       <div class="home-hero__container">
         <h1 class="home-hero__title">
-          Create the quotes<br />
-          <span class="home-hero__title-accent">for your clients needs</span>
+          Build better <br />
+          quotes, faster
         </h1>
         <p class="home-hero__subtitle">
-          An industrial-grade quote management system designed for precision. Centralize your
-          artifacts, automate calculations, and deliver professional quotes in seconds.
+          The industrial-grade quote management platform trusted by precision-driven teams.
+          Centralize artifacts, automate calculations, and deliver professional quotes in seconds.
         </p>
         <div class="home-hero__actions">
           <router-link to="/login" class="home-btn-primary"> Get Started </router-link>
@@ -44,14 +39,13 @@ import './HomeView.css'
       <div class="home-hero__visual-wrap">
         <div class="home-hero__glow" />
         <div class="home-hero__mock-window">
-          <!-- Mock App UI -->
           <div class="home-hero__mock-toolbar">
             <div class="home-hero__mock-dots">
               <div class="home-hero__mock-dot home-hero__mock-dot--red" />
               <div class="home-hero__mock-dot home-hero__mock-dot--yellow" />
               <div class="home-hero__mock-dot home-hero__mock-dot--green" />
             </div>
-            <div class="home-hero__mock-url">app.hidroconsulting.com/quotes/create</div>
+            <div class="home-hero__mock-url">app.quoter.com/quotes/create</div>
           </div>
           <div class="home-hero__mock-content">
             <div class="home-hero__mock-sidebar">
@@ -80,29 +74,47 @@ import './HomeView.css'
       </div>
     </section>
 
+    <!-- Showcase Gallery -->
+    <section class="home-gallery">
+      <div class="home-gallery__grid">
+        <div class="home-gallery__item gallery-item--lg">
+          <div class="home-gallery__mock-img"></div>
+        </div>
+        <div class="home-gallery__item gallery-item--sm">
+          <div class="home-gallery__mock-img"></div>
+        </div>
+        <div class="home-gallery__item gallery-item--sm">
+          <div class="home-gallery__mock-img"></div>
+        </div>
+        <div class="home-gallery__item gallery-item--lg">
+          <div class="home-gallery__mock-img"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- Feature Grid -->
     <section id="features" class="home-features">
       <div class="home-features__container">
         <div class="home-features__header">
-          <h2 class="home-features__title">Built for the modern workflow</h2>
+          <h2 class="home-features__title">Precision in every detail</h2>
           <p class="home-features__subtitle">
             Everything you need to manage quote artifacts and calculations in one unified canvas.
           </p>
         </div>
 
         <div class="home-features__grid">
-          <!-- Card 1 -->
+          <!-- AI Feature (First) -->
           <div class="home-feature-card group">
             <div class="home-feature-card__icon-wrap">
-              <i class="pi pi-bolt text-xl" />
+              <i class="pi pi-sparkles text-xl" />
             </div>
-            <h3 class="home-feature-card__title">Lightning Fast</h3>
+            <h3 class="home-feature-card__title">AI-Powered Generation</h3>
             <p class="home-feature-card__text">
-              Generate complex quotes in seconds with pre-defined templates and automated
-              calculations.
+              Skip the blank canvas. Generate complex quote structures and item lists in seconds
+              with integrated AI.
             </p>
           </div>
-          <!-- Card 2 -->
+          <!-- Feature 2 -->
           <div class="home-feature-card group">
             <div class="home-feature-card__icon-wrap">
               <i class="pi pi-cloud-upload text-xl" />
@@ -113,7 +125,7 @@ import './HomeView.css'
               truth.
             </p>
           </div>
-          <!-- Card 3 -->
+          <!-- Feature 3 -->
           <div class="home-feature-card group">
             <div class="home-feature-card__icon-wrap">
               <i class="pi pi-shield text-xl" />
@@ -157,12 +169,8 @@ import './HomeView.css'
     <footer class="home-footer">
       <div class="home-footer__container">
         <div class="home-footer__logo">
-          <img
-            src="https://hidroconsulting.com.co/svg/HidroLogoNoTxt.svg"
-            alt="Hidroconsulting"
-            class="home-footer__logo-img"
-          />
-          <span class="home-footer__logo-text">Hidroconsulting</span>
+          <img src="/QuoterLogo.webp" alt="Quoter" class="home-footer__logo-img" />
+          <span class="home-footer__logo-text">Quoter</span>
         </div>
         <div class="home-footer__socials">
           <a
@@ -183,7 +191,7 @@ import './HomeView.css'
             <i class="pi pi-globe" />
           </a>
         </div>
-        <div class="home-footer__copy">&copy; 2026 Hidroconsulting. All rights reserved.</div>
+        <div class="home-footer__copy">&copy; 2026 Quoter. All rights reserved.</div>
       </div>
     </footer>
   </div>

@@ -57,28 +57,30 @@ export class Quote {
   totalPrice: number
 
   @Column('enum', {
-    enum: [PrioritySchema.enum.Alta, PrioritySchema.enum.Normal, PrioritySchema.enum.Baja],
+    enum: [PrioritySchema.options],
   })
   priority: Priority
 
   @Column('enum', {
-    enum: [CurrencySchema.enum.COP, CurrencySchema.enum.USD, CurrencySchema.enum.EUR],
+    enum: [CurrencySchema.options],
   })
   currency: Currency
 
   @Column('enum', {
-    enum: [QuoteStatusSchema.enum.Aprobada, QuoteStatusSchema.enum['En Progreso']],
+    enum: [QuoteStatusSchema.options],
   })
   status: QuoteStatus
 
-  @Column('enum', {
-    enum: [
-      ApprovedBySchema.enum['CLAUDIA MILENA ROMÁN HENAO'],
-      ApprovedBySchema.enum['JOSE GUILLERMO MORA PINILLA'],
-    ],
+  @ManyToOne(() => User, {
     nullable: true,
+    onUpdate: 'CASCADE',
+    onDelete: 'SET NULL',
+    eager: false,
   })
-  approvedBy: ApprovedBy
+  approvedBy: Relation<User>
+
+  @Column({ type: 'timestamp', nullable: true })
+  approvedAt: Date
 
   @OneToMany(() => QuoteItem, (quoteItem) => quoteItem.quote, {
     cascade: ['insert', 'update', 'remove'],

@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const PersonTypeSchema = z.enum(["Natural", "Juridica"]);
+export const PersonTypeSchema = z.enum(["individual", "company"]);
 export type PersonType = z.infer<typeof PersonTypeSchema>;
 
 export const ClientSchema = z.object({
@@ -9,7 +9,7 @@ export const ClientSchema = z.object({
   email: z.string().nullish(),
   contact: z.string().nullish(),
   phoneNumber: z.string().nullish(),
-  personType: PersonTypeSchema.default("Juridica"),
+  personType: PersonTypeSchema.default("company"),
 });
 export type Client = z.infer<typeof ClientSchema>;
 
@@ -19,7 +19,7 @@ export const CreateClientInputSchema = z.object({
   email: z.string().nullish(),
   contact: z.string().nullish(),
   phoneNumber: z.string().nullish(),
-  personType: PersonTypeSchema.default("Juridica"),
+  personType: PersonTypeSchema.default("company"),
 });
 export type CreateClientInput = z.infer<typeof CreateClientInputSchema>;
 

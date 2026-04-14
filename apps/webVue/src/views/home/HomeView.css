@@ -4,6 +4,19 @@
   @apply void-canvas min-h-screen text-foreground selection:bg-primary selection:text-white;
 }
 
+/* Announcement Bar */
+.home-announcement {
+  @apply bg-black text-white text-center py-2 text-xs font-normal relative z-[60];
+}
+
+.home-announcement__link {
+  @apply block hover:text-primary transition-colors cursor-pointer;
+}
+
+.home-announcement__bullet {
+  @apply text-primary mx-1 inline-block;
+}
+
 /* Navbar */
 .home-nav {
   @apply fixed top-0 left-0 right-0 z-50 px-6 py-4 transition-all duration-300;
@@ -21,10 +34,6 @@
   @apply size-6;
 }
 
-.home-nav__logo-text {
-  @apply text-white font-medium text-sm tracking-tight;
-}
-
 .home-nav__links {
   @apply flex items-center gap-8;
 }
@@ -39,7 +48,7 @@
 
 /* Hero Section */
 .home-hero {
-  @apply relative pt-32 pb-20 px-6 overflow-hidden;
+  @apply relative pt-48 pb-20 px-6 overflow-hidden;
 }
 
 .home-hero__container {
@@ -47,15 +56,11 @@
 }
 
 .home-hero__title {
-  @apply compressed-title text-white text-6xl md:text-8xl lg:text-[110px] mb-6 leading-tight;
-}
-
-.home-hero__title-accent {
-  @apply text-primary;
+  @apply max-w-2xl text-white text-4xl md:text-8xl mb-6 text-pretty mx-auto font-bold scale-y-105;
 }
 
 .home-hero__subtitle {
-  @apply text-muted-foreground text-lg md:text-xl max-w-2xl mx-auto mb-10 font-light leading-relaxed;
+  @apply text-muted-foreground md:text-lg max-w-2xl mx-auto mb-10 font-bold leading-relaxed;
 }
 
 .home-hero__actions {
@@ -63,11 +68,11 @@
 }
 
 .home-btn-primary {
-  @apply bg-white text-black px-8 py-3 rounded-full font-medium transition-transform active:scale-95 hover:bg-white/90;
+  @apply bg-white text-black px-4 py-2 rounded-full font-medium text-sm transition-transform active:scale-95 hover:bg-white/90;
 }
 
 .home-btn-secondary {
-  @apply frosted-pill text-white px-8 py-3 rounded-full font-medium transition-all hover:bg-white/20;
+  @apply frosted-pill text-white px-4 py-2 rounded-full font-medium text-sm transition-all hover:bg-white/20;
 }
 
 /* Hero Visual */
@@ -98,9 +103,11 @@
 .home-hero__mock-dot--red {
   @apply bg-red-500/50;
 }
+
 .home-hero__mock-dot--yellow {
   @apply bg-yellow-500/50;
 }
+
 .home-hero__mock-dot--green {
   @apply bg-green-500/50;
 }
@@ -125,9 +132,34 @@
   @apply bg-white/10 rounded-md animate-pulse;
 }
 
+/* Showcase Gallery */
+.home-gallery {
+  @apply py-20 px-6 bg-background;
+}
+
+.home-gallery__grid {
+  @apply max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4;
+}
+
+.home-gallery__item {
+  @apply relative overflow-hidden rounded-xl bg-surface border border-white/10;
+}
+
+.gallery-item--lg {
+  @apply col-span-2 row-span-2 h-[400px];
+}
+
+.gallery-item--sm {
+  @apply h-[192px];
+}
+
+.home-gallery__mock-img {
+  @apply w-full h-full bg-gradient-to-br from-white/10 to-transparent opacity-50;
+}
+
 /* Features Section */
 .home-features {
-  @apply py-24 px-6 bg-background;
+  @apply py-32 px-6 bg-background;
 }
 
 .home-features__container {
@@ -135,11 +167,11 @@
 }
 
 .home-features__header {
-  @apply text-center mb-16;
+  @apply text-center mb-20;
 }
 
 .home-features__title {
-  @apply compressed-title text-white text-4xl md:text-6xl mb-4;
+  @apply compressed-title text-white text-4xl md:text-6xl mb-6;
 }
 
 .home-features__subtitle {
@@ -147,19 +179,19 @@
 }
 
 .home-features__grid {
-  @apply grid grid-cols-1 md:grid-cols-3 gap-6;
+  @apply grid grid-cols-1 md:grid-cols-3 gap-8;
 }
 
 .home-feature-card {
-  @apply p-8 rounded-2xl bg-surface border border-white/10 blue-ring hover:border-primary/50 transition-colors;
+  @apply p-10 rounded-2xl bg-surface border border-white/10 blue-ring hover:border-primary/50 transition-colors;
 }
 
 .home-feature-card__icon-wrap {
-  @apply w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition-colors;
+  @apply w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-8 group-hover:bg-primary group-hover:text-white transition-colors;
 }
 
 .home-feature-card__title {
-  @apply text-xl font-medium text-white mb-3;
+  @apply text-2xl font-medium text-white mb-4;
 }
 
 .home-feature-card__text {
@@ -168,7 +200,7 @@
 
 /* Pricing Section */
 .home-pricing {
-  @apply py-24 px-6 bg-background border-t border-white/5;
+  @apply py-32 px-6 bg-background border-t border-white/5;
 }
 
 .home-pricing__container {
@@ -176,7 +208,7 @@
 }
 
 .home-pricing__title {
-  @apply compressed-title text-white text-4xl md:text-6xl mb-12;
+  @apply compressed-title text-white text-4xl md:text-6xl mb-16;
 }
 
 .home-pricing__card-wrap {
@@ -208,12 +240,12 @@
 }
 
 .home-pricing__price {
-  @apply text-5xl font-medium text-white mb-4;
+  @apply text-5xl font-medium text-white mb-6;
 }
 
 /* Footer */
 .home-footer {
-  @apply py-20 px-6 border-t border-white/10 bg-surface/30;
+  @apply py-24 px-6 border-t border-white/10 bg-surface/30;
 }
 
 .home-footer__container {

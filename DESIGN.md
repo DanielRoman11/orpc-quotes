@@ -1,21 +1,30 @@
-# Design System Inspired by Framer
+# Design System Inspired by Framer (Updated — April 2026)
 
 ## 1. Visual Theme & Atmosphere
 
-Framer's website is a cinematic, tool-obsessed dark canvas that radiates the confidence of a design tool built by designers who worship craft. The entire experience is drenched in pure black — not a warm charcoal or a cozy dark gray, but an absolute void (`#000000`) that makes every element, every screenshot, every typographic flourish feel like it's floating in deep space. This is a website that treats its own product UI as the hero art, embedding full-fidelity screenshots and interactive demos directly into the narrative flow.
+Framer remains a cinematic, dark canvas, but its identity has evolved: from "design tool" to **site building platform** trusted by leading startups and Fortune 500 companies. The background remains pure absolute black (`#000000`), but the overall tone has shifted toward something more **editorial and enterprise-mature** — less nightclub for designers, more platform of record.
 
-The typography is the signature move: GT Walsheim with aggressively tight letter-spacing (as extreme as -5.5px on 110px display text) creates headlines that feel compressed, kinetic, almost spring-loaded — like words under pressure that might expand at any moment. The transition to Inter for body text is seamless, with extensive OpenType feature usage (`cv01`, `cv05`, `cv09`, `cv11`, `ss03`, `ss07`) that gives even small text a refined, custom feel. Framer Blue (`#0099ff`) is deployed sparingly but decisively — as link color, border accents, and subtle ring shadows — creating a cold, electric throughline against the warm-less black.
+The current hero headline is **"Build better sites, faster"** — more direct, more outcome-oriented, less poetic than previous iterations. The positioning is no longer exclusively for designers; it now includes teams, collaborators, and companies. The dual CTAs **"Start for free"** and **"Start with AI"** signal two distinct entry paths: the classic canvas and the new AI-generative flow.
 
-The overall effect is a nightclub for web designers: dark, precise, seductive, and unapologetically product-forward. Every section exists to showcase what the tool can do, with the website itself serving as proof of concept.
+The scrolling gallery of sites built in Framer remains the central visual argument — the product markets itself. Framer Blue (`#0099ff`) is still the sole accent color, but AI now holds a prominent role in the narrative with its own first-tier feature section.
 
-**Key Characteristics:**
+**Key changes vs. previous version:**
 
-- Pure black (`#000000`) void canvas — absolute dark, not warm or gray-tinted
-- GT Walsheim display font with extreme negative letter-spacing (-5.5px at 110px)
-- Framer Blue (`#0099ff`) as the sole accent color — cold, electric, precise
-- Pill-shaped buttons (40px–100px radius) — no sharp corners on interactive elements
-- Product screenshots as hero art — the tool IS the marketing
-- Frosted glass button variants using `rgba(255, 255, 255, 0.1)` on dark surfaces
+- Positioning: "site builder" > "design tool" — more enterprise-oriented language
+- Dual CTA: "Start for free" + "Start with AI" as two primary entry points
+- AI as a first-tier feature (first tab in the "Create, collaborate, and go live" section)
+- CMS, Collaborate, and Localization elevated to primary features
+- Announcement bar with "State of Sites '26" — thought leadership content
+- Hero is more functional and less typographically poetic
+
+**Characteristics that remain unchanged:**
+
+- Pure absolute black (`#000000`) canvas — no warm dark grays
+- GT Walsheim with extreme negative letter-spacing on displays
+- Framer Blue (`#0099ff`) as the sole chromatic accent
+- Pill-shaped buttons (40px–100px radius)
+- Product screenshots as hero art
+- Frosted glass on dark surfaces via `rgba(255, 255, 255, 0.1)`
 - Extensive OpenType feature usage across Inter for refined micro-typography
 
 ## 2. Color Palette & Roles
@@ -101,14 +110,24 @@ The overall effect is a nightclub for web designers: dark, precise, seductive, a
 - **Frosted Pill**: `rgba(255, 255, 255, 0.1)` background, black text (`#000000`), pill shape (40px radius). The glass-effect button that lives on dark surfaces — translucent, ambient, subtle
 - **Solid White Pill**: `rgb(255, 255, 255)` background, black text (`#000000`), full pill shape (100px radius), padding `10px 15px`. The primary CTA — clean, high-contrast on dark, unmissable
 - **Ghost**: No visible background, white text, relies on text styling alone. Hover reveals subtle frosted background
+- **Dual CTA pattern** *(new 2026)*: Two buttons side by side — "Start for free" (solid white) + "Start with AI" (frosted/ghost) — dual entry point pattern in the hero section
 - **Transition**: Scale-based animations (matrix transform with 0.85 scale factor), opacity transitions for reveal effects
 
 ### Cards & Containers
 
 - **Dark Surface Card**: Black or near-black (`#090909`) background, `rgba(0, 153, 255, 0.15) 0px 0px 0px 1px` blue ring shadow border, rounded corners (10px–15px radius)
 - **Elevated Card**: Multi-layer shadow — `rgba(255, 255, 255, 0.1) 0px 0.5px 0px 0.5px` (subtle top highlight) + `rgba(0, 0, 0, 0.25) 0px 10px 30px` (deep ambient shadow)
+- **Feature Tab Card** *(new 2026)*: Feature cards with tabbed navigation (AI / Design / CMS / Collaborate) — horizontal tabbed layout on black background with per-tab product screenshots
 - **Product Screenshots**: Full-width or padded within dark containers, 8px–12px border-radius for software UI previews
 - **Hover**: Subtle glow increase on Framer Blue ring shadow, or brightness shift on frosted surfaces
+
+### Announcement Bar *(new 2026)*
+
+- Sticky bar above the nav or within the hero with editorial text (e.g. "State of Sites '26 — Unlock the report now")
+- Dark background, white text, Framer Blue for the bullet indicator (`•`)
+- Pill shape or inline with no heavy borders
+- Fully clickable as a link
+- Used for thought leadership content, product launches, or major announcements
 
 ### Inputs & Forms
 
@@ -124,6 +143,14 @@ The overall effect is a nightclub for web designers: dark, precise, seductive, a
 - **CTA button**: Pill-shaped, white or frosted, positioned at right end of nav
 - **Mobile**: Collapses to hamburger menu, maintains dark theme
 - **Sticky behavior**: Nav remains fixed at top on scroll
+
+### Screenshot Gallery (Hero Gallery)
+
+- Masonry/scrolling grid of sites built in Framer
+- Mix of aspect ratios: landscape, portrait, square — intentional visual variety
+- Some with embedded video (mp4 on hover or autoplay)
+- Rounded corners 8px–12px, subtle shadows on black
+- No captions or overlaid text — the sites speak for themselves
 
 ### Image Treatment
 
@@ -204,6 +231,8 @@ Framer's elevation system is inverted from traditional light-theme designs. Inst
 - Use extensive OpenType features on Inter text (cv01, cv05, cv09, cv11, ss03, ss07)
 - Let product screenshots be the visual centerpiece — the tool markets itself
 - Apply blue ring shadows (`rgba(0, 153, 255, 0.15) 0px 0px 0px 1px`) for card containment
+- **Use the dual CTA pattern** in hero sections: one solid CTA + one AI/secondary CTA
+- **Include an announcement bar** for editorial content, thought leadership, or product launches
 
 ### Don't
 
@@ -216,6 +245,7 @@ Framer's elevation system is inverted from traditional light-theme designs. Inst
 - Create heavy drop shadows — depth is communicated through subtle rings and minimal ambients
 - Place light/white backgrounds behind content sections — the void is sacred
 - Use serif or display-weight fonts — the system is geometric sans-serif only
+- **Position Framer solely as a design tool** — current language frames it as a "site builder" oriented around outcomes
 
 ## 8. Responsive Behavior
 
@@ -248,7 +278,32 @@ Framer's elevation system is inverted from traditional light-theme designs. Inst
 - Dark background ensures screenshots maintain visual impact at any size
 - Screenshots lazy-load as user scrolls into view
 
-## 9. Agent Prompt Guide
+## 9. Product Narrative & Content *(Updated 2026)*
+
+### Current Positioning
+
+Framer no longer communicates primarily as a "design tool" but as **"the site builder trusted by leading startups and Fortune 500 companies."** The language is outcome-oriented: "Build better sites, faster" — not craft or expression.
+
+### Primary Features (hierarchy on the home page)
+
+1. **AI** — Generate layouts and advanced components in seconds; "skip the blank canvas and start designing with confidence"
+2. **Design** — Craft responsive layouts, effects, interactions, and animations
+3. **CMS** — Built-in CMS to manage and update content without touching code
+4. **Collaborate** — Collaborative editing on canvas and directly on the page, handoff-free
+
+### New Feature: AI (Wireframer)
+
+- Dedicated section for AI-powered page generation
+- Conversational chat UI with user prompt + generated pages as output
+- Generated page screenshots displayed as selectable cards
+- Language: "Generate site layouts and advanced components in seconds with AI, so you can skip the blank canvas"
+
+### Thought Leadership
+
+- **"State of Sites '26"** as a flagship editorial piece — positions Framer as an authority in the site building space
+- Announcement bar at the top of the page amplifies it as a primary content entry point
+
+## 10. Agent Prompt Guide
 
 ### Quick Color Reference
 
@@ -261,18 +316,22 @@ Framer's elevation system is inverted from traditional light-theme designs. Inst
 
 ### Example Component Prompts
 
-- "Create a hero section on pure black background with 110px GT Walsheim heading in white, letter-spacing -5.5px, line-height 0.85, and a pill-shaped white CTA button (100px radius) with black text"
+- "Create a hero section on pure black background with an 85px GT Walsheim heading 'Build better sites, faster' in white, letter-spacing -4.25px, line-height 0.95, subtitle in Inter 18px muted silver, and two pill CTAs side by side: solid white ('Start for free') and frosted glass ('Start with AI')"
 - "Design a feature card on black background with a 1px Framer Blue ring shadow border (rgba(0,153,255,0.15)), 12px border-radius, white heading in Inter at 22px weight 700, and muted silver (a6a6a6) body text"
 - "Build a navigation bar with black background, white Inter text links at 15px, and a frosted pill button (rgba(255,255,255,0.1) background, 40px radius) as the CTA"
-- "Create a product showcase section with a full-width screenshot embedded on black, 10px border-radius, subtle multi-layer shadow (white 0.5px top highlight + rgba(0,0,0,0.25) 30px ambient)"
+- "Create an announcement bar on black with text 'State of Sites '26 — Unlock the report now' in Inter 13px, a Framer Blue bullet indicator, full-width and fully clickable"
+- "Design a feature tab section with 4 tabs (AI, Design, CMS, Collaborate) on black — active tab in white text, inactive in muted silver — with a product screenshot as the content for each tab"
+- "Create a masonry screenshot gallery of sites built in Framer — mix of portrait and landscape, border-radius 10px, on pure black, no captions or overlaid text"
 - "Design a pricing card using pure black surface, Framer Blue (#0099ff) accent for the selected plan border, white text hierarchy (24px Inter bold heading, 14px regular body), and a solid white pill CTA button"
 
 ### Iteration Guide
 
 When refining existing screens generated with this design system:
 
-1. Focus on ONE component at a time — the dark canvas makes each element precious
+1. Verify the dual CTA pattern ("Start for free" / "Start with AI") is present in primary hero sections
 2. Always verify letter-spacing on GT Walsheim headings — the extreme negative tracking is non-negotiable
 3. Check that Framer Blue appears ONLY on interactive elements — never as decorative background or text color for non-links
 4. Ensure all buttons are pill-shaped — any squared corner immediately breaks the Framer aesthetic
-5. Test frosted glass surfaces by checking they have exactly `rgba(255, 255, 255, 0.1)` — too opaque looks like a bug, too transparent disappears
+5. Review that copy language is outcome-oriented ("build faster", "go live") — not just "design"
+6. AI features should always be listed first in any feature hierarchy
+7. Test frosted glass surfaces by checking they have exactly `rgba(255, 255, 255, 0.1)` — too opaque looks like a bug, too transparent disappears

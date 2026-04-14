@@ -1,3 +1,5 @@
+@reference "./assets/styles/main.css";
+
 .primary-section {
   @apply flex h-svh bg-surface-50 dark:bg-surface-950;
 }

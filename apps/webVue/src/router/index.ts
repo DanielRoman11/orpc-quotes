@@ -2,9 +2,9 @@ import { useAuth } from '@/stores/auth'
 import { createRouter, createWebHistory } from 'vue-router'
 import GoogleCallbackView from '@/views/auth/GoogleCallbackView.vue'
 import LoginView from '@/views/auth/LoginView.vue'
-import QuotesTableView from '@/views/quotes/components/QuotesTableView.vue'
+import QuotesListView from '@/views/quotes/QuotesListView.vue'
 import HomeView from '@/views/home/HomeView.vue'
-import CreateQuoteView from '@/views/quotes/components/CreateQuoteView.vue'
+import CreateQuoteView from '@/views/quotes/CreateQuoteView.vue'
 
 const routes = [
   {
@@ -18,7 +18,7 @@ const routes = [
     meta: { public: true, shell: false },
   },
   { path: '/', component: HomeView, meta: { public: true, shell: false } },
-  { path: '/quotes', component: QuotesTableView },
+  { path: '/quotes', component: QuotesListView },
   { path: '/quotes/create', component: CreateQuoteView },
   { path: '/quotes/edit/:id', component: CreateQuoteView },
 ]

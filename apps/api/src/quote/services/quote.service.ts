@@ -130,8 +130,10 @@ export class QuoteService {
 
     const items = dto.items as unknown as QuoteItem[]
     const totalPrice = Number(this.calculateTotalPrice(items))
-    const status = dto.status ?? QuoteStatusSchema.enum['En Progreso']
+    const status = dto.status ?? QuoteStatusSchema.enum['draft']
     const priority = this.calculatePriority(totalPrice, dto.currency)
+    const deliveryDate =
+      !dto.deliveryDate && status === QuoteStatusSchema.enum.sent ? this.today : undefined
 
     const quoteData: DeepPartial<Quote> = {
       author,
@@ -141,9 +143,11 @@ export class QuoteService {
       id,
       status,
       expireDate: dto.expireDate ? new Date(dto.expireDate) : addDaysToDate(this.today, 15),
-      deliveryDate: dto.status === QuoteStatusSchema.enum.Aprobada ? this.today : undefined,
+      deliveryDate,
       totalPrice,
       priority,
+      approvedBy: dto.approvedBy,
+      client: dto.client,
     } as unknown as DeepPartial<Quote>
     const [newQuote, newQuoteError] = await to(this.quoteRepo.save(quoteData))
 
@@ -169,7 +173,6 @@ export class QuoteService {
       ? [
           { id: ILike(`%${search}%`) },
           { items: { product: { description: ILike(`%${search}%`) } } },
-          { order: { id: ILike(`%${search}%`) } },
           { client: { companyName: ILike(`%${search}%`) } },
         ]
       : undefined
@@ -222,8 +225,8 @@ export class QuoteService {
       items: {
         product: true,
       },
-      client: relations?.client ?? false,
-      author: relations?.author ?? false,
+      client: relations?.client ?? true,
+      author: relations?.author ?? true,
       attachments: relations?.attachments ?? false,
     }
   }
@@ -290,6 +293,8 @@ export class QuoteService {
       totalPrice,
       priority,
       status: dto.status ?? quote.status,
+      approvedBy: dto.approvedBy ?? quote.approvedBy,
+      client: dto.client ?? quote.client,
     } as unknown as DeepPartial<Quote>
 
     const [newQuote, newQuoteError] = await to(this.quoteRepo.save(updateData))

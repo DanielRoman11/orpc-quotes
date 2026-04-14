@@ -1,4 +1,4 @@
-import { PersonType } from '@repo/contract'
+import { PersonType, PersonTypeSchema } from '@repo/contract'
 import { Quote } from '../../quote/entities/quote.entity'
 import { Column, Entity, OneToMany, PrimaryGeneratedColumn, type Relation } from 'typeorm'
 
@@ -19,7 +19,7 @@ export class Client {
   @Column({ nullable: true })
   phoneNumber?: string
 
-  @Column('enum', { enum: ['Natural', 'Juridica'], default: 'Juridica' })
+  @Column('enum', { enum: PersonTypeSchema.options, default: PersonTypeSchema.enum.company })
   personType: PersonType
 
   @OneToMany(() => Quote, (quote) => quote.client)

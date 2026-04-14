@@ -456,8 +456,10 @@ export function useCreateQuote(quoteId?: string) {
     form.value.items.forEach((item, idx) => {
       const itemErr: Record<string, string> = {}
       if (!item.quantity || item.quantity <= 0) itemErr.quantity = 'Quantity is required (>0).'
-      if (!item.product.description) itemErr.description = 'Description is required.'
-      if (!item.product.unit) itemErr.unit = 'Unit is required.'
+      if (!item.product.description || item.product.description.length < 5)
+        itemErr.description = 'Description is required (min 5 chars).'
+      if (!item.product.unit || item.product.unit.length < 1 || item.product.unit.length > 20)
+        itemErr.unit = 'Unit is required (1-20 chars).'
       err.itemsFields[idx] = itemErr
     })
 
@@ -566,27 +568,37 @@ export function useCreateQuote(quoteId?: string) {
     { immediate: true },
   )
 
-  function onClientInput(e: Event) {
-    const target = e.target as HTMLInputElement
-    const val = target.value
+  function onClientInput(e: Event | string) {
+    const val = typeof e === 'string' ? e : (e.target as HTMLInputElement).value
     clientInput.value = val
     form.value.client.companyName = val
     form.value.client.id = undefined
     clientLocked.value = false
-
     clearTimeout(clientSearchTimeout.value ?? undefined)
-
     if (!val || val.length < 2) {
       clientSuggestions.value = []
       showClientDropdown.value = false
       clientLoading.value = false
       return
     }
-
     clientLoading.value = true
     clientSearchTimeout.value = setTimeout(async () => {
       try {
         clientSearchTerm.value = val
+        await clientSuggestionsQuery.refetch()
+        showClientDropdown.value = true
+      } catch {
+        clientSuggestions.value = []
+        showClientDropdown.value = true
+      } finally {
+        clientLoading.value = false
+      }
+    }, 1000)
+
+    clientLoading.value = true
+    clientSearchTimeout.value = setTimeout(async () => {
+      try {
+        clientSearchTerm.value = clientInput.value
         await clientSuggestionsQuery.refetch()
         showClientDropdown.value = true
       } catch {
@@ -786,26 +798,27 @@ export function useCreateQuote(quoteId?: string) {
   async function submitForm() {
     if (!validateForm()) return
 
-    const payload = {
-      createdAt: toOptionalDateString(form.value.createdAt),
-      currency: form.value.currency as CreateQuoteInput['currency'],
-      approvedBy: form.value.approvedBy as CreateQuoteInput['approvedBy'],
-      client: normalizeClient(form.value.client)!,
-      items: normalizeItems(
-        form.value.items.map((item) => ({
-          quantity: item.quantity ?? 0,
-          price: item.price ?? undefined,
-          category: item.category,
-          product: {
-            description: item.product.description,
-            unit: item.product.unit ?? '',
-            id: item.product.id,
-          },
-        })),
-      )!,
-    }
-
+    isLoadingQuote.value = true
     try {
+      const payload = {
+        createdAt: toOptionalDateString(form.value.createdAt),
+        currency: form.value.currency as CreateQuoteInput['currency'],
+        approvedBy: form.value.approvedBy as CreateQuoteInput['approvedBy'],
+        client: normalizeClient(form.value.client)!,
+        items: normalizeItems(
+          form.value.items.map((item) => ({
+            quantity: item.quantity ?? 0,
+            price: item.price ?? undefined,
+            category: item.category,
+            product: {
+              description: item.product.description,
+              unit: item.product.unit ?? '',
+              id: item.product.id,
+            },
+          })),
+        )!,
+      }
+
       const data = quoteId
         ? await updateQuoteByIdMutation.mutateAsync({
             id: quoteId,
@@ -813,10 +826,10 @@ export function useCreateQuote(quoteId?: string) {
           })
         : await createQuoteMutation.mutateAsync(payload as CreateQuoteInput)
 
-      toast.success(quoteId ? 'Cotizacion actualizada' : 'Cotizacion creada', {
+      toast.success(quoteId ? 'Quote Updated' : 'Quote Created', {
         description: quoteId
-          ? `La cotizacion ${data.id} se actualizo correctamente.`
-          : `La cotizacion ${data.id} se ha generado de manera exitosa. Con el estado "${data.status}"`,
+          ? `The quote ${data.id} has been updated.`
+          : `The quote ${data.id} has been generated sucessfully. With status "${data.status}"`,
       })
 
       router.push('/quotes')
@@ -825,6 +838,8 @@ export function useCreateQuote(quoteId?: string) {
       toast.error(quoteId ? 'Error al actualizar la cotizacion' : 'Error al crear una cotizacion', {
         description: getErrorMessage(error),
       })
+    } finally {
+      isLoadingQuote.value = false
     }
   }
 

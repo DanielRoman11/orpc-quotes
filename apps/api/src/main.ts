@@ -7,6 +7,7 @@ import { apiReference } from '@scalar/nestjs-api-reference'
 import { OpenAPIGenerator } from '@orpc/openapi'
 import { ZodToJsonSchemaConverter } from '@orpc/zod/zod4'
 import { contract } from '@repo/contract'
+import { LoggerErrorInterceptor } from 'nestjs-pino'
 import fastifyMultipart from '@fastify/multipart'
 
 async function bootstrap() {
@@ -15,7 +16,7 @@ async function bootstrap() {
     new FastifyAdapter({ logger: { timestamp: true }, disableRequestLogging: true }),
     {
       bodyParser: false,
-      bufferLogs: true,
+      bufferLogs: false,
     },
   )
   await app.register(fastifyMultipart, {
@@ -31,6 +32,7 @@ async function bootstrap() {
     }),
   )
   app.useLogger(app.get(Logger))
+  app.useGlobalInterceptors(new LoggerErrorInterceptor())
   app.enableCors({ origin: 'http://localhost:5173', methods: '*' })
 
   const generator = new OpenAPIGenerator({

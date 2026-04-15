@@ -19,23 +19,10 @@ import BigNumber from 'bignumber.js'
 import { QuoteItem } from '../entities/quoteItem.entity'
 import { ORPCError } from '@orpc/server'
 import { UserService } from '@/user/user.service'
-import type {
-  AuthUser,
-  CreateQuoteInput,
-  FindAllQuotesInput,
-  ManualLinkAttachmentInput,
-  UploadAttachmentInput,
-} from '@repo/contract'
-import { Attachment } from '../entities/attachment.entity'
+import type { AuthUser, CreateQuoteInput, FindAllQuotesInput, Priority } from '@repo/contract'
 import { QuoteDriveService } from './quote-drive.service'
-import { Readable } from 'node:stream'
-import { FindQuoteInput } from '@repo/contract'
-import {
-  AttachmentTypeSchema,
-  PrioritySchema,
-  QuoteStatusSchema,
-  UpdateQuoteInput,
-} from '@repo/contract'
+import { CurrencySchema, FindQuoteInput } from '@repo/contract'
+import { PrioritySchema, QuoteStatusSchema, UpdateQuoteInput } from '@repo/contract'
 
 @Injectable()
 export class QuoteService {
@@ -70,19 +57,29 @@ export class QuoteService {
     return `FT-CO-${lastConsecutive.toString().padStart(4, '0')}`
   }
 
-  private calculatePriority(totalPrice: number, currency: string) {
-    if (!totalPrice || totalPrice === 0) {
-      return PrioritySchema.enum.Baja
+  private calculatePriority(totalPrice: number, currency: string): Priority {
+    if (!totalPrice) {
+      return PrioritySchema.enum.low
     }
 
-    const priceInCOP =
-      currency === 'USD' ? totalPrice * 4000 : currency === 'EUR' ? totalPrice * 4500 : totalPrice
+    const exchangeRates: Record<string, number> = {
+      [CurrencySchema.enum.USD]: 4000,
+      [CurrencySchema.enum.EUR]: 4500,
+      [CurrencySchema.enum.COP]: 1,
+    }
 
-    return priceInCOP > 10000000
-      ? PrioritySchema.enum.Alta
-      : priceInCOP > 5000000
-        ? PrioritySchema.enum.Normal
-        : PrioritySchema.enum.Baja
+    const rate = exchangeRates[currency] ?? 1
+    const priceInCOP = totalPrice * rate
+
+    if (priceInCOP > 10_000_000) {
+      return PrioritySchema.enum.high
+    }
+
+    if (priceInCOP > 5_000_000) {
+      return PrioritySchema.enum.medium
+    }
+
+    return PrioritySchema.enum.low
   }
 
   private calculateTotalPrice(items: QuoteItem[]) {
@@ -281,20 +278,12 @@ export class QuoteService {
     const priority = this.calculatePriority(totalPrice, dto.currency ?? quote.currency)
     const updateData: DeepPartial<Quote> = {
       ...quote,
+      ...dto,
       author,
-      annotations: dto.annotations ?? quote.annotations,
-      currency: dto.currency ?? quote.currency,
       items,
       expireDate: dto.expireDate ? new Date(dto.expireDate) : quote.expireDate,
-      deliveryDate:
-        dto.status && dto.status !== quote?.status && dto.status === QuoteStatusSchema.enum.Aprobada
-          ? this.today
-          : quote?.deliveryDate,
       totalPrice,
       priority,
-      status: dto.status ?? quote.status,
-      approvedBy: dto.approvedBy ?? quote.approvedBy,
-      client: dto.client ?? quote.client,
     } as unknown as DeepPartial<Quote>
 
     const [newQuote, newQuoteError] = await to(this.quoteRepo.save(updateData))

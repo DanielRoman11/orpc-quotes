@@ -1,0 +1,69 @@
+@reference '../../../../assets/styles/main.css';
+
+.create-quote-details {
+  @apply bg-black blue-ring rounded-xl overflow-hidden;
+}
+
+.create-quote-details__header {
+  @apply p-6 pb-4;
+}
+
+.create-quote-details__title {
+  @apply text-white text-lg font-medium;
+}
+
+.create-quote-details__description {
+  @apply text-[#a6a6a6] text-xs;
+}
+
+.create-quote-details__content {
+  @apply p-6 space-y-6;
+}
+
+.create-quote-details__grid {
+  @apply grid grid-cols-1 md:grid-cols-2 gap-6;
+}
+
+.create-quote-details__field {
+  @apply space-y-1.5;
+}
+
+.create-quote-details__label {
+  @apply text-[#a6a6a6] text-xs font-medium block;
+}
+
+.create-quote-details__input {
+  @apply bg-[#090909] border-white/10 text-white rounded-full focus:ring-[#0099ff] focus:border-[#0099ff];
+}
+
+.create-quote-details__error {
+  @apply text-red-400 text-[10px];
+}
+
+.create-quote-details__select-trigger {
+  @apply bg-[#090909] border-white/10 text-white rounded-full focus:ring-[#0099ff] focus:border-[#0099ff];
+}
+
+.create-quote-details__select-content {
+  @apply bg-[#090909] border-white/10 text-white;
+}
+
+.create-quote-details__select-item {
+  @apply focus:bg-[#0099ff]/20 focus:text-white;
+}
+
+.create-quote-details__client-input {
+  @apply bg-[#090909] border-white/10 text-white rounded-full focus:ring-[#0099ff] focus:border-[#0099ff];
+}
+
+.create-quote-details__client-dropdown {
+  @apply absolute z-50 w-full mt-1 rounded-lg shadow-2xl max-h-60 overflow-y-auto;
+}
+
+.create-quote-details__client-suggestion {
+  @apply w-full text-left px-4 py-2 text-sm text-white hover:bg-[#0099ff]/20 transition-colors border-b border-white/5 last:border-b-0;
+}
+
+.create-quote-details__client-status {
+  @apply p-4 text-center text-xs text-[#a6a6a6];
+}

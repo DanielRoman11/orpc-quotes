@@ -6,7 +6,6 @@ import {
   Entity,
   ManyToOne,
   OneToMany,
-  OneToOne,
   PrimaryColumn,
   UpdateDateColumn,
   type Relation,
@@ -14,8 +13,6 @@ import {
 import { QuoteItem } from './quoteItem.entity'
 import { Attachment } from './attachment.entity'
 import {
-  ApprovedBy,
-  ApprovedBySchema,
   Currency,
   CurrencySchema,
   Priority,
@@ -57,17 +54,17 @@ export class Quote {
   totalPrice: number
 
   @Column('enum', {
-    enum: [PrioritySchema.options],
+    enum: PrioritySchema.options,
   })
   priority: Priority
 
   @Column('enum', {
-    enum: [CurrencySchema.options],
+    enum: CurrencySchema.options,
   })
   currency: Currency
 
   @Column('enum', {
-    enum: [QuoteStatusSchema.options],
+    enum: QuoteStatusSchema.options,
   })
   status: QuoteStatus
 

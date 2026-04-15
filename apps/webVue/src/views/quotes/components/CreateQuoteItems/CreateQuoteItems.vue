@@ -1,17 +1,33 @@
 <script setup lang="ts">
+import type { CreateQuoteInput } from '@repo/contract'
+
+interface ItemError {
+  quantity?: string
+  unit?: string
+  description?: string
+}
+
+interface QuoteErrors {
+  itemsFields?: Record<number, ItemError>
+}
+
 defineProps<{
-  form: any
+  form: CreateQuoteInput
   categories: string[]
   itemCount: number
-  errors: any
+  errors: QuoteErrors
   formatCurrency: (val: number) => string
   getCategorySubtotal: (cat: string) => number
+  categoryInputs: string[]
 }>()
 
 defineEmits<{
   (e: 'add-item', category: string): void
   (e: 'remove-item', index: number): void
   (e: 'open-product-modal', index: number): void
+  (e: 'category-input', value: string, index: number): void
+  (e: 'category-blur', index: number): void
+  (e: 'update-category', oldCat: string, newCat: string): void
 }>()
 </script>
 
@@ -32,8 +48,18 @@ defineEmits<{
     <div class="create-quote__items-group">
       <div v-for="cat in categories" :key="cat" class="space-y-4">
         <div class="create-quote__section-title-row px-2">
-          <div class="flex items-center gap-2">
-            <span class="text-white font-medium text-sm">{{ cat }}</span>
+          <div class="flex items-center gap-3">
+            <div class="relative group">
+              <input
+                :value="cat"
+                @blur="(e) => $emit('update-category', cat, (e.target as HTMLInputElement).value)"
+                class="border-b-2 border-b-white/5 p-1 px-2 font-medium text-sm focus:border-b-accent/30 outline-none transition-all w-40"
+                placeholder="Category"
+              />
+              <i
+                class="pi pi-pencil absolute right-2 top-1/2 -translate-y-1/2 text-white/20 text-[10px] group-hover:text-white/50 transition-colors pointer-events-none"
+              />
+            </div>
             <span class="text-muted text-[10px]">{{
               formatCurrency(getCategorySubtotal(cat))
             }}</span>
@@ -59,7 +85,7 @@ defineEmits<{
                     Item {{ form.items.indexOf(item) + 1 }}
                   </span>
                   <span
-                    v-if="item.product.id"
+                    v-if="item.product?.id"
                     class="create-quote__badge create-quote__badge--product"
                   >
                     Linked product
@@ -100,7 +126,7 @@ defineEmits<{
                     class="create-quote__input"
                   />
                 </div>
-                <div class="create-quote__field">
+                <div class="create-quote__field" v-if="item.product">
                   <label class="create-quote__label">Unit</label>
                   <input
                     v-model="item.product.unit"
@@ -116,6 +142,15 @@ defineEmits<{
                     Unit is required.
                   </p>
                 </div>
+                <div class="create-quote__field" v-else>
+                  <label class="create-quote__label">Unit</label>
+                  <input
+                    type="text"
+                    class="create-quote__input"
+                    placeholder="Select a product first"
+                    disabled
+                  />
+                </div>
               </div>
 
               <div class="space-y-2">
@@ -126,11 +161,19 @@ defineEmits<{
                     class="text-primary text-[10px] hover:underline flex items-center gap-1"
                   >
                     <i class="pi pi-search text-[10px]" />
-                    {{ item.product.id ? 'Change product' : 'Select product' }}
+                    {{ item.product?.id ? 'Change product' : 'Select product' }}
                   </button>
                 </div>
                 <textarea
+                  v-if="item.product"
                   v-model="item.product.description"
+                  rows="3"
+                  class="create-quote__input"
+                  placeholder="Select a product from the dialog"
+                  disabled
+                ></textarea>
+                <textarea
+                  v-else
                   rows="3"
                   class="create-quote__input"
                   placeholder="Select a product from the dialog"

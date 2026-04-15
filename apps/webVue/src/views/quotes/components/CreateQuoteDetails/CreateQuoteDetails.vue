@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, type Ref } from 'vue'
+import { computed, ref } from 'vue'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
@@ -12,93 +12,92 @@ import {
 } from '@/components/ui/select'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Calendar } from '@/components/ui/calendar'
-import {
-  parseDate,
-  getLocalTimeZone,
-  CalendarDate,
-  today,
-  type DateValue,
-} from '@internationalized/date'
-import { cn } from '@/lib/utils'
+import { type DateValue } from '@internationalized/date'
 import { ChevronDownIcon } from 'lucide-vue-next'
+import type { CreateQuoteInput, Client as QuoteClient } from '@repo/contract'
+import './CreateQuoteDetails.css'
+
+type FormErrors = Record<string, unknown> & {
+  itemsFields?: Record<string, string>[]
+}
 
 const props = defineProps<{
-  form: any
-  currencies: any[]
-  approvedByOptions: any[]
+  form: CreateQuoteInput
+  currencies: { label: string; value: string }[]
   clientInput: string
-  clientSuggestions: any[]
+  clientSuggestions: QuoteClient[]
   showClientDropdown: boolean
   clientLoading: boolean
   clientLocked: boolean
-  errors: any
+  calendarInput: DateValue
+  errors: FormErrors
 }>()
 
 const emit = defineEmits<{
-  (e: 'update:form', value: any): void
+  (e: 'update:form', value: CreateQuoteInput): void
   (e: 'client-input', value: string): void
   (e: 'client-focus', event: FocusEvent): void
   (e: 'client-blur', event: FocusEvent): void
-  (e: 'select-client', suggestion: any): void
+  (e: 'select-client', suggestion: QuoteClient): void
   (e: 'cancel-client'): void
+  (e: 'calendar-input', value: DateValue): void
 }>()
 
-const calendarDate = ref(today(getLocalTimeZone())) as Ref<DateValue>
+const formModel = computed({
+  get: () => props.form,
+  set: (value: CreateQuoteInput) => {
+    emit('update:form', value)
+  },
+})
+
 const isCalendarOpen = ref(false)
-const defaultCalendarPlaceholder = today(getLocalTimeZone())
 
 function handleClientInput(val: string | number) {
   emit('client-input', String(val))
 }
 
-function handleDateSelect(value: DateValue | undefined) {
-  if (!value) {
-    return
-  }
-  calendarDate.value = value
+function handleCalendarInput(value: DateValue | undefined) {
+  if (!value) return
+
+  emit('calendar-input', value)
   isCalendarOpen.value = false
 }
 </script>
 
 <template>
-  <Card class="bg-black border-[#0099ff]/15 rounded-xl overflow-hidden">
-    <CardHeader class="p-6 pb-4">
-      <CardTitle class="text-white text-lg font-medium">Quote details</CardTitle>
-      <CardDescription class="text-[#a6a6a6] text-xs">
+  <Card class="create-quote-details">
+    <CardHeader class="create-quote-details__header">
+      <CardTitle class="create-quote-details__title">Quote details</CardTitle>
+      <CardDescription class="create-quote-details__description">
         Core information used to create the quote
       </CardDescription>
     </CardHeader>
 
-    <CardContent class="p-6 space-y-6">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <CardContent class="create-quote-details__content">
+      <div class="create-quote-details__grid">
         <!-- Author -->
-        <div class="space-y-1.5">
-          <label class="text-[#a6a6a6] text-xs font-medium block">Author</label>
+        <div class="create-quote-details__field">
+          <label class="create-quote-details__label">Author</label>
           <Input
-            v-model="form.author"
+            :model-value="form.author"
             type="text"
-            placeholder="Who is creating this quote?"
             disabled
-            class="bg-[#090909] border-white/10 text-white focus:ring-[#0099ff] focus:border-[#0099ff]"
+            class="create-quote-details__input"
           />
-          <p v-if="errors.author" class="text-red-400 text-[10px]">Author is required.</p>
+          <p v-if="errors.author" class="create-quote-details__error">Author is required.</p>
         </div>
 
         <!-- Creation Date -->
-        <div class="space-y-1.5">
-          <label class="text-[#a6a6a6] text-xs font-medium block">Creation date</label>
+        <div class="create-quote-details__field">
+          <label class="create-quote-details__label">Creation date</label>
           <Popover v-model:open="isCalendarOpen">
             <PopoverTrigger as-child>
               <Button
                 id="date-picker"
                 variant="outline"
-                class="w-full justify-between text-left font-normal bg-[#090909] border-white/10 text-white hover:bg-white/5 focus:ring-[#0099ff] focus:border-[#0099ff]"
+                class="w-full justify-between text-left font-normal bg-[#090909] border-white/10 text-white hover:bg-white/5 focus:ring-[#0099ff] focus:border-[#0099ff] rounded-full"
               >
-                {{
-                  calendarDate
-                    ? calendarDate.toDate(getLocalTimeZone()).toLocaleDateString()
-                    : 'Select date'
-                }}
+                {{ calendarInput ?? 'Select date' }}
                 <ChevronDownIcon />
               </Button>
             </PopoverTrigger>
@@ -107,65 +106,45 @@ function handleDateSelect(value: DateValue | undefined) {
               align="start"
             >
               <Calendar
-                :model-value="calendarDate"
-                @update:model-value="handleDateSelect"
-                :defaultPlaceholder="defaultCalendarPlaceholder"
+                :model-value="calendarInput"
+                @update:model-value="handleCalendarInput"
+                :default-value="calendarInput"
               />
             </PopoverContent>
           </Popover>
-          <p v-if="errors.createdAt" class="text-red-400 text-[10px]">Creation date is required.</p>
+          <p v-if="errors.createdAt" class="create-quote-details__error">
+            Creation date is required.
+          </p>
         </div>
 
         <!-- Currency -->
-        <div class="space-y-1.5">
-          <label class="text-[#a6a6a6] text-xs font-medium block">Currency</label>
-          <Select v-model="form.currency">
-            <SelectTrigger
-              class="bg-[#090909] border-white/10 text-white focus:ring-[#0099ff] focus:border-[#0099ff]"
-            >
+        <div class="create-quote-details__field">
+          <label class="create-quote-details__label">Currency</label>
+
+          <Select v-model="formModel.currency">
+            <SelectTrigger class="create-quote-details__select-trigger">
               <SelectValue placeholder="Select currency" />
             </SelectTrigger>
-            <SelectContent class="bg-[#090909] border-white/10 text-white">
+
+            <SelectContent class="create-quote-details__select-content">
               <SelectItem
                 v-for="cur in currencies"
                 :key="cur.value"
                 :value="cur.value"
-                class="focus:bg-[#0099ff]/20 focus:text-white"
+                class="create-quote-details__select-item"
               >
                 {{ cur.label }}
               </SelectItem>
             </SelectContent>
           </Select>
-          <p v-if="errors.currency" class="text-red-400 text-[10px]">Currency is required.</p>
-        </div>
 
-        <!-- Approved By -->
-        <div class="space-y-1.5">
-          <label class="text-[#a6a6a6] text-xs font-medium block">Approved by</label>
-          <Select v-model="form.approvedBy">
-            <SelectTrigger
-              class="bg-[#090909] border-white/10 text-white focus:ring-[#0099ff] focus:border-[#0099ff]"
-            >
-              <SelectValue placeholder="Select approver" />
-            </SelectTrigger>
-            <SelectContent class="bg-[#090909] border-white/10 text-white">
-              <SelectItem
-                v-for="opt in approvedByOptions"
-                :key="opt.value"
-                :value="opt.value"
-                class="focus:bg-[#0099ff]/20 focus:text-white"
-              >
-                {{ opt.label }}
-              </SelectItem>
-            </SelectContent>
-          </Select>
-          <p v-if="errors.approvedBy" class="text-red-400 text-[10px]">Approver is required.</p>
+          <p v-if="errors.currency" class="create-quote-details__error">Currency is required.</p>
         </div>
 
         <!-- Client Company -->
-        <div class="space-y-1.5 md:col-span-2">
+        <div class="create-quote-details__field md:col-span-2">
           <div class="flex items-center justify-between">
-            <label class="text-[#a6a6a6] text-xs font-medium block">Client company</label>
+            <label class="create-quote-details__label">Client company</label>
             <Button
               v-if="clientLocked"
               variant="ghost"
@@ -184,13 +163,13 @@ function handleDateSelect(value: DateValue | undefined) {
               :disabled="clientLocked"
               @focus="$emit('client-focus', $event)"
               @blur="$emit('client-blur', $event)"
-              class="bg-[#090909] border-white/10 text-white focus:ring-[#0099ff] focus:border-[#0099ff]"
+              class="create-quote-details__client-input"
             />
             <div
               v-if="showClientDropdown && !clientLocked"
-              class="absolute z-50 w-full mt-1 bg-[#090909] border border-white/10 rounded-lg shadow-2xl max-h-60 overflow-y-auto"
+              class="create-quote-details__client-dropdown"
             >
-              <div v-if="clientLoading" class="p-4 text-center text-xs text-[#a6a6a6]">
+              <div v-if="clientLoading" class="create-quote-details__client-status">
                 <i class="pi pi-spin pi-spinner mr-2" />
                 Searching suggestions...
               </div>
@@ -199,20 +178,22 @@ function handleDateSelect(value: DateValue | undefined) {
                   v-for="suggestion in clientSuggestions"
                   :key="suggestion.id"
                   @mousedown.prevent="() => $emit('select-client', suggestion)"
-                  class="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#0099ff]/20 transition-colors border-b border-white/5 last:border-b-0"
+                  class="create-quote-details__client-suggestion"
                 >
                   {{ suggestion.companyName }}
                 </button>
                 <div
                   v-if="clientSuggestions.length === 0"
-                  class="p-4 text-center text-xs text-[#a6a6a6]"
+                  class="create-quote-details__client-status"
                 >
                   No suggestions found.
                 </div>
               </template>
             </div>
           </div>
-          <p v-if="errors.companyName" class="text-red-400 text-[10px]">The client is required.</p>
+          <p v-if="errors.companyName" class="create-quote-details__error">
+            The client is required.
+          </p>
         </div>
       </div>
     </CardContent>

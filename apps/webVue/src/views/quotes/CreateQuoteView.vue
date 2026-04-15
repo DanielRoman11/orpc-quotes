@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import './CreateQuoteView.css'
 
-import { useCreateQuote } from './composables/useQuotes'
+import { useCreateQuote } from './composables/useCreateQuotes'
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import CreateQuoteHeader from './components/CreateQuoteHeader/CreateQuoteHeader.vue'
@@ -16,7 +16,6 @@ const quoteId = typeof route.params.id === 'string' ? route.params.id : undefine
 const {
   form,
   currencies,
-  approvedByOptions,
   isEditMode,
   isLoadingQuote,
   clientInput,
@@ -27,6 +26,8 @@ const {
   onClientInput,
   onClientFocus,
   onClientBlur,
+  calendarInput,
+  onCalendarInput,
   selectClientSuggestion,
   cancelClientSelection,
   getCategories,
@@ -52,6 +53,11 @@ const {
   formatCurrency,
   getCategorySubtotal,
   totalGeneral,
+  updateForm,
+  categoryInputs,
+  onCategoryInput,
+  onCategoryBlur,
+  updateCategory,
 } = useCreateQuote(quoteId)
 
 const router = useRouter()
@@ -91,18 +97,20 @@ function goBack() {
         <CreateQuoteDetails
           :form="form"
           :currencies="currencies"
-          :approved-by-options="approvedByOptions"
           :client-input="clientInput"
           :client-suggestions="clientSuggestions"
           :show-client-dropdown="showClientDropdown"
           :client-loading="clientLoading"
           :client-locked="clientLocked"
+          :calendar-input="calendarInput"
           :errors="errors"
           @client-input="onClientInput"
           @client-focus="onClientFocus"
           @client-blur="onClientBlur"
           @select-client="selectClientSuggestion"
           @cancel-client="cancelClientSelection"
+          @calendar-input="onCalendarInput"
+          @update-form="updateForm"
         />
 
         <CreateQuoteItems
@@ -112,9 +120,13 @@ function goBack() {
           :errors="errors"
           :format-currency="formatCurrency"
           :get-category-subtotal="getCategorySubtotal"
+          :category-inputs="categoryInputs"
           @add-item="addItemToCategory"
           @remove-item="removeItem"
           @open-product-modal="openProductModal"
+          @category-input="onCategoryInput"
+          @category-blur="onCategoryBlur"
+          @update-category="updateCategory"
         />
       </div>
 

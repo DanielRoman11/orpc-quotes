@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { CreateProductInput } from '@repo/contract'
+
 defineProps<{
   show: boolean
   productSearchInput: string
@@ -6,7 +8,7 @@ defineProps<{
   productSearchLoading: boolean
   productSearchPage: number
   productSearchTotal: number
-  createProductForm: any
+  createProductForm: CreateProductInput
   createProductLoading: boolean
   createProductError: string | null
 }>()
@@ -129,7 +131,7 @@ defineEmits<{
             <div class="create-quote__field">
               <label class="create-quote__label">Description</label>
               <input
-                v-model="createProductForm.description"
+                @update:v-model="createProductForm.description"
                 type="text"
                 class="create-quote__input"
                 placeholder="New product description"
@@ -138,7 +140,7 @@ defineEmits<{
             <div class="create-quote__field">
               <label class="create-quote__label">Unit</label>
               <input
-                v-model="createProductForm.unit"
+                @update:v-model="createProductForm.unit"
                 type="text"
                 class="create-quote__input"
                 placeholder="Unit"

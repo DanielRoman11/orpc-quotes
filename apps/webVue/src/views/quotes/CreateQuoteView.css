@@ -4,13 +4,13 @@
   @apply mx-auto flex w-full max-w-6xl flex-col gap-6 p-4 md:p-6 void-canvas;
 }
 
-.create-quote__header-card,
+
 .create-quote__section-card,
 .create-quote__summary-card,
 .create-quote__item-card,
 .create-quote__dialog-card,
 .create-quote__client-dropdown {
-  @apply border border-white/10 bg-surface rounded-2xl blue-ring;
+  @apply p-6 space-y-6 border border-dashed rounded-2xl;
 }
 
 .create-quote__item-card,
@@ -19,7 +19,7 @@
 }
 
 .create-quote__header {
-  @apply flex flex-col gap-4 md:flex-row md:items-start md:justify-between p-6;
+  @apply flex flex-col md:flex-row md:items-start md:justify-between p-6 pb-0;
 }
 
 .create-quote__intro,
@@ -72,7 +72,7 @@
 }
 
 .create-quote__layout {
-  @apply grid gap-6 grid-cols-1 lg:grid-cols-2;
+  @apply grid gap-6 grid-cols-1 lg:grid-cols-1;
 }
 
 .create-quote__main,
@@ -161,8 +161,8 @@
   @apply text-xs tracking-wide text-muted;
 }
 
-.create-quote__item-grid {
-  @apply grid gap-4;
+.create-quote__items-scroll-container {
+  @apply max-h-[60vh] overflow-y-auto pr-2;
 }
 
 .create-quote__item-grid--split {

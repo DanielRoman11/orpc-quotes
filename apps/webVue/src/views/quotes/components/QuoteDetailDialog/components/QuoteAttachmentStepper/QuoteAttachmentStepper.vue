@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import '../QuoteAttachmentsWorkflow/QuoteAttachmentsWorkflow.css'
+import '../../../QuoteAttachmentsWorkflow/QuoteAttachmentsWorkflow.css'
 
 import type {
   QuoteAttachmentDraft,
@@ -7,12 +7,12 @@ import type {
   QuoteAttachmentSubmission,
   AttachmentCategoryPreset,
   AttachmentWorkflowStage,
-} from '../../types/quote-attachments'
-import { ATTACHMENT_CATEGORY_PRESETS } from '../../types/quote-attachments'
+} from '../../../../types/quote-attachments'
+import { ATTACHMENT_CATEGORY_PRESETS } from '../../../../types/quote-attachments'
 import {
   getAttachmentCategoryLabel,
   getAttachmentDisplayName,
-} from '../../composables/useQuoteAttachments'
+} from '../../../../composables/useQuoteAttachments'
 
 const props = defineProps<{
   visible: boolean

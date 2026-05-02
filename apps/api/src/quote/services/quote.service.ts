@@ -19,10 +19,10 @@ import BigNumber from 'bignumber.js'
 import { QuoteItem } from '../entities/quoteItem.entity'
 import { ORPCError } from '@orpc/server'
 import { UserService } from '@/user/user.service'
-import type { AuthUser, CreateQuoteInput, FindAllQuotesInput, Priority } from '@repo/contract'
+import type { AuthUser, CreateQuoteInput, FindAllQuotesInput, QuotePriority } from '@repo/contract'
+import { QuotePrioritySchema, QuoteStatusSchema, UpdateQuoteInput } from '@repo/contract'
 import { QuoteDriveService } from './quote-drive.service'
 import { CurrencySchema, FindQuoteInput } from '@repo/contract'
-import { PrioritySchema, QuoteStatusSchema, UpdateQuoteInput } from '@repo/contract'
 
 @Injectable()
 export class QuoteService {
@@ -57,9 +57,9 @@ export class QuoteService {
     return `FT-CO-${lastConsecutive.toString().padStart(4, '0')}`
   }
 
-  private calculatePriority(totalPrice: number, currency: string): Priority {
+  private calculatePriority(totalPrice: number, currency: string): QuotePriority {
     if (!totalPrice) {
-      return PrioritySchema.enum.low
+      return QuotePrioritySchema.enum.low
     }
 
     const exchangeRates: Record<string, number> = {
@@ -72,14 +72,14 @@ export class QuoteService {
     const priceInCOP = totalPrice * rate
 
     if (priceInCOP > 10_000_000) {
-      return PrioritySchema.enum.high
+      return QuotePrioritySchema.enum.high
     }
 
     if (priceInCOP > 5_000_000) {
-      return PrioritySchema.enum.medium
+      return QuotePrioritySchema.enum.medium
     }
 
-    return PrioritySchema.enum.low
+    return QuotePrioritySchema.enum.low
   }
 
   private calculateTotalPrice(items: QuoteItem[]) {

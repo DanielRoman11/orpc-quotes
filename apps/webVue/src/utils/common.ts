@@ -1,8 +1,10 @@
 import type { client } from '@/lib/orpc'
+import { parseDate } from '@internationalized/date'
 import type { InferClientInputs } from '@orpc/client'
 import {
   PersonTypeSchema,
   type Client,
+  type CreateClientInput,
   type Quote,
   type QuoteItem,
   type QuoteItemInput,
@@ -59,18 +61,14 @@ export function toOptionalDateString(value: Date | string | null | undefined) {
   return `${year}-${month}-${day}`
 }
 
-export function normalizeClient(
-  clientValue: Quote['client'] | QuoteClientInput | null | undefined,
-): QuoteClientInput | undefined {
-  if (!clientValue?.companyName) return undefined
-
+export function normalizeClient(clientValue: CreateClientInput) {
   return {
     id: clientValue.id,
     companyName: clientValue.companyName.trim(),
     email: clientValue.email ?? undefined,
     contact: clientValue.contact ?? undefined,
     phoneNumber: clientValue.phoneNumber ?? undefined,
-    personType: clientValue.personType ?? PersonTypeSchema.enum.company,
+    personType: clientValue.personType,
   }
 }
 
@@ -85,7 +83,7 @@ export function normalizeItems(items: Array<QuoteItem | QuoteItemInput> | undefi
     product: {
       id: item.product.id,
       description: item.product.description.trim(),
-      unit: item.product.unit.trim(),
+      unit: item.product?.unit.trim(),
     },
   }))
 }
@@ -120,4 +118,17 @@ export function getErrorMessage(error: unknown, fallback = 'Unknown error') {
   }
 
   return fallback
+}
+
+export const formatDateForLabel = (dateValue?: string | Date | null): string =>
+  dateValue
+    ? new Date(dateValue).toLocaleDateString(undefined, {
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+      })
+    : 'Select Date'
+
+export const formatDateForInput = (dateValue?: string | Date | null) => {
+  return dateValue ? parseDate(new Date(dateValue).toISOString().split('T')[0] ?? '') : undefined
 }

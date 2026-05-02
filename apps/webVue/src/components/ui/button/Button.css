@@ -1,0 +1,112 @@
+@reference '@/assets/styles/main.css';
+
+.ui-button {
+  @apply inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-all shrink-0 outline-none;
+  @apply disabled:pointer-events-none disabled:opacity-50;
+  @apply [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4;
+
+  /* Brand Constraint: Pill Shape */
+  border-radius: var(--radius-pill);
+}
+
+.ui-button[aria-invalid='true'] {
+  border-color: var(--color-destructive);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-destructive), transparent 80%);
+}
+
+.dark .ui-button[aria-invalid='true'] {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-destructive), transparent 60%);
+}
+
+.ui-button:focus-visible {
+  border-color: var(--color-ring);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-ring), transparent 50%);
+}
+
+.ui-button--default {
+  /* Solid White Pill */
+  background-color: #ffffff;
+  color: #000000;
+}
+.ui-button--default:hover {
+  background-color: color-mix(in srgb, #ffffff, transparent 10%);
+}
+
+.ui-button--destructive {
+  background-color: var(--color-destructive);
+  color: #ffffff;
+}
+.ui-button--destructive:hover {
+  background-color: color-mix(in srgb, var(--color-destructive), transparent 10%);
+}
+.dark .ui-button--destructive {
+  background-color: color-mix(in srgb, var(--color-destructive), transparent 40%);
+}
+.ui-button--destructive:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-destructive), transparent 80%);
+}
+.dark .ui-button--destructive:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-destructive), transparent 60%);
+}
+
+.ui-button--outline {
+  @apply border shadow-xs;
+  background-color: var(--color-background);
+}
+.ui-button--outline:hover {
+  background-color: var(--color-accent);
+  color: var(--color-accent-foreground);
+}
+.dark .ui-button--outline {
+  background-color: color-mix(in srgb, var(--color-input), transparent 70%);
+  border-color: var(--color-input);
+}
+.dark .ui-button--outline:hover {
+  background-color: color-mix(in srgb, var(--color-input), transparent 50%);
+}
+
+.ui-button--secondary {
+  /* Frosted Pill */
+  @apply frosted-pill;
+  color: #ffffff;
+}
+.ui-button--secondary:hover {
+  background-color: color-mix(in srgb, #ffffff, transparent 80%);
+}
+
+.ui-button--ghost:hover {
+  background-color: var(--color-accent);
+  color: var(--color-accent-foreground);
+}
+.dark .ui-button--ghost:hover {
+  background-color: color-mix(in srgb, var(--color-accent), transparent 50%);
+}
+
+.ui-button--link {
+  color: var(--color-primary);
+  @apply underline-offset-4 hover:underline;
+}
+
+.ui-button--size-default {
+  @apply h-6 px-2 py-0.5 has-[>svg]:px-1.5;
+}
+
+.ui-button--size-sm {
+  @apply h-5 gap-1 px-1.5 has-[>svg]:px-1;
+}
+
+.ui-button--size-lg {
+  @apply h-7 px-2.5 has-[>svg]:px-2;
+}
+
+.ui-button--size-icon {
+  @apply size-6;
+}
+
+.ui-button--size-icon-sm {
+  @apply size-5;
+}
+
+.ui-button--size-icon-lg {
+  @apply size-7;
+}

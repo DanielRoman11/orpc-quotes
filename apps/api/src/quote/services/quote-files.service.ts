@@ -3,6 +3,7 @@ import { Controller, Logger } from '@nestjs/common'
 import { InjectRepository } from '@nestjs/typeorm'
 import { ORPCError } from '@orpc/server'
 import {
+  AttachmentSchema,
   AttachmentTypeSchema,
   AuthUser,
   ManualLinkAttachmentInput,
@@ -154,8 +155,8 @@ export class QuoteFilesService {
       category: input.category,
       link: input.link,
       metadata: {
-        driveFileId: null,
-        driveWebViewLink: null,
+        fileId: null,
+        url: null,
         name: metadataName,
         mimeType: input.metadata?.mimeType ?? null,
         size: null,
@@ -178,6 +179,6 @@ export class QuoteFilesService {
       throw new ORPCError('INTERNAL_SERVER_ERROR', { message: 'Attachment could not be created' })
     }
 
-    return saved
+    return AttachmentSchema.parse(saved)
   }
 }

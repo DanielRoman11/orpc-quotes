@@ -9,9 +9,10 @@ import { UserModule } from '@/user/user.module'
 import { QuoteDriveService } from './services/quote-drive.service'
 import { QuoteDriveConfigProvider } from './config/quote-drive.config'
 import { QuoteFilesService } from './services/quote-files.service'
+import { Adjustments } from './entities/adjustments.entity'
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Quote, QuoteItem, Attachment]), UserModule],
+  imports: [TypeOrmModule.forFeature([Quote, QuoteItem, Attachment, Adjustments]), UserModule],
   controllers: [QuoteController],
   providers: [QuoteService, QuoteDriveService, QuoteDriveConfigProvider, QuoteFilesService],
   exports: [QuoteService],

@@ -1,17 +1,16 @@
 <script setup lang="ts">
+import { ArrowLeft } from 'lucide-vue-next'
+import { Button } from '@/components/ui/button'
 defineProps<{
   title: string
   titleTag: string
   subtitle: string
   submitLabel: string
   itemCount: number
-  isFormValid: boolean
-  isLoadingQuote: boolean
 }>()
 
 defineEmits<{
   (e: 'go-back'): void
-  (e: 'submit'): void
 }>()
 </script>
 
@@ -31,21 +30,13 @@ defineEmits<{
     </div>
 
     <div class="create-quote__header-actions">
-      <button
+      <Button
         @click="$emit('go-back')"
-        class="px-4 py-2 rounded-full text-sm font-medium text-white bg-white/5 border border-white/10 hover:bg-white/10 transition-colors flex items-center gap-2 button-pill"
+        class="px-4 py-2 rounded-full text-sm font-medium bg-white/5 border border-white/10 hover:bg-white/10 transition-colors flex items-center gap-2 button-pill"
       >
-        <i class="pi pi-arrow-left text-xs" />
+        <ArrowLeft class="text-xs" />
         Back
-      </button>
-      <button
-        :disabled="!isFormValid || isLoadingQuote"
-        @click="$emit('submit')"
-        class="px-6 py-2 rounded-full text-sm font-medium text-black bg-white hover:bg-white/90 transition-transform active:scale-95 disabled:opacity-50 flex items-center gap-2 button-pill"
-      >
-        <i class="pi pi-save text-xs" />
-        {{ submitLabel }}
-      </button>
+      </Button>
     </div>
   </div>
 </template>

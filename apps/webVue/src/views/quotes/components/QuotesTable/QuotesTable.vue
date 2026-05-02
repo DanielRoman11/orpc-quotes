@@ -1,11 +1,8 @@
 <script setup lang="ts">
-import { ref } from 'vue'
 import { Button } from '@/components/ui/button'
 import {
-  CheckCircle2,
   Circle,
   Eye,
-  Loader2,
   Pencil,
   Trash2,
   MoreHorizontal,
@@ -22,9 +19,18 @@ import {
 } from 'lucide-vue-next'
 
 import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from '@/components/ui/empty'
+import {
   Table,
   TableBody,
   TableCell,
+  TableEmpty,
   TableHead,
   TableHeader,
   TableRow,
@@ -42,53 +48,21 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
 } from '@/components/ui/dropdown-menu'
-import QuotesTableSkeleton from '../QuotesTableSkeleton/QuotesTableSkeleton.vue'
-
-interface QuoteItem {
-  id: number | string
-  category: string
-  quantity: number
-  price: string | number
-  product: {
-    id: number | string
-    description: string
-    unit: string
-  }
-}
-
-interface QuoteTableItem {
-  id: string
-  createdAt: string
-  author: string
-  authorImage: string | null
-  client: { companyName: string } | null
-  priority: string
-  currency: string
-  totalPrice: string | number
-  status: string
-  approvedBy: string | null
-  items: QuoteItem[]
-}
+import QuotesTableSkeleton from './components/QuotesTableSkeleton/QuotesTableSkeleton.vue'
+import { type Quote, type QuoteItem, type QuoteListOutput } from '@repo/contract'
 
 interface Props {
-  quotes: QuoteTableItem[]
+  quotes: QuoteListOutput['data']
   loading: boolean
   onEdit: (id: string) => void
-  onView: (quote: QuoteTableItem) => void
+  onView: (quote: QuoteListOutput['data'][number]) => void
   onDelete: (id: string) => void
 }
 
 const props = defineProps<Props>()
 
 function getStatusIcon(status: string) {
-  switch (status) {
-    case 'Aprobada':
-      return { component: CheckCircle2, class: 'text-green-400' }
-    case 'En Progreso':
-      return { component: Loader2, class: 'text-blue-400 animate-spin' }
-    default:
-      return { component: Circle, class: 'text-muted' }
-  }
+  return { component: Circle, class: 'text-muted' }
 }
 
 function formatMoney(value: number | string | null | undefined, currency: string) {
@@ -97,15 +71,6 @@ function formatMoney(value: number | string | null | undefined, currency: string
     currency,
     maximumFractionDigits: 2,
   })
-}
-
-// Author image helper passed as prop or implemented locally
-const brokenAuthorImages = ref(new Set<string>())
-function hasAuthorImage(quote: QuoteTableItem) {
-  return Boolean(quote.authorImage) && !brokenAuthorImages.value.has(quote.id)
-}
-function handleAuthorImageError(quoteId: string) {
-  brokenAuthorImages.value.add(quoteId)
 }
 </script>
 
@@ -132,7 +97,7 @@ function handleAuthorImageError(quoteId: string) {
           <TableRow
             v-for="quote in quotes"
             :key="quote.id"
-            class="hover:bg-white/[0.02] transition-colors"
+            class="hover:bg-white/2 transition-colors"
           >
             <TableCell class="quotes-view__td">
               <div class="quotes-view__id-cell">
@@ -150,33 +115,20 @@ function handleAuthorImageError(quoteId: string) {
             <TableCell class="quotes-view__td">
               <div class="quotes-view__author-wrap">
                 <img
-                  v-if="hasAuthorImage(quote)"
-                  :src="quote.authorImage"
-                  :alt="quote.author"
+                  v-if="quote.author?.picture"
+                  :src="quote?.author?.picture"
+                  :alt="quote.author?.name"
                   class="quotes-view__author-image"
                   referrerpolicy="no-referrer"
-                  @error="handleAuthorImageError(quote.id)"
                 />
                 <div v-else class="quotes-view__author-fallback">
-                  {{ quote.author.charAt(0).toUpperCase() }}
+                  {{ quote?.author?.name?.charAt(0).toUpperCase() }}
                 </div>
-                <span class="quotes-view__author-name">{{ quote.author }}</span>
+                <span class="quotes-view__author-name">{{ quote.author?.name }}</span>
               </div>
             </TableCell>
             <TableCell class="quotes-view__td">
-              <Badge
-                :class="[
-                  'quotes-view__priority-badge',
-                  {
-                    'quotes-view__priority--alta': quote.priority === 'Alta',
-                    'quotes-view__priority--normal': quote.priority === 'Normal',
-                    'quotes-view__priority--baja': quote.priority === 'Baja',
-                    'quotes-view__priority--default': !['Alta', 'Normal', 'Baja'].includes(
-                      quote.priority,
-                    ),
-                  },
-                ]"
-              >
+              <Badge :class="['quotes-view__priority-badge']">
                 {{ quote.priority }}
               </Badge>
             </TableCell>
@@ -185,7 +137,7 @@ function handleAuthorImageError(quoteId: string) {
                 <component
                   :is="getStatusIcon(quote.status).component"
                   :class="getStatusIcon(quote.status).class"
-                  class="w-3 h-3"
+                  class="size-3"
                 />
                 <span class="quotes-view__status-text">{{ quote.status }}</span>
               </div>
@@ -271,11 +223,21 @@ function handleAuthorImageError(quoteId: string) {
               </DropdownMenu>
             </TableCell>
           </TableRow>
-          <TableRow v-if="quotes.length === 0">
-            <TableCell colspan="8" class="px-6 py-12 text-center text-muted">
-              No quotes found matching your search.
-            </TableCell>
-          </TableRow>
+          <TableEmpty v-if="quotes.length === 0" :colspan="8" class="p-6">
+            <Empty class="border-0 p-0 md:p-0">
+              <EmptyContent>
+                <EmptyMedia variant="icon" class="bg-white/5 text-muted">
+                  <FileText class="size-5" />
+                </EmptyMedia>
+                <EmptyHeader>
+                  <EmptyTitle>No quotes found</EmptyTitle>
+                  <EmptyDescription>
+                    No quotes matched the current search and filters.
+                  </EmptyDescription>
+                </EmptyHeader>
+              </EmptyContent>
+            </Empty>
+          </TableEmpty>
         </template>
       </TableBody>
     </Table>

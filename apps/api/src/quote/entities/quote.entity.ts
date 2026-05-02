@@ -15,11 +15,12 @@ import { Attachment } from './attachment.entity'
 import {
   Currency,
   CurrencySchema,
-  Priority,
-  PrioritySchema,
+  QuotePriority,
+  QuotePrioritySchema,
   QuoteStatus,
   QuoteStatusSchema,
 } from '@repo/contract'
+import { Adjustments } from './adjustments.entity'
 
 @Entity()
 export class Quote {
@@ -48,15 +49,24 @@ export class Quote {
   author: Relation<User>
 
   @Column('text', { nullable: true })
-  annotations: string
+  annotations?: string
+
+  @Column({ type: 'text', nullable: true })
+  observations?: string
+
+  @Column({ nullable: true })
+  paymentType?: string
+
+  @Column({ nullable: true })
+  deliverySite?: string
 
   @Column('decimal')
   totalPrice: number
 
   @Column('enum', {
-    enum: PrioritySchema.options,
+    enum: QuotePrioritySchema.options,
   })
-  priority: Priority
+  priority: QuotePriority
 
   @Column('enum', {
     enum: CurrencySchema.options,
@@ -103,4 +113,13 @@ export class Quote {
     eager: false,
   })
   client: Relation<Client>
+
+  @OneToMany(() => Adjustments, (adjustments) => adjustments.quote, {
+    cascade: ['update', 'insert', 'remove'],
+    onUpdate: 'CASCADE',
+    onDelete: 'SET NULL',
+    nullable: true,
+    eager: false,
+  })
+  adjustments: Relation<Adjustments[]>
 }

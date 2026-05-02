@@ -1,14 +1,55 @@
 import { oc } from "@orpc/contract";
 import {
   AttachmentSchema,
-  ManualLinkAttachmentInputSchema,
-  UploadAttachmentInputSchema,
   CreateQuoteInputSchema,
   FindAllQuotesInputSchema,
-  FindQuoteInputSchema,
+  GetItemsWithoutPriceInputSchema,
+  ManualLinkAttachmentInputSchema,
+  RemoveQuoteInputSchema,
+  QuoteItemSchema,
+  QuoteSchema,
+  UpdateItemPriceInputSchema,
+  UploadAttachmentInputSchema,
   UpdateQuoteInputSchema,
+  FindQuoteInputSchema,
 } from "../schemas/index.ts";
 import z from "zod";
+
+const QuoteItemSummarySchema = QuoteItemSchema.omit({ product: true });
+
+export const QuoteListOutputSchema = z.object({
+  data: z.array(
+    QuoteSchema.omit({ items: true }).extend({
+      items: z.array(QuoteItemSummarySchema),
+    }),
+  ),
+  total: z.number(),
+  page: z.number(),
+  limit: z.number(),
+  totalPages: z.number(),
+  hasNext: z.boolean(),
+  hasPrev: z.boolean(),
+});
+
+export type QuoteListOutput = z.infer<typeof QuoteListOutputSchema>;
+
+const RemoveQuoteOutputSchema = z.object({
+  raw: z.unknown(),
+  affected: z.number().nullable().optional(),
+});
+
+const UpdateItemPriceOutputSchema = z.object({
+  message: z.string(),
+  item: QuoteItemSummarySchema,
+  totalPrice: z.number(),
+});
+
+const ItemsWithoutPriceOutputSchema = z.object({
+  quoteId: z.string(),
+  data: z.array(QuoteItemSummarySchema),
+  count: z.number(),
+  totalItems: z.number(),
+});
 
 export const createQuoteContract = oc
   .route({
@@ -17,7 +58,8 @@ export const createQuoteContract = oc
     summary: "Crea una nueva cotización",
     tags: ["Quote"],
   })
-  .input(CreateQuoteInputSchema);
+  .input(CreateQuoteInputSchema)
+  .output(QuoteSchema);
 
 export const listQuoteContract = oc
   .route({
@@ -27,54 +69,49 @@ export const listQuoteContract = oc
     tags: ["Quote"],
   })
   .input(FindAllQuotesInputSchema)
-  .errors({ NOT_FOUND: { data: z.object({ message: z.string() }) } });
+  .output(QuoteListOutputSchema)
+  .errors({ NOT_FOUND: { data: z.object({ message: z.string() })}});
 
 export const findQuoteContract = oc.input(FindQuoteInputSchema).route({
   method: "GET",
   path: "/quote/{id}",
   summary: "Obtiene una cotización por su ID (UUID/Consecutivo)",
   tags: ["Quote"],
-});
+}).output(QuoteSchema);
 
 export const updateQuoteContract = oc.input(UpdateQuoteInputSchema).route({
   method: "PATCH",
   path: "/quote/{id}",
   summary: "Actualiza una cotización existente",
   tags: ["Quote"],
-});
+}).output(QuoteSchema);
 
-export const removeQuoteContract = oc
-  .input(z.object({ id: z.string().min(1) }))
-  .route({
-    method: "DELETE",
-    path: "/quote/{id}",
-    summary: "Elimina una cotización",
-    tags: ["Quote"],
-  });
+export const removeQuoteContract = oc.input(RemoveQuoteInputSchema).route({
+  method: "DELETE",
+  path: "/quote/{id}",
+  summary: "Elimina una cotización",
+  tags: ["Quote"],
+}).output(RemoveQuoteOutputSchema);
 
 export const updateItemPriceContract = oc
-  .input(
-    z.object({
-      id: z.string().min(1),
-      itemId: z.coerce.number().int().min(1),
-      price: z.number().positive(),
-    }),
-  )
+  .input(UpdateItemPriceInputSchema)
   .route({
     method: "PATCH",
     path: "/quote/{id}/items/{itemId}/price",
     summary: "Actualiza el precio de un ítem en una cotización",
     tags: ["Quote"],
-  });
+  })
+  .output(UpdateItemPriceOutputSchema);
 
 export const getItemsWithoutPriceContract = oc
-  .input(z.object({ id: z.string().min(1) }))
+  .input(GetItemsWithoutPriceInputSchema)
   .route({
     method: "GET",
     path: "/quote/{id}/items/without-price",
     summary: "Obtiene ítems sin precio de una cotización",
     tags: ["Quote"],
-  });
+  })
+  .output(ItemsWithoutPriceOutputSchema);
 
 export const uploadAttachmentContract = oc
   .input(UploadAttachmentInputSchema)

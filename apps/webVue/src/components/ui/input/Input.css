@@ -1,0 +1,40 @@
+@reference '@/assets/styles/main.css';
+
+.ui-input {
+  @apply h-9 w-full min-w-0 border bg-transparent px-3 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none md:text-sm;
+  border-color: var(--color-input);
+  color: var(--color-foreground);
+  @apply placeholder:text-white/40;
+  @apply disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50;
+
+  /* Brand Constraint: Pill Shape */
+  border-radius: var(--radius-pill);
+}
+
+.dark .ui-input {
+  background-color: color-mix(in srgb, var(--color-input), transparent 70%);
+}
+
+.ui-input:focus-visible {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary), transparent 50%);
+}
+
+.ui-input[aria-invalid='true'] {
+  border-color: var(--color-destructive);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-destructive), transparent 80%);
+}
+
+.dark .ui-input[aria-invalid='true'] {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-destructive), transparent 60%);
+}
+
+.ui-input::file-selector-button {
+  @apply inline-flex h-7 border-0 bg-transparent text-sm font-medium;
+  color: var(--color-foreground);
+}
+
+.ui-input::selection {
+  background-color: var(--color-primary);
+  color: var(--color-primary-foreground);
+}

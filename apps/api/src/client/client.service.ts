@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common'
 import { InjectRepository } from '@nestjs/typeorm'
 import { Client } from './entities/client.entity'
-import { ILike, Repository } from 'typeorm'
+import { FindOperator, ILike, Repository } from 'typeorm'
 import { to } from '@/utils/common'
 import { ORPCError } from '@orpc/server'
 import { CreateClientInput, UpdateClientInput } from '@repo/contract'
@@ -64,11 +64,13 @@ export class ClientService {
     return result
   }
 
-  async suggestions(companyName: string) {
+  async suggestions(search: string) {
+    const searchPattern: FindOperator<string> = ILike(`%${search.trim()}%`)
     const [result, resultError] = await to(
       this.clientRepo.find({
-        where: { companyName: ILike(`%${companyName}%`) },
-        take: 10,
+        where: [{ companyName: searchPattern }, { email: searchPattern }, { taxId: searchPattern }],
+        take: 50,
+        order: { createdAt: 'DESC' },
       }),
     )
     if (resultError) {

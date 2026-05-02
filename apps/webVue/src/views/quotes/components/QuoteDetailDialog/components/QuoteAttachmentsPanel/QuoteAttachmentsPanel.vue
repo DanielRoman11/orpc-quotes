@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import '../QuoteAttachmentsWorkflow/QuoteAttachmentsWorkflow.css'
+import '../../../QuoteAttachmentsWorkflow/QuoteAttachmentsWorkflow.css'
 
 import type { Attachment } from '@repo/contract'
 import {
   getAttachmentCategoryLabel,
   getAttachmentDisplayName,
-} from '../../composables/useQuoteAttachments'
+} from '../../../../composables/useQuoteAttachments'
 
 defineProps<{
   attachments: Attachment[]

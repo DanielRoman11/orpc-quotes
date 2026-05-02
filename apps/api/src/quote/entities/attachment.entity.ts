@@ -10,10 +10,15 @@ import {
   UpdateDateColumn,
 } from 'typeorm'
 import type { Relation } from 'typeorm'
-import { AttachmentType, AttachmentTypeSchema } from '@repo/contract'
+import {
+  AttachmentType,
+  AttachmentTypeSchema,
+  AttachmentDTO,
+  AttachmentMetadata,
+} from '@repo/contract'
 
 @Entity()
-export class Attachment {
+export class Attachment implements AttachmentDTO {
   @PrimaryGeneratedColumn('uuid')
   id: string
 
@@ -30,7 +35,7 @@ export class Attachment {
   name: string
 
   @Column('jsonb', { default: {} })
-  metadata: Record<string, unknown>
+  metadata: AttachmentMetadata
 
   @CreateDateColumn()
   createdAt: Date

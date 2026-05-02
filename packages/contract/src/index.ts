@@ -18,9 +18,19 @@ import {
 import { userContractRouter, type UserContractRouter } from "./user/index.ts";
 
 export * from "./auth/index.ts";
-export * from "./client/index.ts";
-export * from "./quote/index.ts";
+export {
+  clientContractRouter,
+  type ClientContractRouter,
+} from "./client/index.ts";
+export * from "./client/schemas/index.ts";
+export * from "./client/routes/contracts.ts";
 export * from "./product/index.ts";
+export {
+  quoteContractRouter,
+  type QuoteContractRouter,
+} from "./quote/index.ts";
+export * from "./quote/schemas/index.ts";
+export * from "./quote/routes/contracts.ts";
 export * from "./user/index.ts";
 
 export type AppContractRouter = {

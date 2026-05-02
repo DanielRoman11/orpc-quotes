@@ -137,7 +137,7 @@
 }
 
 .quotes-view__status-text {
-  @apply text-white/80;
+  @apply text-white/80 capitalize;
 }
 
 .quotes-view__total-cell {

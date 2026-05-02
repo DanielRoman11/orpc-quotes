@@ -12,6 +12,26 @@
   @apply mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-2xl text-primary;
 }
 
+.google-callback-view__icon--loading {
+  background-color: color-mix(in srgb, var(--color-primary) 10%, transparent);
+  color: var(--color-primary);
+}
+
+.google-callback-view__icon--error {
+  background-color: color-mix(in srgb, var(--destructive) 10%, transparent);
+  color: var(--destructive);
+}
+
+.google-callback-view__icon-symbol {
+  @apply h-6 w-6;
+}
+
+.google-callback-view__icon-skeleton {
+  @apply h-6 w-6 rounded-full;
+  background-color: currentColor;
+  opacity: 0.3;
+}
+
 .google-callback-view__title {
   @apply text-xl font-semibold text-surface-900 dark:text-surface-0;
 }

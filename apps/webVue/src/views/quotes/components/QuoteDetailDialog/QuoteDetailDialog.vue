@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
-import QuoteAttachmentsPanel from '@/views/quotes/components/QuoteAttachmentsPanel/QuoteAttachmentsPanel.vue'
-import QuoteAttachmentStepper from '@/views/quotes/components/QuoteAttachmentStepper/QuoteAttachmentStepper.vue'
+import QuoteAttachmentsPanel from './components/QuoteAttachmentsPanel/QuoteAttachmentsPanel.vue'
+import QuoteAttachmentStepper from './components/QuoteAttachmentStepper/QuoteAttachmentStepper.vue'
 
 interface Props {
   isOpen: boolean

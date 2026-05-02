@@ -1,9 +1,11 @@
 import { oc } from "@orpc/contract";
 import {
+  ClientSuggestionsInputSchema,
   CreateClientInputSchema,
+  FindClientInputSchema,
+  RemoveClientInputSchema,
   UpdateClientInputSchema,
 } from "../schemas/index.ts";
-import z from "zod";
 
 export const createClientContract = oc.input(CreateClientInputSchema).route({
   method: "POST",
@@ -20,7 +22,7 @@ export const listClientContract = oc.route({
 });
 
 export const suggestionsClientContract = oc
-  .input(z.object({ companyName: z.string().min(1) }))
+  .input(ClientSuggestionsInputSchema)
   .route({
     method: "GET",
     path: "/client/suggestions",
@@ -28,14 +30,12 @@ export const suggestionsClientContract = oc
     tags: ["Client"],
   });
 
-export const findClientContract = oc
-  .input(z.object({ id: z.coerce.number().int().min(1) }))
-  .route({
-    method: "GET",
-    path: "/client/{id}",
-    summary: "Obtiene un cliente por su ID",
-    tags: ["Client"],
-  });
+export const findClientContract = oc.input(FindClientInputSchema).route({
+  method: "GET",
+  path: "/client/{id}",
+  summary: "Obtiene un cliente por su ID",
+  tags: ["Client"],
+});
 
 export const updateClientContract = oc.input(UpdateClientInputSchema).route({
   method: "PATCH",
@@ -44,11 +44,9 @@ export const updateClientContract = oc.input(UpdateClientInputSchema).route({
   tags: ["Client"],
 });
 
-export const removeClientContract = oc
-  .input(z.object({ id: z.coerce.number().int().min(1) }))
-  .route({
-    method: "DELETE",
-    path: "/client/{id}",
-    summary: "Elimina un cliente",
-    tags: ["Client"],
-  });
+export const removeClientContract = oc.input(RemoveClientInputSchema).route({
+  method: "DELETE",
+  path: "/client/{id}",
+  summary: "Elimina un cliente",
+  tags: ["Client"],
+});

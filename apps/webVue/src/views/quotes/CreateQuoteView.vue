@@ -9,13 +9,14 @@ import CreateQuoteDetails from './components/CreateQuoteDetails/CreateQuoteDetai
 import CreateQuoteItems from './components/CreateQuoteItems/CreateQuoteItems.vue'
 import CreateQuoteSummary from './components/CreateQuoteSummary/CreateQuoteSummary.vue'
 import CreateQuoteProductModal from './components/CreateQuoteProductModal/CreateQuoteProductModal.vue'
+import CreateQuoteClientModal from './components/CreateQuoteDetails/CreateQuoteClientModal/CreateQuoteClientModal.vue'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 
 const route = useRoute()
 const quoteId = typeof route.params.id === 'string' ? route.params.id : undefined
 
 const {
   form,
-  currencies,
   isEditMode,
   isLoadingQuote,
   clientInput,
@@ -26,8 +27,6 @@ const {
   onClientInput,
   onClientFocus,
   onClientBlur,
-  calendarInput,
-  onCalendarInput,
   selectClientSuggestion,
   cancelClientSelection,
   getCategories,
@@ -46,6 +45,14 @@ const {
   createProductError,
   createProductFromModal,
   onProductModalPageChange,
+  showClientModal,
+  openClientModal,
+  closeClientModal,
+  createClientForm,
+  updateCreateClientForm,
+  createClientLoading,
+  createClientError,
+  createClientFromModal,
   errors,
   isFormValid,
   submitForm,
@@ -85,64 +92,70 @@ function goBack() {
       :subtitle="subtitle"
       :submit-label="submitLabel"
       :item-count="form.items.length"
-      :is-form-valid="isFormValid"
-      :is-loading-quote="isLoadingQuote"
       @go-back="goBack"
-      @submit="submitForm"
     />
 
     <div class="create-quote__layout">
-      <!-- Main Content -->
-      <div class="create-quote__main">
-        <CreateQuoteDetails
-          :form="form"
-          :currencies="currencies"
-          :client-input="clientInput"
-          :client-suggestions="clientSuggestions"
-          :show-client-dropdown="showClientDropdown"
-          :client-loading="clientLoading"
-          :client-locked="clientLocked"
-          :calendar-input="calendarInput"
-          :errors="errors"
-          @client-input="onClientInput"
-          @client-focus="onClientFocus"
-          @client-blur="onClientBlur"
-          @select-client="selectClientSuggestion"
-          @cancel-client="cancelClientSelection"
-          @calendar-input="onCalendarInput"
-          @update-form="updateForm"
-        />
+      <Tabs default-value="details">
+        <TabsList variant="line" class="bg-transparent">
+          <TabsTrigger value="details">Details</TabsTrigger>
+          <TabsTrigger value="items">Items</TabsTrigger>
+          <TabsTrigger value="summary">Summary</TabsTrigger>
+        </TabsList>
 
-        <CreateQuoteItems
-          :form="form"
-          :categories="getCategories"
-          :item-count="form.items.length"
-          :errors="errors"
-          :format-currency="formatCurrency"
-          :get-category-subtotal="getCategorySubtotal"
-          :category-inputs="categoryInputs"
-          @add-item="addItemToCategory"
-          @remove-item="removeItem"
-          @open-product-modal="openProductModal"
-          @category-input="onCategoryInput"
-          @category-blur="onCategoryBlur"
-          @update-category="updateCategory"
-        />
-      </div>
+        <TabsContent value="details">
+          <CreateQuoteDetails
+            :form="form"
+            :client-input="clientInput"
+            :client-suggestions="clientSuggestions"
+            :show-client-dropdown="showClientDropdown"
+            :client-loading="clientLoading"
+            :client-locked="clientLocked"
+            :errors="errors"
+            @client-input="onClientInput"
+            @client-focus="onClientFocus"
+            @client-blur="onClientBlur"
+            @select-client="selectClientSuggestion"
+            @cancel-client="cancelClientSelection"
+            @update-form="updateForm"
+            @open-client-modal="openClientModal"
+          />
+        </TabsContent>
+        <TabsContent value="items">
+          <CreateQuoteItems
+            :form="form"
+            :categories="getCategories"
+            :item-count="form.items.length"
+            :errors="errors"
+            :format-currency="formatCurrency"
+            :get-category-subtotal="getCategorySubtotal"
+            :category-inputs="categoryInputs"
+            @add-item="addItemToCategory"
+            @remove-item="removeItem"
+            @open-product-modal="openProductModal"
+            @category-input="onCategoryInput"
+            @category-blur="onCategoryBlur"
+            @update-category="updateCategory"
+          />
+        </TabsContent>
+        <TabsContent value="summary"
+          ><CreateQuoteSummary
+            :total-general="totalGeneral"
+            :category-count="getCategories.length"
+            :item-count="form.items.length"
+            :categories="getCategories"
+            :format-currency="formatCurrency"
+            :get-category-subtotal="getCategorySubtotal"
+            :submit-label="submitLabel"
+            :is-form-valid="isFormValid"
+            :is-loading-quote="isLoadingQuote"
+            @submit="submitForm"
+          />
+        </TabsContent>
+      </Tabs>
+      <!-- <div class="create-quote__main">
 
-      <!-- Sidebar Summary -->
-      <CreateQuoteSummary
-        :total-general="totalGeneral"
-        :category-count="getCategories.length"
-        :item-count="form.items.length"
-        :categories="getCategories"
-        :format-currency="formatCurrency"
-        :get-category-subtotal="getCategorySubtotal"
-        :submit-label="submitLabel"
-        :is-form-valid="isFormValid"
-        :is-loading-quote="isLoadingQuote"
-        @submit="submitForm"
-      />
+      </div> -->
     </div>
 
     <!-- Product Modal -->
@@ -161,6 +174,17 @@ function goBack() {
       @select-product="selectProductSuggestionInModal"
       @page-change="onProductModalPageChange"
       @create-product="createProductFromModal"
+    />
+
+    <!-- Client Modal -->
+    <CreateQuoteClientModal
+      :show="showClientModal"
+      :create-client-form="createClientForm"
+      :create-client-loading="createClientLoading"
+      :create-client-error="createClientError"
+      @close="closeClientModal"
+      @update-form="updateCreateClientForm"
+      @create-client="createClientFromModal"
     />
   </div>
 </template>

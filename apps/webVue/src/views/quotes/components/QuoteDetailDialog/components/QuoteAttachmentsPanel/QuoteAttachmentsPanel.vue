@@ -1,17 +1,17 @@
 <script setup lang="ts">
-import '../../../QuoteAttachmentsWorkflow/QuoteAttachmentsWorkflow.css'
+import "../../../QuoteAttachmentsWorkflow/QuoteAttachmentsWorkflow.css";
 
-import type { Attachment } from '@repo/contract'
+import type { Attachment } from "@repo/contract";
 import {
   getAttachmentCategoryLabel,
   getAttachmentDisplayName,
-} from '../../../../composables/useQuoteAttachments'
+} from "../../../../composables/useQuoteAttachments";
 
 defineProps<{
-  attachments: Attachment[]
-  isLoading: boolean
-  errorMessage: string | null
-}>()
+  attachments: Attachment[];
+  isLoading: boolean;
+  errorMessage: string | null;
+}>();
 </script>
 
 <template>
@@ -52,8 +52,8 @@ defineProps<{
       <i class="pi pi-folder-open text-muted text-2xl" />
       <div class="text-white font-medium">No attachments yet</div>
       <p class="text-muted text-xs max-w-xs mx-auto">
-        This quote has no saved files or manual links yet. Use the add flow below to create the
-        first one.
+        This quote has no saved files or manual links yet. Use the add flow
+        below to create the first one.
       </p>
     </div>
 
@@ -74,7 +74,9 @@ defineProps<{
               {{ getAttachmentDisplayName(attachment) }}
             </h4>
             <p class="text-muted text-xs">
-              {{ attachment.type === 'upload' ? 'Uploaded file' : 'Manual link' }}
+              {{
+                attachment.type === "upload" ? "Uploaded file" : "Manual link"
+              }}
             </p>
           </div>
 

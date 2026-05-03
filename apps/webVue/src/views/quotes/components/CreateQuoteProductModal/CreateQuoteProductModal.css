@@ -1,0 +1,149 @@
+@reference '../../../../assets/styles/main.css';
+
+.create-quote-product-modal {
+  @apply fixed inset-0 z-50 flex items-center justify-center p-6 bg-black/80 backdrop-blur-sm;
+}
+
+.create-quote-product-modal__backdrop {
+  @apply absolute inset-0;
+}
+
+.create-quote-product-modal__card {
+  @apply w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl relative bg-surface rounded-2xl;
+}
+
+.create-quote-product-modal__header {
+  @apply sticky top-0 z-10 flex items-center justify-between p-6 border-b border-white/5 bg-surface/80 backdrop-blur-md;
+}
+
+.create-quote-product-modal__title {
+  @apply text-white text-xl font-medium;
+}
+
+.create-quote-product-modal__close {
+  @apply p-2 text-muted hover:text-white transition-colors;
+}
+
+.create-quote-product-modal__content {
+  @apply p-6 space-y-6;
+}
+
+.create-quote-product-modal__search-section {
+  @apply p-4 rounded-xl space-y-4;
+}
+
+.create-quote-product-modal__search-row {
+  @apply flex gap-3;
+}
+
+.create-quote-product-modal__search-input {
+  @apply flex-1 bg-black/40 border border-white/10 rounded-lg px-4 py-2.5 text-white text-sm outline-none focus:border-primary transition-colors placeholder:text-white/20;
+}
+
+.create-quote-product-modal__search-btn {
+  @apply px-5 py-2.5 rounded-lg bg-white text-black text-sm font-medium hover:bg-white/90 transition-all flex items-center gap-2 disabled:opacity-50;
+}
+
+.create-quote-product-modal__filters {
+  @apply flex flex-wrap gap-3;
+}
+
+.create-quote-product-modal__filter-group {
+  @apply flex items-center gap-2;
+}
+
+.create-quote-product-modal__filter-label {
+  @apply text-muted text-xs;
+}
+
+.create-quote-product-modal__filter-input {
+  @apply w-20 bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-white text-sm outline-none focus:border-primary transition-colors placeholder:text-white/20;
+}
+
+.create-quote-product-modal__filter-select {
+  @apply bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-white text-sm outline-none focus:border-primary transition-colors cursor-pointer;
+}
+
+.create-quote-product-modal__results {
+  @apply space-y-2;
+}
+
+.create-quote-product-modal__result {
+  @apply flex w-full items-center justify-between gap-3 text-left p-4 rounded-xl bg-white/5 hover:bg-white/10 transition-colors;
+}
+
+.create-quote-product-modal__result-info {
+  @apply flex flex-col gap-1;
+}
+
+.create-quote-product-modal__result-desc {
+  @apply text-sm text-white;
+}
+
+.create-quote-product-modal__result-meta {
+  @apply flex items-center gap-3 text-xs text-muted;
+}
+
+.create-quote-product-modal__result-unit {
+  @apply font-mono;
+}
+
+.create-quote-product-modal__result-price {
+  @apply text-primary font-medium;
+}
+
+.create-quote-product-modal__empty {
+  @apply p-8 text-center text-muted text-sm;
+}
+
+.create-quote-product-modal__pagination {
+  @apply flex items-center justify-center gap-2 py-4;
+}
+
+.create-quote-product-modal__pagination-btn {
+  @apply p-1 text-muted hover:text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.create-quote-product-modal__pagination-info {
+  @apply text-muted text-xs;
+}
+
+.create-quote-product-modal__create-section {
+  @apply pt-6 border-t border-white/5;
+}
+
+.create-quote-product-modal__create-header {
+  @apply mb-4;
+}
+
+.create-quote-product-modal__create-title {
+  @apply text-white text-sm font-medium block mb-1;
+}
+
+.create-quote-product-modal__create-desc {
+  @apply text-muted text-xs;
+}
+
+.create-quote-product-modal__create-fields {
+  @apply grid grid-cols-2 gap-4 mb-6;
+}
+
+.create-quote-product-modal__field {
+  @apply space-y-1.5;
+}
+
+.create-quote-product-modal__field-label {
+  @apply text-muted text-xs ml-1 block;
+}
+
+.create-quote-product-modal__field-input {
+  @apply w-full bg-black/40 border border-white/10 rounded-lg px-4 py-2.5 text-white text-sm outline-none focus:border-primary transition-colors placeholder:text-white/20;
+}
+
+.create-quote-product-modal__error {
+  @apply text-red-400 text-xs text-center mb-4;
+}
+
+.create-quote-product-modal__create-btn {
+  @apply w-full py-3 rounded-lg bg-white text-black font-medium hover:bg-white/90 transition-all active:scale-[0.98] disabled:opacity-50 flex items-center justify-center gap-2;
+}

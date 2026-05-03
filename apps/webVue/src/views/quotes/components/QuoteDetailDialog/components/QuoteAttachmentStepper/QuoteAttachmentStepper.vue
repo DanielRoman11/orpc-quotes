@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import '../../../QuoteAttachmentsWorkflow/QuoteAttachmentsWorkflow.css'
+import "../../../QuoteAttachmentsWorkflow/QuoteAttachmentsWorkflow.css";
 
 import type {
   QuoteAttachmentDraft,
@@ -7,48 +7,48 @@ import type {
   QuoteAttachmentSubmission,
   AttachmentCategoryPreset,
   AttachmentWorkflowStage,
-} from '../../../../types/quote-attachments'
-import { ATTACHMENT_CATEGORY_PRESETS } from '../../../../types/quote-attachments'
+} from "../../../../types/quote-attachments";
+import { ATTACHMENT_CATEGORY_PRESETS } from "../../../../types/quote-attachments";
 import {
   getAttachmentCategoryLabel,
   getAttachmentDisplayName,
-} from '../../../../composables/useQuoteAttachments'
+} from "../../../../composables/useQuoteAttachments";
 
 const props = defineProps<{
-  visible: boolean
-  draft: QuoteAttachmentDraft
-  stage: AttachmentWorkflowStage
-  submission: QuoteAttachmentSubmission
-  quoteId: string | null
-  isSubmitting: boolean
-  canSubmit: boolean
-}>()
+  visible: boolean;
+  draft: QuoteAttachmentDraft;
+  stage: AttachmentWorkflowStage;
+  submission: QuoteAttachmentSubmission;
+  quoteId: string | null;
+  isSubmitting: boolean;
+  canSubmit: boolean;
+}>();
 
 const emit = defineEmits<{
-  open: []
-  close: []
-  restart: []
-  submit: []
-  patchDraft: [patch: QuoteAttachmentDraftPatch]
-}>()
+  open: [];
+  close: [];
+  restart: [];
+  submit: [];
+  patchDraft: [patch: QuoteAttachmentDraftPatch];
+}>();
 
 function updateDraft(patch: QuoteAttachmentDraftPatch) {
-  emit('patchDraft', patch)
+  emit("patchDraft", patch);
 }
 
 function updatePreset(value: AttachmentCategoryPreset) {
-  updateDraft({ categoryPreset: value })
+  updateDraft({ categoryPreset: value });
 }
 
 function onFileChange(event: Event) {
-  const input = event.target as HTMLInputElement
-  const file = input.files?.[0] ?? null
+  const input = event.target as HTMLInputElement;
+  const file = input.files?.[0] ?? null;
 
   updateDraft({
     file,
     metadataName: file?.name ?? props.draft.metadataName,
     metadataMimeType: file?.type ?? props.draft.metadataMimeType,
-  })
+  });
 }
 </script>
 
@@ -73,12 +73,16 @@ function onFileChange(event: Event) {
       </button>
     </div>
 
-    <div v-else class="p-6 rounded-2xl bg-surface border border-white/10 space-y-8">
+    <div
+      v-else
+      class="p-6 rounded-2xl bg-surface border border-white/10 space-y-8"
+    >
       <div class="flex items-center justify-between">
         <div>
           <h3 class="text-white font-medium mb-1">Attachment workflow</h3>
           <p class="text-muted text-xs">
-            Quote {{ quoteId ?? 'detail' }} keeps this flow inside the same dialog.
+            Quote {{ quoteId ?? "detail" }} keeps this flow inside the same
+            dialog.
           </p>
         </div>
         <button
@@ -101,7 +105,11 @@ function onFileChange(event: Event) {
                 : 'bg-white/5 border-white/10 text-muted'
           "
         >
-          <div class="text-[10px] font-bold uppercase tracking-widest mb-2 opacity-60">Step 1</div>
+          <div
+            class="text-[10px] font-bold uppercase tracking-widest mb-2 opacity-60"
+          >
+            Step 1
+          </div>
           <div class="font-medium mb-1">Entry</div>
           <p class="text-xs opacity-70">
             Choose upload or link, then set category and naming metadata.
@@ -118,7 +126,11 @@ function onFileChange(event: Event) {
                 : 'bg-white/5 border-white/10 text-muted'
           "
         >
-          <div class="text-[10px] font-bold uppercase tracking-widest mb-2 opacity-60">Step 2</div>
+          <div
+            class="text-[10px] font-bold uppercase tracking-widest mb-2 opacity-60"
+          >
+            Step 2
+          </div>
           <div class="font-medium mb-1">Save</div>
           <p class="text-xs opacity-70">
             The workflow surfaces uploading, saved, and failed states in place.
@@ -128,7 +140,9 @@ function onFileChange(event: Event) {
 
       <div v-if="stage === 'entry'" class="space-y-6">
         <div class="space-y-2">
-          <span class="text-muted text-xs font-medium block">Attachment type</span>
+          <span class="text-muted text-xs font-medium block"
+            >Attachment type</span
+          >
           <div class="flex gap-2">
             <button
               @click="updateDraft({ mode: 'upload', link: '' })"
@@ -142,7 +156,9 @@ function onFileChange(event: Event) {
               Upload file
             </button>
             <button
-              @click="updateDraft({ mode: 'link', file: null, metadataMimeType: '' })"
+              @click="
+                updateDraft({ mode: 'link', file: null, metadataMimeType: '' })
+              "
               :class="
                 draft.mode === 'link'
                   ? 'bg-white text-black'
@@ -156,7 +172,9 @@ function onFileChange(event: Event) {
         </div>
 
         <div class="space-y-2">
-          <span class="text-muted text-xs font-medium block">Category presets</span>
+          <span class="text-muted text-xs font-medium block"
+            >Category presets</span
+          >
           <div class="flex flex-wrap gap-2">
             <button
               v-for="preset in ATTACHMENT_CATEGORY_PRESETS"
@@ -174,31 +192,44 @@ function onFileChange(event: Event) {
           </div>
           <p class="text-muted text-[10px] italic">
             {{
-              ATTACHMENT_CATEGORY_PRESETS.find((preset) => preset.value === draft.categoryPreset)
-                ?.description
+              ATTACHMENT_CATEGORY_PRESETS.find(
+                (preset) => preset.value === draft.categoryPreset,
+              )?.description
             }}
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="space-y-1">
-            <span class="text-muted text-xs font-medium block">Custom category</span>
+            <span class="text-muted text-xs font-medium block"
+              >Custom category</span
+            >
             <input
               :value="draft.customCategory"
               type="text"
               class="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-primary transition-colors"
               placeholder="Add a custom label when needed"
-              @input="updateDraft({ customCategory: ($event.target as HTMLInputElement).value })"
+              @input="
+                updateDraft({
+                  customCategory: ($event.target as HTMLInputElement).value,
+                })
+              "
             />
           </div>
           <div class="space-y-1">
-            <span class="text-muted text-xs font-medium block">Display name</span>
+            <span class="text-muted text-xs font-medium block"
+              >Display name</span
+            >
             <input
               :value="draft.metadataName"
               type="text"
               class="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-primary transition-colors"
               placeholder="Optional name shown on the saved card"
-              @input="updateDraft({ metadataName: ($event.target as HTMLInputElement).value })"
+              @input="
+                updateDraft({
+                  metadataName: ($event.target as HTMLInputElement).value,
+                })
+              "
             />
           </div>
         </div>
@@ -210,13 +241,17 @@ function onFileChange(event: Event) {
             type="text"
             class="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-primary transition-colors"
             placeholder="https://drive.google.com/..."
-            @input="updateDraft({ link: ($event.target as HTMLInputElement).value })"
+            @input="
+              updateDraft({ link: ($event.target as HTMLInputElement).value })
+            "
           />
         </div>
 
         <div v-else class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="space-y-1">
-            <span class="text-muted text-xs font-medium block">File upload</span>
+            <span class="text-muted text-xs font-medium block"
+              >File upload</span
+            >
             <input
               type="file"
               class="w-full text-xs text-muted file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-white file:text-black hover:file:bg-white/90 cursor-pointer"
@@ -230,7 +265,11 @@ function onFileChange(event: Event) {
               type="text"
               class="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-primary transition-colors"
               placeholder="Optional mime override"
-              @input="updateDraft({ metadataMimeType: ($event.target as HTMLInputElement).value })"
+              @input="
+                updateDraft({
+                  metadataMimeType: ($event.target as HTMLInputElement).value,
+                })
+              "
             />
           </div>
         </div>
@@ -271,21 +310,30 @@ function onFileChange(event: Event) {
             {{ submission.status }}
           </div>
           <div class="text-white text-xl font-medium">
-            <template v-if="submission.status === 'uploading'">Saving attachment</template>
-            <template v-else-if="submission.status === 'saved'">Attachment saved</template>
-            <template v-else-if="submission.status === 'failed'">Save failed</template>
+            <template v-if="submission.status === 'uploading'"
+              >Saving attachment</template
+            >
+            <template v-else-if="submission.status === 'saved'"
+              >Attachment saved</template
+            >
+            <template v-else-if="submission.status === 'failed'"
+              >Save failed</template
+            >
             <template v-else>Ready to save</template>
           </div>
         </div>
 
         <p v-if="submission.status === 'uploading'" class="text-muted text-sm">
-          The request is in flight. Stay in this dialog while the workflow finishes.
+          The request is in flight. Stay in this dialog while the workflow
+          finishes.
         </p>
 
-        <template v-else-if="submission.status === 'saved' && submission.attachment">
+        <template
+          v-else-if="submission.status === 'saved' && submission.attachment"
+        >
           <p class="text-muted text-sm">
-            {{ getAttachmentDisplayName(submission.attachment) }} was saved under
-            {{ getAttachmentCategoryLabel(submission.attachment) }}.
+            {{ getAttachmentDisplayName(submission.attachment) }} was saved
+            under {{ getAttachmentCategoryLabel(submission.attachment) }}.
           </p>
           <input
             :value="submission.attachment.link"
@@ -295,8 +343,11 @@ function onFileChange(event: Event) {
           />
         </template>
 
-        <p v-else-if="submission.status === 'failed'" class="text-red-400 text-sm">
-          {{ submission.errorMessage ?? 'Unable to save attachment' }}
+        <p
+          v-else-if="submission.status === 'failed'"
+          class="text-red-400 text-sm"
+        >
+          {{ submission.errorMessage ?? "Unable to save attachment" }}
         </p>
 
         <div class="flex justify-center gap-3 pt-4">

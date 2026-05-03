@@ -1,0 +1,269 @@
+@reference '../../../../assets/styles/main.css';
+
+.create-quote-items {
+  @apply p-6;
+}
+
+.create-quote-items__header {
+  @apply flex items-center justify-between mb-8;
+}
+
+.create-quote-items__title {
+  @apply text-white text-lg font-medium;
+}
+
+.create-quote-items__subtitle {
+  @apply text-muted text-xs mt-1;
+}
+
+.create-quote-items__count {
+  @apply px-3 py-1 rounded-full bg-white/5 text-muted text-xs font-medium;
+}
+
+.create-quote-items__toolbar {
+  @apply flex flex-wrap items-center justify-end mb-8;
+}
+
+.create-quote-items__type-label {
+  @apply text-muted text-sm hover:text-white font-medium;
+}
+
+.create-quote-items__dropdown {
+  @apply bg-[#090909] border-white/10;
+}
+
+.create-quote-items__dropdown-item {
+  @apply text-white hover:bg-white/10 focus:bg-white/10;
+}
+
+.create-quote-items__filter-wrapper {
+  @apply relative;
+}
+
+.create-quote-items__filter-trigger {
+  @apply p-2 bg-black/40 border border-white/10 text-white text-sm hover:bg-black/60 hover:border-white/20;
+}
+
+.create-quote-items__filter-dropdown {
+  @apply absolute top-full left-0 mt-2 w-[280px] bg-surface border border-white/10 rounded-card p-3 z-50 shadow-xl;
+}
+
+.create-quote-items__filter-search {
+  @apply flex items-center gap-2 px-3 py-2 bg-black/40 border border-white/10 rounded-lg mb-3;
+}
+
+.create-quote-items__filter-search input {
+  @apply flex-1 bg-transparent border-none text-white text-sm outline-none placeholder:text-white/20;
+}
+
+.create-quote-items__filter-input {
+  @apply bg-transparent border-none text-white text-sm outline-none placeholder:text-white/20;
+}
+
+.create-quote-items__filter-section {
+  @apply py-2 border-t border-white/5;
+}
+
+.create-quote-items__filter-section-title {
+  @apply text-muted text-[10px] px-3 py-1 uppercase tracking-wide mb-1;
+}
+
+.create-quote-items__filter-options {
+  @apply flex flex-wrap gap-1 px-3;
+}
+
+.create-quote-items__filter-option {
+  @apply px-2 py-1 rounded-md bg-white/5 text-white text-xs hover:bg-white/10 transition-colors;
+}
+
+.create-quote-items__filter-option--active {
+  @apply bg-primary/20 text-primary;
+}
+
+.create-quote-items__filter-option--clear {
+  @apply text-muted;
+}
+
+.create-quote-items__filter-price {
+  @apply px-3 py-2;
+}
+
+.create-quote-items__price-slider {
+  @apply w-full;
+}
+
+.create-quote-items__slider {
+  @apply cursor-pointer;
+}
+
+.create-quote-items__price-labels {
+  @apply flex justify-between text-[10px] text-muted mt-2;
+}
+
+.create-quote-items__filter-clear-btn {
+  @apply w-full flex items-center gap-2 px-3 py-2 text-muted text-xs hover:text-white hover:bg-white/5 transition-colors border-t border-white/5 mt-2 pt-3;
+}
+
+.create-quote-items__category-wrapper {
+  @apply flex items-center gap-2 ml-auto;
+}
+
+.create-quote-items__category-input-wrapper {
+  @apply flex items-center gap-2 bg-black/40 border border-white/10 rounded-lg px-3 py-2;
+}
+
+.create-quote-items__category-input-wrapper:focus-within {
+  @apply border-primary;
+}
+
+.create-quote-items__category-input-wrapper svg {
+  @apply text-muted;
+}
+
+.create-quote-items__category-field {
+  @apply w-28 bg-transparent border-none text-white text-sm outline-none placeholder:text-white/20;
+}
+
+.create-quote-items__category-btn {
+  @apply p-2 rounded-lg bg-white/10 text-white text-xs font-medium hover:bg-white/20 transition-all flex items-center justify-center;
+}
+
+.create-quote-items__tabs {
+  @apply mt-6;
+}
+
+.create-quote-items__tabs-list {
+  @apply bg-transparent p-0 h-auto flex gap-8 mb-8 border-b border-white/10 overflow-x-auto;
+}
+
+.create-quote-items__tabs-trigger {
+  @apply rounded-none border-b-2 border-transparent text-muted px-0 py-3 text-sm font-medium transition-all bg-transparent cursor-pointer hover:text-white flex items-center gap-1;
+}
+
+.create-quote-items__tabs-trigger:hover .create-quote-items__tabs-trigger-edit {
+  @apply opacity-100;
+}
+
+.create-quote-items__tabs-trigger--active {
+  @apply text-white border-primary;
+}
+
+.create-quote-items__tabs-trigger-subtotal {
+  @apply ml-2 text-muted/60 text-xs font-normal;
+}
+
+.create-quote-items__tabs-trigger-text {
+  @apply inline-block max-w-[120px] truncate;
+}
+
+.create-quote-items__tabs-trigger-edit {
+  @apply opacity-0 text-muted hover:text-white transition-all ml-1 p-0.5;
+}
+
+.create-quote-items__tabs-trigger:hover .create-quote-items__tabs-trigger-edit {
+  @apply opacity-100;
+}
+
+.create-quote-items__category-edit-input {
+  @apply w-24 bg-black/40 border border-primary rounded px-1 py-0.5 text-white text-sm outline-none;
+}
+
+.create-quote-items__tabs-content {
+  @apply outline-none mt-6;
+}
+
+.create-quote-items__category-header {
+  @apply flex items-center justify-between mb-6;
+}
+
+.create-quote-items__category-title {
+  @apply text-white font-medium text-sm;
+}
+
+.create-quote-items__category-edit-header-input {
+  @apply bg-black/40 border border-primary rounded px-2 py-1 text-white text-sm outline-none;
+}
+
+.create-quote-items__add-btn {
+  @apply text-primary text-xs hover:text-primary/80 transition-colors flex items-center gap-1.5 font-medium;
+}
+
+.create-quote-items__grid {
+  @apply grid grid-cols-1 lg:grid-cols-2 gap-4;
+}
+
+.create-quote-items__item {
+  @apply bg-surface rounded-card p-5 space-y-5;
+}
+
+.create-quote-items__item-header {
+  @apply flex items-center justify-between;
+}
+
+.create-quote-items__item-badges {
+  @apply flex gap-2;
+}
+
+.create-quote-items__item-badge {
+  @apply px-2 py-0.5 rounded-full bg-white/5 text-muted text-[10px] font-medium;
+}
+
+.create-quote-items__item-badge--product {
+  @apply px-2 py-0.5 rounded-full bg-primary/10 text-primary text-[10px] font-medium;
+}
+
+.create-quote-items__remove-btn {
+  @apply text-red-400 text-[11px] hover:text-red-300 transition-colors flex items-center gap-1 disabled:opacity-30;
+}
+
+.create-quote-items__item-fields {
+  @apply grid grid-cols-2 gap-4;
+}
+
+.create-quote-items__field {
+  @apply space-y-1.5;
+}
+
+.create-quote-items__field-label {
+  @apply text-muted text-[11px] ml-1 block;
+}
+
+.create-quote-items__field-header {
+  @apply flex items-center justify-between;
+}
+
+.create-quote-items__field-input {
+  @apply w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-white text-sm outline-none focus:border-primary transition-colors placeholder:text-white/20;
+}
+
+.create-quote-items__field-input--disabled {
+  @apply bg-black/20 border-white/5 text-muted cursor-not-allowed;
+}
+
+.create-quote-items__field-textarea {
+  @apply w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-white text-sm outline-none focus:border-primary transition-colors resize-none placeholder:text-white/20;
+}
+
+.create-quote-items__field-textarea--disabled {
+  @apply bg-black/20 border-white/5 text-muted cursor-not-allowed;
+}
+
+.create-quote-items__field-error {
+  @apply text-red-400 text-[10px] ml-1;
+}
+
+.create-quote-items__product-btn {
+  @apply text-primary text-[11px] hover:text-primary/80 transition-colors flex items-center gap-1 font-medium;
+}
+
+.create-quote-items__item-description {
+  @apply space-y-4;
+}
+
+.create-quote-items__add-section {
+  @apply py-8 flex justify-center;
+}
+
+.create-quote-items__add-item-btn {
+  @apply px-6 py-2.5 rounded-full bg-white/5 text-muted text-xs hover:text-white hover:bg-white/10 transition-all flex items-center gap-2 font-medium;
+}

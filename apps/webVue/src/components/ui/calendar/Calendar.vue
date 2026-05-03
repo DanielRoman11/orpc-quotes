@@ -1,13 +1,13 @@
 <script lang="ts" setup>
-import type { CalendarRootEmits, CalendarRootProps, DateValue } from 'reka-ui'
-import type { HTMLAttributes, Ref } from 'vue'
-import type { LayoutTypes } from '.'
-import { getLocalTimeZone, today } from '@internationalized/date'
-import { createReusableTemplate, reactiveOmit, useVModel } from '@vueuse/core'
-import { CalendarRoot, useDateFormatter, useForwardPropsEmits } from 'reka-ui'
-import { createYear, createYearRange, toDate } from 'reka-ui/date'
-import { computed, toRaw, watch } from 'vue'
-import { cn } from '@/lib/utils'
+import type { CalendarRootEmits, CalendarRootProps, DateValue } from "reka-ui";
+import type { HTMLAttributes, Ref } from "vue";
+import type { LayoutTypes } from ".";
+import { getLocalTimeZone, today } from "@internationalized/date";
+import { createReusableTemplate, reactiveOmit, useVModel } from "@vueuse/core";
+import { CalendarRoot, useDateFormatter, useForwardPropsEmits } from "reka-ui";
+import { createYear, createYearRange, toDate } from "reka-ui/date";
+import { computed, toRaw, watch } from "vue";
+import { cn } from "@/lib/utils";
 import {
   CalendarCell,
   CalendarCellTrigger,
@@ -20,7 +20,7 @@ import {
   CalendarHeading,
   CalendarNextButton,
   CalendarPrevButton,
-} from '.'
+} from ".";
 import {
   Select,
   SelectContent,
@@ -29,31 +29,32 @@ import {
   SelectLabel,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select'
+} from "@/components/ui/select";
 
 const props = withDefaults(
   defineProps<
     CalendarRootProps & {
-      class?: HTMLAttributes['class']
-      layout?: LayoutTypes
-      yearRange?: DateValue[]
+      class?: HTMLAttributes["class"];
+      layout?: LayoutTypes;
+      yearRange?: DateValue[];
     }
   >(),
   {
     modelValue: undefined,
     layout: undefined,
   },
-)
-const emits = defineEmits<CalendarRootEmits>()
+);
+const emits = defineEmits<CalendarRootEmits>();
 
-const delegatedProps = reactiveOmit(props, 'class', 'layout', 'placeholder')
+const delegatedProps = reactiveOmit(props, "class", "layout", "placeholder");
 
-const placeholder = useVModel(props, 'placeholder', emits, {
+const placeholder = useVModel(props, "placeholder", emits, {
   passive: true,
-  defaultValue: props.placeholder ?? props.defaultPlaceholder ?? today(getLocalTimeZone()),
-}) as Ref<DateValue>
+  defaultValue:
+    props.placeholder ?? props.defaultPlaceholder ?? today(getLocalTimeZone()),
+}) as Ref<DateValue>;
 
-const formatter = useDateFormatter(props.locale ?? 'en')
+const formatter = useDateFormatter(props.locale ?? "en");
 
 const yearRange = computed(() => {
   return (
@@ -61,36 +62,42 @@ const yearRange = computed(() => {
     createYearRange({
       start:
         props?.minValue ??
-        (toRaw(props.placeholder) ?? props.defaultPlaceholder ?? today(getLocalTimeZone())).cycle(
-          'year',
-          -100,
-        ),
+        (
+          toRaw(props.placeholder) ??
+          props.defaultPlaceholder ??
+          today(getLocalTimeZone())
+        ).cycle("year", -100),
 
       end:
         props?.maxValue ??
-        (toRaw(props.placeholder) ?? props.defaultPlaceholder ?? today(getLocalTimeZone())).cycle(
-          'year',
-          10,
-        ),
+        (
+          toRaw(props.placeholder) ??
+          props.defaultPlaceholder ??
+          today(getLocalTimeZone())
+        ).cycle("year", 10),
     }).sort((a, b) => b.year - a.year)
-  )
-})
+  );
+});
 
-const [DefineMonthTemplate, ReuseMonthTemplate] = createReusableTemplate<{ date: DateValue }>()
-const [DefineYearTemplate, ReuseYearTemplate] = createReusableTemplate<{ date: DateValue }>()
+const [DefineMonthTemplate, ReuseMonthTemplate] = createReusableTemplate<{
+  date: DateValue;
+}>();
+const [DefineYearTemplate, ReuseYearTemplate] = createReusableTemplate<{
+  date: DateValue;
+}>();
 
-const forwarded = useForwardPropsEmits(delegatedProps, emits)
+const forwarded = useForwardPropsEmits(delegatedProps, emits);
 
 watch(
   () => props.modelValue,
   (newVal) => {
     if (newVal) {
-      const val = Array.isArray(newVal) ? newVal[0] : newVal
-      if (val) placeholder.value = val
+      const val = Array.isArray(newVal) ? newVal[0] : newVal;
+      if (val) placeholder.value = val;
     }
   },
   { immediate: true },
-)
+);
 </script>
 
 <template>
@@ -103,13 +110,13 @@ watch(
             (value) => {
               placeholder = placeholder.set({
                 month: Number(value),
-              })
+              });
             }
           "
         >
           <SelectTrigger>
             <SelectValue>
-              {{ formatter.custom(toDate(placeholder), { month: 'short' }) }}
+              {{ formatter.custom(toDate(placeholder), { month: "short" }) }}
             </SelectValue>
           </SelectTrigger>
           <SelectContent class="w-auto bg-background">
@@ -124,11 +131,11 @@ watch(
                   () => {
                     placeholder = placeholder.set({
                       month: month.month,
-                    })
+                    });
                   }
                 "
               >
-                {{ formatter.custom(toDate(month), { month: 'short' }) }}
+                {{ formatter.custom(toDate(month), { month: "short" }) }}
               </SelectItem>
             </SelectGroup>
           </SelectContent>
@@ -146,12 +153,14 @@ watch(
             (value) => {
               placeholder = placeholder.set({
                 year: Number(value),
-              })
+              });
             }
           "
         >
           <SelectTrigger>
-            <SelectValue :placeholder="formatter.custom(toDate(date), { year: 'numeric' })" />
+            <SelectValue
+              :placeholder="formatter.custom(toDate(date), { year: 'numeric' })"
+            />
           </SelectTrigger>
           <SelectContent class="w-auto bg-background">
             <SelectGroup>
@@ -165,11 +174,11 @@ watch(
                   () => {
                     placeholder = placeholder.set({
                       year: year.year,
-                    })
+                    });
                   }
                 "
               >
-                {{ formatter.custom(toDate(year), { year: 'numeric' }) }}
+                {{ formatter.custom(toDate(year), { year: "numeric" }) }}
               </SelectItem>
             </SelectGroup>
           </SelectContent>
@@ -186,7 +195,9 @@ watch(
     :class="cn('p-3 void-canvas rounded-(--radius-card)', props.class)"
   >
     <CalendarHeader class="pt-0">
-      <nav class="flex items-center gap-1 absolute top-0 inset-x-0 justify-between">
+      <nav
+        class="flex items-center gap-1 absolute top-0 inset-x-0 justify-between"
+      >
         <CalendarPrevButton>
           <slot name="calendar-prev-icon" />
         </CalendarPrevButton>
@@ -210,12 +221,12 @@ watch(
         <template v-else-if="layout === 'month-only'">
           <div class="flex items-center justify-center gap-1">
             <ReuseMonthTemplate :date="date" />
-            {{ formatter.custom(toDate(date), { year: 'numeric' }) }}
+            {{ formatter.custom(toDate(date), { year: "numeric" }) }}
           </div>
         </template>
         <template v-else-if="layout === 'year-only'">
           <div class="flex items-center justify-center gap-1">
-            {{ formatter.custom(toDate(date), { month: 'short' }) }}
+            {{ formatter.custom(toDate(date), { month: "short" }) }}
             <ReuseYearTemplate :date="date" />
           </div>
         </template>
@@ -240,7 +251,11 @@ watch(
             :key="`weekDate-${index}`"
             class="mt-2 w-full"
           >
-            <CalendarCell v-for="weekDate in weekDates" :key="weekDate.toString()" :date="weekDate">
+            <CalendarCell
+              v-for="weekDate in weekDates"
+              :key="weekDate.toString()"
+              :date="weekDate"
+            >
               <CalendarCellTrigger :day="weekDate" :month="month.value" />
             </CalendarCell>
           </CalendarGridRow>
@@ -253,16 +268,16 @@ watch(
 <style scoped>
 @reference '@/assets/styles/main.css';
 
-:deep([data-slot='calendar-prev-button']),
-:deep([data-slot='calendar-next-button']) {
+:deep([data-slot="calendar-prev-button"]),
+:deep([data-slot="calendar-next-button"]) {
   @apply frosted-pill p-2 hover:blue-ring transition-all duration-200 text-white;
 }
 
-:deep([data-slot='calendar-cell-trigger']) {
+:deep([data-slot="calendar-cell-trigger"]) {
   @apply rounded-full transition-all duration-200 hover:bg-white/10 focus:ring-2 focus:ring-offset-2 focus:ring-offset-black;
 }
 
-:deep([data-slot='calendar-head-cell']) {
+:deep([data-slot="calendar-head-cell"]) {
   @apply text-muted-foreground font-medium;
 }
 </style>

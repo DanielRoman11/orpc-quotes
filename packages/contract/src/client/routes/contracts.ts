@@ -1,13 +1,7 @@
 import { oc } from "@orpc/contract";
-import {
-  ClientSuggestionsInputSchema,
-  CreateClientInputSchema,
-  FindClientInputSchema,
-  RemoveClientInputSchema,
-  UpdateClientInputSchema,
-} from "../schemas/index.ts";
+import { ClientInputs } from "../schemas.ts";
 
-export const createClientContract = oc.input(CreateClientInputSchema).route({
+export const createClientContract = oc.input(ClientInputs.create).route({
   method: "POST",
   path: "/client",
   summary: "Crea un nuevo cliente",
@@ -22,7 +16,7 @@ export const listClientContract = oc.route({
 });
 
 export const suggestionsClientContract = oc
-  .input(ClientSuggestionsInputSchema)
+  .input(ClientInputs.suggestions)
   .route({
     method: "GET",
     path: "/client/suggestions",
@@ -30,21 +24,21 @@ export const suggestionsClientContract = oc
     tags: ["Client"],
   });
 
-export const findClientContract = oc.input(FindClientInputSchema).route({
+export const findClientContract = oc.input(ClientInputs.find).route({
   method: "GET",
   path: "/client/{id}",
   summary: "Obtiene un cliente por su ID",
   tags: ["Client"],
 });
 
-export const updateClientContract = oc.input(UpdateClientInputSchema).route({
+export const updateClientContract = oc.input(ClientInputs.update).route({
   method: "PATCH",
   path: "/client/{id}",
   summary: "Actualiza un cliente existente",
   tags: ["Client"],
 });
 
-export const removeClientContract = oc.input(RemoveClientInputSchema).route({
+export const removeClientContract = oc.input(ClientInputs.remove).route({
   method: "DELETE",
   path: "/client/{id}",
   summary: "Elimina un cliente",

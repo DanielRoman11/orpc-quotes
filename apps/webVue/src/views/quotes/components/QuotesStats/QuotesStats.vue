@@ -1,15 +1,15 @@
 <script setup lang="ts">
-import { Card, CardContent } from '@/components/ui/card'
+import { Card, CardContent } from "@/components/ui/card";
 
 interface Props {
-  quotesCount: number
-  totalRecords: number
-  approvedCount: number
-  visibleItemsCount: number
-  totalRevenue: string
+  quotesCount: number;
+  totalRecords: number;
+  approvedCount: number;
+  visibleItemsCount: number;
+  totalRevenue: string;
 }
 
-defineProps<Props>()
+defineProps<Props>();
 </script>
 
 <template>
@@ -18,7 +18,9 @@ defineProps<Props>()
       <CardContent class="p-0 flex flex-col gap-1">
         <div class="quotes-view__stat-label">Visible quotes</div>
         <div class="quotes-view__stat-value">{{ quotesCount }}</div>
-        <div class="quotes-view__stat-meta">{{ totalRecords }} total records</div>
+        <div class="quotes-view__stat-meta">
+          {{ totalRecords }} total records
+        </div>
       </CardContent>
     </Card>
     <Card class="quotes-view__stat-card">

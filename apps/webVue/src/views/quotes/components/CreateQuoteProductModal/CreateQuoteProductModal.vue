@@ -1,76 +1,91 @@
 <script setup lang="ts">
-import type { CreateProductInput } from '@repo/contract'
+import "./CreateQuoteProductModal.css";
+import { computed } from "vue";
+import type { CreateProductInput, Product } from "@repo/contract";
 
-defineProps<{
-  show: boolean
-  productSearchInput: string
-  productSearchResults: any[]
-  productSearchLoading: boolean
-  productSearchPage: number
-  productSearchTotal: number
-  createProductForm: CreateProductInput
-  createProductLoading: boolean
-  createProductError: string | null
-}>()
+const props = defineProps<{
+  show: boolean;
+  productSearchInput: string;
+  productSearchResults: Product[];
+  productSearchLoading: boolean;
+  productSearchPage: number;
+  productSearchTotal: number;
+  createProductForm: CreateProductInput;
+  createProductLoading: boolean;
+  createProductError: string | null;
+  formatCurrency: (val: number) => string;
+}>();
 
-defineEmits<{
-  (e: 'close'): void
-  (e: 'update:productSearchInput', value: string): void
-  (e: 'search'): void
-  (e: 'select-product', product: any): void
-  (e: 'page-change', event: { page: number }): void
-  (e: 'create-product'): void
-}>()
+const emit = defineEmits<{
+  (e: "close"): void;
+  (e: "update:productSearchInput", value: string): void;
+  (e: "search"): void;
+  (e: "select-product", product: Product): void;
+  (e: "page-change", event: { page: number }): void;
+  (e: "create-product"): void;
+}>();
+
+const totalPages = computed(() =>
+  Math.max(1, Math.ceil(props.productSearchTotal / 10)),
+);
 </script>
 
 <template>
-  <div
-    v-if="show"
-    class="fixed inset-0 z-50 flex items-center justify-center p-6 bg-black/80 backdrop-blur-sm"
-    @click.self="$emit('close')"
-  >
+  <div v-if="show" class="create-quote-product-modal">
     <div
-      class="create-quote__dialog-card w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl relative"
-    >
-      <div
-        class="sticky top-0 z-10 flex items-center justify-between p-6 border-b border-white/10 bg-surface/80 backdrop-blur-md"
-      >
-        <h3 class="text-white text-xl font-medium">Search product</h3>
-        <button @click="$emit('close')" class="p-2 text-muted hover:text-white transition-colors">
+      class="create-quote-product-modal__backdrop"
+      @click.self="$emit('close')"
+    />
+
+    <div class="create-quote-product-modal__card">
+      <div class="create-quote-product-modal__header">
+        <h3 class="create-quote-product-modal__title">Search product</h3>
+        <button
+          @click="$emit('close')"
+          class="create-quote-product-modal__close"
+        >
           <i class="pi pi-times" />
         </button>
       </div>
 
-      <div class="create-quote__dialog-content p-6 space-y-8">
+      <div class="create-quote-product-modal__content">
         <div
-          class="p-3 rounded-lg bg-primary/10 border border-primary/20 text-primary text-xs text-center"
+          class="p-3 rounded-lg bg-primary/10 text-primary text-xs text-center"
         >
-          Search existing products or create a new one here. The selected product will fill the
-          quote item.
+          Search existing products or create a new one here. The selected
+          product will fill the quote item.
         </div>
 
-        <div class="create-quote__dialog-card p-6 space-y-6">
-          <div class="flex gap-3">
+        <div class="create-quote-product-modal__search-section">
+          <div class="create-quote-product-modal__search-row">
             <input
               :value="productSearchInput"
-              @input="$emit('update:productSearchInput', ($event.target as HTMLInputElement).value)"
+              @input="
+                $emit(
+                  'update:productSearchInput',
+                  ($event.target as HTMLInputElement).value,
+                )
+              "
               type="text"
-              class="create-quote__input flex-1"
-              placeholder="Search product description"
+              class="create-quote-product-modal__search-input"
+              placeholder="Search product description..."
               @keyup.enter="$emit('search')"
             />
             <button
               @click="$emit('search')"
               :disabled="productSearchLoading"
-              class="px-4 py-2 rounded-lg bg-white text-black text-sm font-medium disabled:opacity-50 flex items-center gap-2 button-pill"
+              class="create-quote-product-modal__search-btn"
             >
               <i class="pi pi-search text-xs" />
               Search
             </button>
           </div>
 
-          <div class="create-quote__dialog-results">
-            <div v-if="productSearchLoading" class="p-8 text-center text-muted text-sm">
+          <div class="create-quote-product-modal__results">
+            <div
+              v-if="productSearchLoading"
+              class="create-quote-product-modal__empty"
+            >
               <i class="pi pi-spin pi-spinner mr-2" />
               Loading products...
             </div>
@@ -79,83 +94,102 @@ defineEmits<{
                 v-for="product in productSearchResults"
                 :key="product.id"
                 @click="$emit('select-product', product)"
-                class="create-quote__product-option"
+                class="create-quote-product-modal__result"
               >
-                <span class="text-sm text-white group-hover:text-primary transition-colors">{{
-                  product.description
-                }}</span>
-                <span class="create-quote__product-option-unit">{{ product.unit }}</span>
+                <div class="create-quote-product-modal__result-info">
+                  <span class="create-quote-product-modal__result-desc">
+                    {{ product.description }}
+                  </span>
+                  <div class="create-quote-product-modal__result-meta">
+                    <span class="create-quote-product-modal__result-unit">
+                      {{ product.unit }}
+                    </span>
+                    <span
+                      v-if="product.price != null"
+                      class="create-quote-product-modal__result-price"
+                    >
+                      {{ formatCurrency(product.price) }}
+                    </span>
+                  </div>
+                </div>
               </button>
               <div
                 v-if="productSearchResults.length === 0"
-                class="p-8 text-center text-muted text-sm"
+                class="create-quote-product-modal__empty"
               >
                 No products found for this search.
               </div>
             </template>
           </div>
 
-          <div class="create-quote__dialog-pagination flex items-center justify-center gap-2 py-4">
+          <div class="create-quote-product-modal__pagination">
             <button
               @click="$emit('page-change', { page: productSearchPage - 1 })"
               :disabled="productSearchPage <= 1"
-              class="p-1 text-muted hover:text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              class="create-quote-product-modal__pagination-btn"
             >
               <i class="pi pi-chevron-left" />
             </button>
-            <span class="text-muted text-[10px]">
-              Page {{ productSearchPage }} of
-              {{ Math.max(1, Math.ceil(productSearchTotal / 10)) }}
+            <span class="create-quote-product-modal__pagination-info">
+              Page {{ productSearchPage }} of {{ totalPages }}
             </span>
             <button
               @click="$emit('page-change', { page: productSearchPage + 1 })"
-              :disabled="productSearchPage >= Math.max(1, Math.ceil(productSearchTotal / 10))"
-              class="p-1 text-muted hover:text-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              :disabled="productSearchPage >= totalPages"
+              class="create-quote-product-modal__pagination-btn"
             >
               <i class="pi pi-chevron-right" />
             </button>
           </div>
         </div>
 
-        <div class="pt-6 border-t border-white/10">
-          <div class="mb-6">
-            <label class="text-white text-sm font-medium block mb-1"
-              >Create product if it does not exist</label
-            >
-            <p class="text-muted text-xs">
-              The new product will be created and selected for this quote item immediately.
+        <div class="create-quote-product-modal__create-section">
+          <div class="create-quote-product-modal__create-header">
+            <label class="create-quote-product-modal__create-title">
+              Create product if it does not exist
+            </label>
+            <p class="create-quote-product-modal__create-desc">
+              The new product will be created and selected for this quote item
+              immediately.
             </p>
           </div>
 
-          <div class="create-quote__fields-grid gap-4 mb-6">
-            <div class="create-quote__field">
-              <label class="create-quote__label">Description</label>
+          <div class="create-quote-product-modal__create-fields">
+            <div class="create-quote-product-modal__field">
+              <label class="create-quote-product-modal__field-label">
+                Description
+              </label>
               <input
-                @update:v-model="createProductForm.description"
+                v-model="createProductForm.description"
                 type="text"
-                class="create-quote__input"
+                class="create-quote-product-modal__field-input"
                 placeholder="New product description"
               />
             </div>
-            <div class="create-quote__field">
-              <label class="create-quote__label">Unit</label>
+            <div class="create-quote-product-modal__field">
+              <label class="create-quote-product-modal__field-label"
+                >Unit</label
+              >
               <input
-                @update:v-model="createProductForm.unit"
+                v-model="createProductForm.unit"
                 type="text"
-                class="create-quote__input"
+                class="create-quote-product-modal__field-input"
                 placeholder="Unit"
               />
             </div>
           </div>
 
-          <p v-if="createProductError" class="text-red-400 text-xs text-center mb-6">
+          <p
+            v-if="createProductError"
+            class="create-quote-product-modal__error"
+          >
             {{ createProductError }}
           </p>
 
           <button
             @click="$emit('create-product')"
             :disabled="createProductLoading"
-            class="w-full py-3 rounded-full bg-white text-black font-medium hover:bg-white/90 transition-transform active:scale-95 disabled:opacity-50 flex items-center justify-center gap-2 button-pill"
+            class="create-quote-product-modal__create-btn"
           >
             <i class="pi pi-plus text-xs" />
             Create and select product

@@ -1,17 +1,17 @@
 <script setup lang="ts">
-import { ArrowLeft } from 'lucide-vue-next'
-import { Button } from '@/components/ui/button'
+import { ArrowLeft } from "lucide-vue-next";
+import { Button } from "@/components/ui/button";
 defineProps<{
-  title: string
-  titleTag: string
-  subtitle: string
-  submitLabel: string
-  itemCount: number
-}>()
+  title: string;
+  titleTag: string;
+  subtitle: string;
+  submitLabel: string;
+  itemCount: number;
+}>();
 
 defineEmits<{
-  (e: 'go-back'): void
-}>()
+  (e: "go-back"): void;
+}>();
 </script>
 
 <template>
@@ -21,7 +21,9 @@ defineEmits<{
         <span class="create-quote__badge create-quote__badge--primary">
           {{ titleTag }}
         </span>
-        <span class="create-quote__badge create-quote__badge--muted"> {{ itemCount }} items </span>
+        <span class="create-quote__badge create-quote__badge--muted">
+          {{ itemCount }} items
+        </span>
       </div>
       <div>
         <h1 class="create-quote__title">{{ title }}</h1>

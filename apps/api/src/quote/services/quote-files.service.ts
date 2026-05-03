@@ -11,7 +11,6 @@ import {
 } from '@repo/contract'
 import { Quote } from '../entities/quote.entity'
 import { Repository } from 'typeorm'
-import { QuoteService } from './quote.service'
 import { ALLOWED_ATTACHMENT_MIME_TYPES } from '../utils/constants'
 import { Readable } from 'stream'
 import { UserService } from '@/user/user.service'

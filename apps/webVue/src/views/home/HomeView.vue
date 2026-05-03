@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import './HomeView.css'
+import "./HomeView.css";
 </script>
 
 <template>
@@ -26,11 +26,14 @@ import './HomeView.css'
           quotes, faster
         </h1>
         <p class="home-hero__subtitle">
-          The industrial-grade quote management platform trusted by precision-driven teams.
-          Centralize artifacts, automate calculations, and deliver professional quotes in seconds.
+          The industrial-grade quote management platform trusted by
+          precision-driven teams. Centralize artifacts, automate calculations,
+          and deliver professional quotes in seconds.
         </p>
         <div class="home-hero__actions">
-          <router-link to="/login" class="home-btn-primary"> Get Started </router-link>
+          <router-link to="/login" class="home-btn-primary">
+            Get Started
+          </router-link>
           <a href="#features" class="home-btn-secondary"> Explore Features </a>
         </div>
       </div>
@@ -50,9 +53,13 @@ import './HomeView.css'
           <div class="home-hero__mock-content">
             <div class="home-hero__mock-sidebar">
               <div class="home-hero__mock-skeleton h-8 w-3/4" />
-              <div class="h-32 w-full bg-white/5 rounded-xl border border-white/10" />
+              <div
+                class="h-32 w-full bg-white/5 rounded-xl border border-white/10"
+              />
               <div class="home-hero__mock-skeleton h-8 w-1/2" />
-              <div class="h-32 w-full bg-white/5 rounded-xl border border-white/10" />
+              <div
+                class="h-32 w-full bg-white/5 rounded-xl border border-white/10"
+              />
             </div>
             <div class="home-hero__mock-main">
               <div class="flex justify-between mb-6">
@@ -98,7 +105,8 @@ import './HomeView.css'
         <div class="home-features__header">
           <h2 class="home-features__title">Precision in every detail</h2>
           <p class="home-features__subtitle">
-            Everything you need to manage quote artifacts and calculations in one unified canvas.
+            Everything you need to manage quote artifacts and calculations in
+            one unified canvas.
           </p>
         </div>
 
@@ -110,8 +118,8 @@ import './HomeView.css'
             </div>
             <h3 class="home-feature-card__title">AI-Powered Generation</h3>
             <p class="home-feature-card__text">
-              Skip the blank canvas. Generate complex quote structures and item lists in seconds
-              with integrated AI.
+              Skip the blank canvas. Generate complex quote structures and item
+              lists in seconds with integrated AI.
             </p>
           </div>
           <!-- Feature 2 -->
@@ -121,8 +129,8 @@ import './HomeView.css'
             </div>
             <h3 class="home-feature-card__title">Cloud Centralized</h3>
             <p class="home-feature-card__text">
-              All quote artifacts are linked directly to Google Drive, ensuring a single source of
-              truth.
+              All quote artifacts are linked directly to Google Drive, ensuring
+              a single source of truth.
             </p>
           </div>
           <!-- Feature 3 -->
@@ -132,8 +140,8 @@ import './HomeView.css'
             </div>
             <h3 class="home-feature-card__title">Secure Access</h3>
             <p class="home-feature-card__text">
-              Enterprise-grade security with Google OAuth, keeping your sensitive quote data
-              protected.
+              Enterprise-grade security with Google OAuth, keeping your
+              sensitive quote data protected.
             </p>
           </div>
         </div>
@@ -150,8 +158,8 @@ import './HomeView.css'
               <span class="home-pricing__badge">Enterprise</span>
               <h3 class="home-pricing__title">Internal Staff Plan</h3>
               <p class="home-pricing__description">
-                Full access to all quote management tools, artifact centralization, and team
-                collaboration.
+                Full access to all quote management tools, artifact
+                centralization, and team collaboration.
               </p>
             </div>
             <div class="home-pricing__price-wrap">
@@ -169,7 +177,11 @@ import './HomeView.css'
     <footer class="home-footer">
       <div class="home-footer__container">
         <div class="home-footer__logo">
-          <img src="/QuoterLogo.webp" alt="Quoter" class="home-footer__logo-img" />
+          <img
+            src="/QuoterLogo.webp"
+            alt="Quoter"
+            class="home-footer__logo-img"
+          />
           <span class="home-footer__logo-text">Quoter</span>
         </div>
         <div class="home-footer__socials">
@@ -187,11 +199,17 @@ import './HomeView.css'
           >
             <i class="pi pi-github" />
           </a>
-          <a href="https://daker.dev" target="_blank" class="home-footer__social-link">
+          <a
+            href="https://daker.dev"
+            target="_blank"
+            class="home-footer__social-link"
+          >
             <i class="pi pi-globe" />
           </a>
         </div>
-        <div class="home-footer__copy">&copy; 2026 Quoter. All rights reserved.</div>
+        <div class="home-footer__copy">
+          &copy; 2026 Quoter. All rights reserved.
+        </div>
       </div>
     </footer>
   </div>

@@ -35,8 +35,8 @@ export const QuoteStatusLabelSchema = z.enum([
   "Approved",
   "Rejected",
   "Expired",
-  "Cancelled"
-])
+  "Cancelled",
+]);
 export type QuoteStatus = z.infer<typeof QuoteStatusSchema>;
 
 export const AttachmentTypeSchema = z.enum(["upload", "link"]);

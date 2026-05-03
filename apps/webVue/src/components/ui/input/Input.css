@@ -17,16 +17,19 @@
 
 .ui-input:focus-visible {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary), transparent 50%);
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--color-primary), transparent 50%);
 }
 
-.ui-input[aria-invalid='true'] {
+.ui-input[aria-invalid="true"] {
   border-color: var(--color-destructive);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-destructive), transparent 80%);
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--color-destructive), transparent 80%);
 }
 
-.dark .ui-input[aria-invalid='true'] {
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-destructive), transparent 60%);
+.dark .ui-input[aria-invalid="true"] {
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--color-destructive), transparent 60%);
 }
 
 .ui-input::file-selector-button {

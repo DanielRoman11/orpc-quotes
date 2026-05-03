@@ -1,0 +1,85 @@
+@reference '../../../../../../assets/styles/main.css';
+
+.item-search-dialog__overlay {
+  @apply fixed inset-0 z-50 flex items-center justify-center p-6 bg-black/80 backdrop-blur-sm;
+}
+
+.item-search-dialog__card {
+  @apply w-full max-w-lg max-h-[70vh] overflow-hidden shadow-2xl relative;
+}
+
+.item-search-dialog__command {
+  @apply bg-surface/80 backdrop-blur-md border border-white/10 rounded-lg;
+}
+
+.item-search-dialog__input-wrapper {
+  @apply flex items-center justify-between gap-2 pr-2;
+}
+
+.item-search-dialog__input {
+  @apply py-4 flex-1;
+}
+
+.item-search-dialog__input-addon {
+  @apply flex items-center gap-1;
+}
+
+.item-search-dialog__type-btn {
+  @apply text-muted text-xs px-2 py-1 rounded-md transition-colors;
+}
+
+.item-search-dialog__type-btn:hover {
+  @apply text-white;
+}
+
+.item-search-dialog__type-btn--active {
+  @apply bg-primary/20 text-primary;
+}
+
+.item-search-dialog__list {
+  @apply max-h-[400px] overflow-y-auto;
+}
+
+.item-search-dialog__group {
+  @apply text-muted text-xs font-medium capitalize;
+}
+
+.item-search-dialog__item {
+  @apply flex items-center gap-2 px-2 py-2 rounded-md text-white text-sm cursor-pointer select-none hover:bg-white/10 focus:bg-white/10;
+}
+
+.item-search-dialog__item-icon {
+  @apply w-4 h-4 text-muted;
+}
+
+.item-search-dialog__item-type {
+  @apply text-muted text-xs ml-auto capitalize;
+}
+
+.item-search-dialog__separator {
+  @apply h-px bg-white/10 my-1;
+}
+
+.item-search-dialog__empty {
+  @apply text-center text-muted text-sm py-6;
+}
+
+.item-search-dialog__empty-state {
+  @apply py-6 text-muted text-xs;
+}
+
+.item-search-dialog__empty-icon {
+  @apply w-6 h-6 mb-2 text-primary/50;
+}
+
+.item-search-dialog__footer {
+  @apply p-3 bg-background border-t border-white/10 text-center text-muted text-xs;
+}
+
+.item-search-dialog__footer kbd {
+  @apply px-1.5 py-0.5 rounded bg-white/10 text-white text-xs font-mono;
+}
+
+.item-search-dialog__empty-hint {
+  @apply text-xs text-muted/60 mt-1;
+}

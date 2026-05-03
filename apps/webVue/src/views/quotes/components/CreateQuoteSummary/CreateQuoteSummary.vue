@@ -1,19 +1,19 @@
 <script setup lang="ts">
 defineProps<{
-  totalGeneral: number
-  categoryCount: number
-  itemCount: number
-  categories: string[]
-  formatCurrency: (val: number) => string
-  getCategorySubtotal: (cat: string) => number
-  submitLabel: string
-  isFormValid: boolean
-  isLoadingQuote: boolean
-}>()
+  totalGeneral: number;
+  categoryCount: number;
+  itemCount: number;
+  categories: string[];
+  formatCurrency: (val: number) => string;
+  getCategorySubtotal: (cat: string) => number;
+  submitLabel: string;
+  isFormValid: boolean;
+  isLoadingQuote: boolean;
+}>();
 
 defineEmits<{
-  (e: 'submit'): void
-}>()
+  (e: "submit"): void;
+}>();
 </script>
 
 <template>
@@ -25,7 +25,9 @@ defineEmits<{
       </div>
 
       <div class="create-quote__summary-total text-center py-6">
-        <div class="text-muted text-xs uppercase tracking-widest mb-1">Total quote</div>
+        <div class="text-muted text-xs uppercase tracking-widest mb-1">
+          Total quote
+        </div>
         <div class="create-quote__summary-amount">
           {{ formatCurrency(totalGeneral) }}
         </div>
@@ -33,17 +35,27 @@ defineEmits<{
 
       <div class="create-quote__summary-stats">
         <div class="create-quote__summary-stat">
-          <div class="text-muted text-[10px] uppercase tracking-wider mb-1">Categories</div>
-          <div class="create-quote__summary-stat-value">{{ categoryCount }}</div>
+          <div class="text-muted text-[10px] uppercase tracking-wider mb-1">
+            Categories
+          </div>
+          <div class="create-quote__summary-stat-value">
+            {{ categoryCount }}
+          </div>
         </div>
         <div class="create-quote__summary-stat">
-          <div class="text-muted text-[10px] uppercase tracking-wider mb-1">Items</div>
+          <div class="text-muted text-[10px] uppercase tracking-wider mb-1">
+            Items
+          </div>
           <div class="create-quote__summary-stat-value">{{ itemCount }}</div>
         </div>
       </div>
 
       <div class="create-quote__summary-breakdown">
-        <div v-for="cat in categories" :key="`sum-${cat}`" class="create-quote__summary-row">
+        <div
+          v-for="cat in categories"
+          :key="`sum-${cat}`"
+          class="create-quote__summary-row"
+        >
           <span class="create-quote__summary-row-label">{{ cat }}</span>
           <span class="create-quote__summary-row-value">{{
             formatCurrency(getCategorySubtotal(cat))

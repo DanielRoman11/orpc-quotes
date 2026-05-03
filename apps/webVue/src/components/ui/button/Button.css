@@ -9,13 +9,15 @@
   border-radius: var(--radius-pill);
 }
 
-.ui-button[aria-invalid='true'] {
+.ui-button[aria-invalid="true"] {
   border-color: var(--color-destructive);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-destructive), transparent 80%);
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--color-destructive), transparent 80%);
 }
 
-.dark .ui-button[aria-invalid='true'] {
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-destructive), transparent 60%);
+.dark .ui-button[aria-invalid="true"] {
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--color-destructive), transparent 60%);
 }
 
 .ui-button:focus-visible {
@@ -37,16 +39,26 @@
   color: #ffffff;
 }
 .ui-button--destructive:hover {
-  background-color: color-mix(in srgb, var(--color-destructive), transparent 10%);
+  background-color: color-mix(
+    in srgb,
+    var(--color-destructive),
+    transparent 10%
+  );
 }
 .dark .ui-button--destructive {
-  background-color: color-mix(in srgb, var(--color-destructive), transparent 40%);
+  background-color: color-mix(
+    in srgb,
+    var(--color-destructive),
+    transparent 40%
+  );
 }
 .ui-button--destructive:focus-visible {
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-destructive), transparent 80%);
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--color-destructive), transparent 80%);
 }
 .dark .ui-button--destructive:focus-visible {
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-destructive), transparent 60%);
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--color-destructive), transparent 60%);
 }
 
 .ui-button--outline {

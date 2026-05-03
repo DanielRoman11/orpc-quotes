@@ -27,26 +27,11 @@ export class Quote {
   @PrimaryColumn()
   id: string
 
-  @CreateDateColumn()
-  createdAt: Date
-
-  @UpdateDateColumn()
-  updatedAt: Date
-
-  @Column()
+  @Column({ nullable: true })
   expireDate: Date
 
   @Column({ nullable: true })
   deliveryDate: Date
-
-  @ManyToOne(() => User, (user) => user.quotes, {
-    cascade: ['insert', 'update'],
-    onUpdate: 'CASCADE',
-    onDelete: 'SET NULL',
-    nullable: true,
-    eager: false,
-  })
-  author: Relation<User>
 
   @Column('text', { nullable: true })
   annotations?: string
@@ -78,6 +63,15 @@ export class Quote {
   })
   status: QuoteStatus
 
+  @Column({ type: 'timestamp', nullable: true })
+  approvedAt: Date
+
+  @CreateDateColumn()
+  createdAt: Date
+
+  @UpdateDateColumn()
+  updatedAt: Date
+
   @ManyToOne(() => User, {
     nullable: true,
     onUpdate: 'CASCADE',
@@ -85,9 +79,6 @@ export class Quote {
     eager: false,
   })
   approvedBy: Relation<User>
-
-  @Column({ type: 'timestamp', nullable: true })
-  approvedAt: Date
 
   @OneToMany(() => QuoteItem, (quoteItem) => quoteItem.quote, {
     cascade: ['insert', 'update', 'remove'],
@@ -122,4 +113,13 @@ export class Quote {
     eager: false,
   })
   adjustments: Relation<Adjustments[]>
+
+  @ManyToOne(() => User, (user) => user.quotes, {
+    cascade: ['insert', 'update'],
+    onUpdate: 'CASCADE',
+    onDelete: 'SET NULL',
+    nullable: true,
+    eager: false,
+  })
+  author: Relation<User>
 }

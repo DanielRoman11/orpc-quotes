@@ -1,12 +1,8 @@
 import { oc } from "@orpc/contract";
-import {
-  ExchangeGoogleCodeInputSchema,
-  GoogleAuthUrlInputSchema,
-  ResolveSessionInputSchema,
-} from "../schemas/index.ts";
+import { AuthInputs } from "../schemas.ts";
 
 export const getGoogleAuthorizationUrlContract = oc
-  .input(GoogleAuthUrlInputSchema)
+  .input(AuthInputs.googleAuthUrl)
   .route({
     method: "GET",
     path: "/auth/google",
@@ -15,7 +11,7 @@ export const getGoogleAuthorizationUrlContract = oc
   });
 
 export const exchangeGoogleCodeContract = oc
-  .input(ExchangeGoogleCodeInputSchema)
+  .input(AuthInputs.exchangeGoogleCode)
   .route({
     method: "POST",
     path: "/auth/google/exchange",
@@ -23,7 +19,7 @@ export const exchangeGoogleCodeContract = oc
     tags: ["Auth"],
   });
 
-export const getSessionContract = oc.input(ResolveSessionInputSchema).route({
+export const getSessionContract = oc.input(AuthInputs.resolveSession).route({
   method: "POST",
   path: "/auth/session",
   summary: "Validates an issued app session token",

@@ -1,54 +1,54 @@
-import { useAuth } from '@/stores/auth'
-import { createRouter, createWebHistory } from 'vue-router'
-import GoogleCallbackView from '@/views/auth/GoogleCallbackView.vue'
-import LoginView from '@/views/auth/LoginView.vue'
-import QuotesListView from '@/views/quotes/QuotesListView.vue'
-import HomeView from '@/views/home/HomeView.vue'
-import CreateQuoteView from '@/views/quotes/CreateQuoteView.vue'
+import { useAuth } from "@/stores/auth";
+import { createRouter, createWebHistory } from "vue-router";
+import GoogleCallbackView from "@/views/auth/GoogleCallbackView.vue";
+import LoginView from "@/views/auth/LoginView.vue";
+import QuotesListView from "@/views/quotes/QuotesListView.vue";
+import HomeView from "@/views/home/HomeView.vue";
+import CreateQuoteView from "@/views/quotes/CreateQuote/CreateQuoteView.vue";
 
 const routes = [
   {
-    path: '/login',
+    path: "/login",
     component: LoginView,
     meta: { public: true, shell: false },
   },
   {
-    path: '/auth/google/callback',
+    path: "/auth/google/callback",
     component: GoogleCallbackView,
     meta: { public: true, shell: false },
   },
-  { path: '/', component: HomeView, meta: { public: true, shell: false } },
-  { path: '/quotes', component: QuotesListView },
-  { path: '/quotes/create', component: CreateQuoteView },
-  { path: '/quotes/edit/:id', component: CreateQuoteView },
-]
+  { path: "/", component: HomeView, meta: { public: true, shell: false } },
+  { path: "/quotes", component: QuotesListView },
+  { path: "/quotes/create", component: CreateQuoteView },
+  { path: "/quotes/edit/:id", component: CreateQuoteView },
+];
 
 export const router = createRouter({
   history: createWebHistory(),
   routes,
-})
+});
 
 router.beforeEach(async (to) => {
-  const { isAuthenticated, restoreSession } = useAuth()
-  await restoreSession()
+  const { isAuthenticated, restoreSession } = useAuth();
+  await restoreSession();
 
-  const isPublicRoute = Boolean(to.meta.public)
+  const isPublicRoute = Boolean(to.meta.public);
 
   if (!isPublicRoute && !isAuthenticated.value) {
     return {
-      path: '/login',
+      path: "/login",
       query: { redirect: to.fullPath },
-    }
+    };
   }
 
-  if (isPublicRoute && isAuthenticated.value && to.path === '/login') {
+  if (isPublicRoute && isAuthenticated.value && to.path === "/login") {
     const redirect =
-      typeof to.query.redirect === 'string' && to.query.redirect.startsWith('/')
+      typeof to.query.redirect === "string" && to.query.redirect.startsWith("/")
         ? to.query.redirect
-        : '/'
+        : "/";
 
-    return redirect
+    return redirect;
   }
 
-  return true
-})
+  return true;
+});

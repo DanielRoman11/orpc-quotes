@@ -1,27 +1,27 @@
 <script setup lang="ts">
-import type { TabsRootEmits, TabsRootProps } from 'reka-ui'
-import type { HTMLAttributes } from 'vue'
+import type { TabsRootEmits, TabsRootProps } from "reka-ui";
+import type { HTMLAttributes } from "vue";
 
-import { reactiveOmit } from '@vueuse/core'
-import { TabsRoot, useForwardPropsEmits } from 'reka-ui'
-import { cn } from '@/lib/utils'
+import { reactiveOmit } from "@vueuse/core";
+import { TabsRoot, useForwardPropsEmits } from "reka-ui";
+import { cn } from "@/lib/utils";
 
 const props = withDefaults(
   defineProps<
     TabsRootProps & {
-      class?: HTMLAttributes['class']
-      orientation?: 'horizontal' | 'vertical'
+      class?: HTMLAttributes["class"];
+      orientation?: "horizontal" | "vertical";
     }
   >(),
   {
-    orientation: 'horizontal',
+    orientation: "horizontal",
   },
-)
+);
 
-const emits = defineEmits<TabsRootEmits>()
+const emits = defineEmits<TabsRootEmits>();
 
-const delegatedProps = reactiveOmit(props, 'class', 'orientation')
-const forwarded = useForwardPropsEmits(delegatedProps, emits)
+const delegatedProps = reactiveOmit(props, "class", "orientation");
+const forwarded = useForwardPropsEmits(delegatedProps, emits);
 </script>
 
 <template>

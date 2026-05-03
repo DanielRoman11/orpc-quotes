@@ -110,18 +110,18 @@ The scrolling gallery of sites built in Framer remains the central visual argume
 - **Frosted Pill**: `rgba(255, 255, 255, 0.1)` background, black text (`#000000`), pill shape (40px radius). The glass-effect button that lives on dark surfaces — translucent, ambient, subtle
 - **Solid White Pill**: `rgb(255, 255, 255)` background, black text (`#000000`), full pill shape (100px radius), padding `10px 15px`. The primary CTA — clean, high-contrast on dark, unmissable
 - **Ghost**: No visible background, white text, relies on text styling alone. Hover reveals subtle frosted background
-- **Dual CTA pattern** *(new 2026)*: Two buttons side by side — "Start for free" (solid white) + "Start with AI" (frosted/ghost) — dual entry point pattern in the hero section
+- **Dual CTA pattern** _(new 2026)_: Two buttons side by side — "Start for free" (solid white) + "Start with AI" (frosted/ghost) — dual entry point pattern in the hero section
 - **Transition**: Scale-based animations (matrix transform with 0.85 scale factor), opacity transitions for reveal effects
 
 ### Cards & Containers
 
 - **Dark Surface Card**: Black or near-black (`#090909`) background, `rgba(0, 153, 255, 0.15) 0px 0px 0px 1px` blue ring shadow border, rounded corners (10px–15px radius)
 - **Elevated Card**: Multi-layer shadow — `rgba(255, 255, 255, 0.1) 0px 0.5px 0px 0.5px` (subtle top highlight) + `rgba(0, 0, 0, 0.25) 0px 10px 30px` (deep ambient shadow)
-- **Feature Tab Card** *(new 2026)*: Feature cards with tabbed navigation (AI / Design / CMS / Collaborate) — horizontal tabbed layout on black background with per-tab product screenshots
+- **Feature Tab Card** _(new 2026)_: Feature cards with tabbed navigation (AI / Design / CMS / Collaborate) — horizontal tabbed layout on black background with per-tab product screenshots
 - **Product Screenshots**: Full-width or padded within dark containers, 8px–12px border-radius for software UI previews
 - **Hover**: Subtle glow increase on Framer Blue ring shadow, or brightness shift on frosted surfaces
 
-### Announcement Bar *(new 2026)*
+### Announcement Bar _(new 2026)_
 
 - Sticky bar above the nav or within the hero with editorial text (e.g. "State of Sites '26 — Unlock the report now")
 - Dark background, white text, Framer Blue for the bullet indicator (`•`)
@@ -278,7 +278,7 @@ Framer's elevation system is inverted from traditional light-theme designs. Inst
 - Dark background ensures screenshots maintain visual impact at any size
 - Screenshots lazy-load as user scrolls into view
 
-## 9. Product Narrative & Content *(Updated 2026)*
+## 9. Product Narrative & Content _(Updated 2026)_
 
 ### Current Positioning
 
@@ -303,7 +303,50 @@ Framer no longer communicates primarily as a "design tool" but as **"the site bu
 - **"State of Sites '26"** as a flagship editorial piece — positions Framer as an authority in the site building space
 - Announcement bar at the top of the page amplifies it as a primary content entry point
 
-## 10. Agent Prompt Guide
+## 11. Styling Conventions
+
+### Use Classes, Not Inline Styles
+
+Always use CSS classes with Tailwind's `@apply` directive instead of inline styles or importing `.css` files directly in Vue single-file components.
+
+**Correct approach:**
+```vue
+<script setup lang="ts">
+import './ComponentName.css'
+</script>
+
+<template>
+  <div class="component-name">
+    <!-- content -->
+  </div>
+</template>
+```
+
+```css
+/* ComponentName.css */
+@reference '../../../../assets/styles/main.css';
+
+.component-name {
+  @apply space-y-4 bg-black rounded-card p-6;
+}
+
+.component-name__title {
+  @apply text-white text-lg font-medium;
+}
+```
+
+**Why:**
+- Classes provide a single source of truth for styling
+- `@apply` enables Tailwind utilities while keeping styles in a separate, organized file
+- Makes it easier to maintain and update styles without touching the template
+- Follows the pattern used in `CreateQuoteDetails.vue` and `CreateQuoteDetails.css`
+
+### Component CSS Structure
+
+- One `.css` file per component, co-located with the `.vue` file
+- Use BEM-like naming: `.{component-name}__{element}`
+- Reference main.css at the top with `@reference` directive
+- Keep styles minimal — prefer Tailwind utilities in the CSS file
 
 ### Quick Color Reference
 

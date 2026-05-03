@@ -1,24 +1,27 @@
 <script setup lang="ts">
-import { useAuth } from '@/stores/auth'
-import { computed, ref } from 'vue'
-import { useRoute } from 'vue-router'
+import { useAuth } from "@/stores/auth";
+import { computed, ref } from "vue";
+import { useRoute } from "vue-router";
 
-const route = useRoute()
-const { isInitializing, startGoogleLogin } = useAuth()
-const errorMessage = ref('')
+const route = useRoute();
+const { isInitializing, startGoogleLogin } = useAuth();
+const errorMessage = ref("");
 
 const redirectPath = computed(() => {
-  const redirect = route.query.redirect
-  return typeof redirect === 'string' && redirect.startsWith('/') ? redirect : '/'
-})
+  const redirect = route.query.redirect;
+  return typeof redirect === "string" && redirect.startsWith("/")
+    ? redirect
+    : "/";
+});
 
 async function login() {
-  errorMessage.value = ''
+  errorMessage.value = "";
 
   try {
-    await startGoogleLogin(redirectPath.value)
+    await startGoogleLogin(redirectPath.value);
   } catch (error) {
-    errorMessage.value = error instanceof Error ? error.message : 'No fue posible iniciar sesión.'
+    errorMessage.value =
+      error instanceof Error ? error.message : "No fue posible iniciar sesión.";
   }
 }
 </script>
@@ -34,16 +37,20 @@ async function login() {
         >
           <i class="pi pi-briefcase text-3xl" />
         </div>
-        <h1 class="text-white text-3xl font-medium mb-2">Hidroconsulting Quotes</h1>
-        <p class="text-muted text-sm">Acceso restringido a cuentas corporativas de Google.</p>
+        <h1 class="text-white text-3xl font-medium mb-2">
+          Hidroconsulting Quotes
+        </h1>
+        <p class="text-muted text-sm">
+          Acceso restringido a cuentas corporativas de Google.
+        </p>
       </div>
 
       <div
         class="p-4 rounded-xl bg-white/5 border border-white/10 text-muted text-sm text-center mb-8 leading-relaxed"
       >
         Inicia sesión con tu cuenta
-        <code class="text-white font-mono">@hidroconsulting.com</code> para entrar al sistema de
-        cotizaciones.
+        <code class="text-white font-mono">@hidroconsulting.com</code> para
+        entrar al sistema de cotizaciones.
       </div>
 
       <div
@@ -63,7 +70,7 @@ async function login() {
           v-else
           class="animate-spin rounded-full h-4 w-4 border-2 border-black border-t-transparent"
         />
-        {{ isInitializing ? 'Autenticando...' : 'Continuar con Google' }}
+        {{ isInitializing ? "Autenticando..." : "Continuar con Google" }}
       </button>
     </div>
   </div>

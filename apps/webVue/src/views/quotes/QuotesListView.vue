@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import './QuotesListView.css'
+import "./QuotesListView.css";
 
-import { useRouter } from 'vue-router'
-import { useQuotesList } from './composables/useQuotesList'
+import { useRouter } from "vue-router";
+import { useQuotesList } from "./composables/useQuotesList";
 
-import { Button } from '@/components/ui/button'
-import { Plus } from 'lucide-vue-next'
+import { Button } from "@/components/ui/button";
+import { Plus } from "lucide-vue-next";
 import {
   Dialog,
   DialogContent,
@@ -13,14 +13,14 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from '@/components/ui/dialog'
-import QuotesHeader from '@/views/quotes/components/QuotesHeader/QuotesHeader.vue'
-import QuotesStats from '@/views/quotes/components/QuotesStats/QuotesStats.vue'
-import QuotesTable from '@/views/quotes/components/QuotesTable/QuotesTable.vue'
-import QuotesPagination from '@/views/quotes/components/QuotesPagination/QuotesPagination.vue'
-import QuoteDetailDialog from '@/views/quotes/components/QuoteDetailDialog/QuoteDetailDialog.vue'
+} from "@/components/ui/dialog";
+import QuotesHeader from "@/views/quotes/components/QuotesHeader/QuotesHeader.vue";
+import QuotesStats from "@/views/quotes/components/QuotesStats/QuotesStats.vue";
+import QuotesTable from "@/views/quotes/components/QuotesTable/QuotesTable.vue";
+import QuotesPagination from "@/views/quotes/components/QuotesPagination/QuotesPagination.vue";
+import QuoteDetailDialog from "@/views/quotes/components/QuoteDetailDialog/QuoteDetailDialog.vue";
 
-const router = useRouter()
+const router = useRouter();
 const {
   quotes,
   total,
@@ -46,13 +46,12 @@ const {
   dialogTitle,
   statusOptions,
   priorityOptions,
-} = useQuotesList()
+} = useQuotesList();
 
 function goToCreate() {
-  void router.push('/quotes/create')
+  void router.push("/quotes/create");
 }
 </script>
-
 
 <template>
   <section class="quotes-view">
@@ -108,16 +107,22 @@ function goToCreate() {
       @close="closeDetails"
     />
 
-    <Dialog :open="isDeleteDialogOpen" @update:open="isDeleteDialogOpen = $event">
+    <Dialog
+      :open="isDeleteDialogOpen"
+      @update:open="isDeleteDialogOpen = $event"
+    >
       <DialogContent class="bg-surface border-white/10 text-white max-w-md">
         <DialogHeader>
           <DialogTitle>Delete Quote</DialogTitle>
           <DialogDescription class="text-muted">
-            Are you sure you want to delete quote {{ quoteToDelete }}? This action cannot be undone.
+            Are you sure you want to delete quote {{ quoteToDelete }}? This
+            action cannot be undone.
           </DialogDescription>
         </DialogHeader>
         <DialogFooter class="flex gap-2 justify-end">
-          <Button variant="ghost" @click="isDeleteDialogOpen = false"> Cancel </Button>
+          <Button variant="ghost" @click="isDeleteDialogOpen = false">
+            Cancel
+          </Button>
           <Button variant="destructive" @click="confirmDelete"> Delete </Button>
         </DialogFooter>
       </DialogContent>

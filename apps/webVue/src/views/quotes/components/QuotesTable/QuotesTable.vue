@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button } from '@/components/ui/button'
+import { Button } from "@/components/ui/button";
 import {
   Circle,
   Eye,
@@ -16,7 +16,7 @@ import {
   FilePlus,
   FileEdit,
   FileX,
-} from 'lucide-vue-next'
+} from "lucide-vue-next";
 
 import {
   Empty,
@@ -25,7 +25,7 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from '@/components/ui/empty'
+} from "@/components/ui/empty";
 import {
   Table,
   TableBody,
@@ -34,8 +34,8 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@/components/ui/table'
-import { Badge } from '@/components/ui/badge'
+} from "@/components/ui/table";
+import { Badge } from "@/components/ui/badge";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -47,30 +47,33 @@ import {
   DropdownMenuSub,
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
-} from '@/components/ui/dropdown-menu'
-import QuotesTableSkeleton from './components/QuotesTableSkeleton/QuotesTableSkeleton.vue'
-import { type Quote, type QuoteItem, type QuoteListOutput } from '@repo/contract'
+} from "@/components/ui/dropdown-menu";
+import QuotesTableSkeleton from "./components/QuotesTableSkeleton/QuotesTableSkeleton.vue";
+import { type QuoteListOutput } from "@repo/contract";
 
 interface Props {
-  quotes: QuoteListOutput['data']
-  loading: boolean
-  onEdit: (id: string) => void
-  onView: (quote: QuoteListOutput['data'][number]) => void
-  onDelete: (id: string) => void
+  quotes: QuoteListOutput["data"];
+  loading: boolean;
+  onEdit: (id: string) => void;
+  onView: (quote: QuoteListOutput["data"][number]) => void;
+  onDelete: (id: string) => void;
 }
 
-const props = defineProps<Props>()
+const props = defineProps<Props>();
 
 function getStatusIcon(status: string) {
-  return { component: Circle, class: 'text-muted' }
+  return { component: Circle, class: "text-muted" };
 }
 
-function formatMoney(value: number | string | null | undefined, currency: string) {
-  return Number(value || 0).toLocaleString('es-CO', {
-    style: 'currency',
+function formatMoney(
+  value: number | string | null | undefined,
+  currency: string,
+) {
+  return Number(value || 0).toLocaleString("es-CO", {
+    style: "currency",
     currency,
     maximumFractionDigits: 2,
-  })
+  });
 }
 </script>
 
@@ -109,7 +112,7 @@ function formatMoney(value: number | string | null | undefined, currency: string
             </TableCell>
             <TableCell class="quotes-view__td">
               <span class="quotes-view__client-text">{{
-                quote.client?.companyName ?? 'No client'
+                quote.client?.companyName ?? "No client"
               }}</span>
             </TableCell>
             <TableCell class="quotes-view__td">
@@ -124,7 +127,9 @@ function formatMoney(value: number | string | null | undefined, currency: string
                 <div v-else class="quotes-view__author-fallback">
                   {{ quote?.author?.name?.charAt(0).toUpperCase() }}
                 </div>
-                <span class="quotes-view__author-name">{{ quote.author?.name }}</span>
+                <span class="quotes-view__author-name">{{
+                  quote.author?.name
+                }}</span>
               </div>
             </TableCell>
             <TableCell class="quotes-view__td">
@@ -147,7 +152,9 @@ function formatMoney(value: number | string | null | undefined, currency: string
                 <span class="quotes-view__total-value">{{
                   formatMoney(quote.totalPrice, quote.currency)
                 }}</span>
-                <span class="quotes-view__currency-text">{{ quote.currency }}</span>
+                <span class="quotes-view__currency-text">{{
+                  quote.currency
+                }}</span>
               </div>
             </TableCell>
             <TableCell class="quotes-view__td">
@@ -158,12 +165,21 @@ function formatMoney(value: number | string | null | undefined, currency: string
             <TableCell class="quotes-view__td text-right">
               <DropdownMenu>
                 <DropdownMenuTrigger as-child>
-                  <Button variant="ghost" size="icon" class="quotes-view__btn-icon">
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    class="quotes-view__btn-icon"
+                  >
                     <MoreHorizontal class="w-3 h-3" />
                   </Button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" class="bg-[#090909] border-white/10 text-white">
-                  <DropdownMenuLabel class="text-xs text-muted">Actions</DropdownMenuLabel>
+                <DropdownMenuContent
+                  align="end"
+                  class="bg-[#090909] border-white/10 text-white"
+                >
+                  <DropdownMenuLabel class="text-xs text-muted"
+                    >Actions</DropdownMenuLabel
+                  >
                   <DropdownMenuGroup>
                     <DropdownMenuItem @click="onView(quote)">
                       <Eye class="w-3 h-3 mr-2" /> Details
@@ -174,7 +190,9 @@ function formatMoney(value: number | string | null | undefined, currency: string
                   </DropdownMenuGroup>
                   <DropdownMenuSeparator class="bg-white/10" />
                   <DropdownMenuGroup>
-                    <DropdownMenuItem> <Mail class="w-3 h-3 mr-2" /> Send Email </DropdownMenuItem>
+                    <DropdownMenuItem>
+                      <Mail class="w-3 h-3 mr-2" /> Send Email
+                    </DropdownMenuItem>
                     <DropdownMenuItem>
                       <Paperclip class="w-3 h-3 mr-2" /> Attach Files
                     </DropdownMenuItem>
@@ -187,7 +205,9 @@ function formatMoney(value: number | string | null | undefined, currency: string
                     <DropdownMenuItem>
                       <RefreshCw class="w-3 h-3 mr-2" /> Change Status
                     </DropdownMenuItem>
-                    <DropdownMenuItem> <Copy class="w-3 h-3 mr-2" /> Duplicate </DropdownMenuItem>
+                    <DropdownMenuItem>
+                      <Copy class="w-3 h-3 mr-2" /> Duplicate
+                    </DropdownMenuItem>
                     <DropdownMenuItem>
                       <FileText class="w-3 h-3 mr-2" /> Convert to Invoice
                     </DropdownMenuItem>
@@ -200,7 +220,9 @@ function formatMoney(value: number | string | null | undefined, currency: string
                     <DropdownMenuSubTrigger>
                       <Files class="w-3 h-3 mr-2" /> File Management
                     </DropdownMenuSubTrigger>
-                    <DropdownMenuSubContent class="bg-[#090909] border-white/10 text-white">
+                    <DropdownMenuSubContent
+                      class="bg-[#090909] border-white/10 text-white"
+                    >
                       <DropdownMenuItem>
                         <FilePlus class="w-3 h-3 mr-2" /> Create File
                       </DropdownMenuItem>

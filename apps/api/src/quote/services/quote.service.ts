@@ -132,6 +132,7 @@ export class QuoteService {
     const deliveryDate =
       !dto.deliveryDate && status === QuoteStatusSchema.enum.sent ? this.today : undefined
 
+    const approvedBy = dto.approvedBy ? await this.userService.findOne(dto.approvedBy) : undefined
     const quoteData: DeepPartial<Quote> = {
       author,
       annotations: dto.annotations,
@@ -143,25 +144,27 @@ export class QuoteService {
       deliveryDate,
       totalPrice,
       priority,
-      approvedBy: dto.approvedBy,
+      approvedBy,
       client: dto.client,
     } as unknown as DeepPartial<Quote>
-    const [newQuote, newQuoteError] = await to(this.quoteRepo.save(quoteData))
+    const [savedQuote, savedQuoteError] = await to(this.quoteRepo.save(quoteData))
 
-    if (newQuoteError) {
+    if (savedQuoteError) {
       throw new ORPCError('INTERNAL_SERVER_ERROR', {
-        message: `Error creating quote: ${newQuoteError}`,
+        message: `Error creating quote: ${savedQuoteError}`,
       })
     }
 
-    if (!newQuote) {
+    if (!savedQuote) {
       throw new ORPCError('BAD_REQUEST', { message: 'Quote could not be created' })
     }
 
-    return newQuote
+    return this.findOne(savedQuote.id, {
+      relations: ['client', 'author', 'approvedBy', 'items', 'items.product', 'adjustments'],
+    })
   }
 
-  async findAll(query: FindAllQuotesInput): Promise<PaginationResult<Quote>> {
+  async findAll(query: FindAllQuotesInput) {
     const { search, page = 1, limit = 10 } = query
 
     const skip = (page - 1) * limit
@@ -176,7 +179,7 @@ export class QuoteService {
 
     const [[data, total], findCountError] = await to(
       this.quoteRepo.findAndCount({
-        relations: ['client', 'items', 'author'],
+        relations: ['client', 'items', 'items.product', 'author', 'adjustments', 'approvedBy'],
         where: whereConditions,
         skip,
         take: limit,
@@ -224,7 +227,8 @@ export class QuoteService {
       },
       client: relations?.client ?? true,
       author: relations?.author ?? true,
-      attachments: relations?.attachments ?? false,
+      attachments: relations?.attachments,
+      adjustments: relations?.adjustments,
     }
   }
 
@@ -276,29 +280,35 @@ export class QuoteService {
       ? Number(this.calculateTotalPrice(items))
       : Number(quote.totalPrice)
     const priority = this.calculatePriority(totalPrice, dto.currency ?? quote.currency)
+    const approvedBy = dto.approvedBy
+      ? await this.userService.findOne(dto.approvedBy)
+      : quote.approvedBy
     const updateData: DeepPartial<Quote> = {
       ...quote,
       ...dto,
       author,
       items,
+      approvedBy,
       expireDate: dto.expireDate ? new Date(dto.expireDate) : quote.expireDate,
       totalPrice,
       priority,
     } as unknown as DeepPartial<Quote>
 
-    const [newQuote, newQuoteError] = await to(this.quoteRepo.save(updateData))
-    if (newQuoteError) {
+    const [savedQuote, savedQuoteError] = await to(this.quoteRepo.save(updateData))
+    if (savedQuoteError) {
       throw new ORPCError('INTERNAL_SERVER_ERROR', {
         message: 'Unexpected error updating quote',
-        cause: newQuoteError,
+        cause: savedQuoteError,
       })
     }
 
-    if (!newQuote) {
+    if (!savedQuote) {
       throw new ORPCError('UNPROCESSABLE_CONTENT', { message: 'Quote content is not available' })
     }
 
-    return newQuote
+    return this.findOne(savedQuote.id, {
+      relations: ['client', 'author', 'approvedBy', 'items', 'items.product', 'adjustments'],
+    })
   }
 
   async remove(id: string) {

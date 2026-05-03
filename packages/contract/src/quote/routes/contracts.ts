@@ -1,35 +1,25 @@
 import { oc } from "@orpc/contract";
 import {
   AttachmentSchema,
-  CreateQuoteInputSchema,
-  FindAllQuotesInputSchema,
-  GetItemsWithoutPriceInputSchema,
-  ManualLinkAttachmentInputSchema,
-  RemoveQuoteInputSchema,
+  QuoteInputs,
   QuoteItemSchema,
   QuoteSchema,
-  UpdateItemPriceInputSchema,
-  UploadAttachmentInputSchema,
-  UpdateQuoteInputSchema,
-  FindQuoteInputSchema,
-} from "../schemas/index.ts";
+} from "../schemas.ts";
 import z from "zod";
 
 const QuoteItemSummarySchema = QuoteItemSchema.omit({ product: true });
 
-export const QuoteListOutputSchema = z.object({
-  data: z.array(
-    QuoteSchema.omit({ items: true }).extend({
-      items: z.array(QuoteItemSummarySchema),
-    }),
-  ),
-  total: z.number(),
-  page: z.number(),
-  limit: z.number(),
-  totalPages: z.number(),
-  hasNext: z.boolean(),
-  hasPrev: z.boolean(),
-});
+export const QuoteListOutputSchema = z
+  .object({
+    data: z.array(QuoteSchema),
+    total: z.number(),
+    page: z.number(),
+    limit: z.number(),
+    totalPages: z.number(),
+    hasNext: z.boolean(),
+    hasPrev: z.boolean(),
+  })
+  .strict();
 
 export type QuoteListOutput = z.infer<typeof QuoteListOutputSchema>;
 
@@ -58,7 +48,7 @@ export const createQuoteContract = oc
     summary: "Crea una nueva cotización",
     tags: ["Quote"],
   })
-  .input(CreateQuoteInputSchema)
+  .input(QuoteInputs.createQuote)
   .output(QuoteSchema);
 
 export const listQuoteContract = oc
@@ -68,33 +58,42 @@ export const listQuoteContract = oc
     summary: "Obtiene todas las cotizaciones con filtros",
     tags: ["Quote"],
   })
-  .input(FindAllQuotesInputSchema)
+  .input(QuoteInputs.findAllQuotes)
   .output(QuoteListOutputSchema)
-  .errors({ NOT_FOUND: { data: z.object({ message: z.string() })}});
+  .errors({ NOT_FOUND: { data: z.object({ message: z.string() }) } });
 
-export const findQuoteContract = oc.input(FindQuoteInputSchema).route({
-  method: "GET",
-  path: "/quote/{id}",
-  summary: "Obtiene una cotización por su ID (UUID/Consecutivo)",
-  tags: ["Quote"],
-}).output(QuoteSchema);
+export const findQuoteContract = oc
+  .input(QuoteInputs.findQuote)
+  .route({
+    method: "GET",
+    path: "/quote/{id}",
+    summary: "Obtiene una cotización por su ID (UUID/Consecutivo)",
+    tags: ["Quote"],
+  })
+  .output(QuoteSchema);
 
-export const updateQuoteContract = oc.input(UpdateQuoteInputSchema).route({
-  method: "PATCH",
-  path: "/quote/{id}",
-  summary: "Actualiza una cotización existente",
-  tags: ["Quote"],
-}).output(QuoteSchema);
+export const updateQuoteContract = oc
+  .input(QuoteInputs.updateQuote)
+  .route({
+    method: "PATCH",
+    path: "/quote/{id}",
+    summary: "Actualiza una cotización existente",
+    tags: ["Quote"],
+  })
+  .output(QuoteSchema);
 
-export const removeQuoteContract = oc.input(RemoveQuoteInputSchema).route({
-  method: "DELETE",
-  path: "/quote/{id}",
-  summary: "Elimina una cotización",
-  tags: ["Quote"],
-}).output(RemoveQuoteOutputSchema);
+export const removeQuoteContract = oc
+  .input(QuoteInputs.removeQuote)
+  .route({
+    method: "DELETE",
+    path: "/quote/{id}",
+    summary: "Elimina una cotización",
+    tags: ["Quote"],
+  })
+  .output(RemoveQuoteOutputSchema);
 
 export const updateItemPriceContract = oc
-  .input(UpdateItemPriceInputSchema)
+  .input(QuoteInputs.updateItemPrice)
   .route({
     method: "PATCH",
     path: "/quote/{id}/items/{itemId}/price",
@@ -104,7 +103,7 @@ export const updateItemPriceContract = oc
   .output(UpdateItemPriceOutputSchema);
 
 export const getItemsWithoutPriceContract = oc
-  .input(GetItemsWithoutPriceInputSchema)
+  .input(QuoteInputs.getItemsWithoutPrice)
   .route({
     method: "GET",
     path: "/quote/{id}/items/without-price",
@@ -114,7 +113,7 @@ export const getItemsWithoutPriceContract = oc
   .output(ItemsWithoutPriceOutputSchema);
 
 export const uploadAttachmentContract = oc
-  .input(UploadAttachmentInputSchema)
+  .input(QuoteInputs.uploadAttachment)
   .route({
     method: "POST",
     path: "/quote/{id}/attachments/upload",
@@ -124,7 +123,7 @@ export const uploadAttachmentContract = oc
   .output(AttachmentSchema);
 
 export const manualLinkAttachmentContract = oc
-  .input(ManualLinkAttachmentInputSchema)
+  .input(QuoteInputs.manualLinkAttachment)
   .route({
     method: "POST",
     path: "/quote/{id}/attachments/link",

@@ -87,7 +87,7 @@ This is an existing quotes management monorepo with a NestJS API, shared oRPC co
 
 - TypeScript - primary language across the monorepo root in `package.json`, the Nest backend in `apps/api/package.json`, the Vue frontend in `apps/webVue/package.json`, and the shared contract package in `packages/contract/package.json`.
 - Vue Single-File Components - UI layer in `apps/webVue/src/**/*.vue`, compiled through Vite and `vue-tsc` from `apps/webVue/package.json`.
-- CSS - frontend styling entrypoint in `apps/webVue/src/assets/styles/main.css`, with Tailwind integration configured in `apps/webVue/vite.config.ts`.
+- CSS - frontend styling entrypoint in `apps/webVue/src/assets/styles/main.css` (global.css deprecated), with Tailwind integration configured in `apps/webVue/vite.config.ts`.
 - JSON config - workspace and tool configuration in `package.json`, `turbo.json`, `apps/api/nest-cli.json`, `apps/api/tsconfig.json`, `apps/webVue/tsconfig.app.json`, and `packages/contract/tsconfig.json`.
 
 ## Runtime
@@ -144,6 +144,15 @@ This is an existing quotes management monorepo with a NestJS API, shared oRPC co
 - Shared contract compile settings live in `packages/contract/tsconfig.json`.
 - Shared formatting rules live in `packages/prettier-config/index.json`.
 
+## Styling Guidelines
+
+- Follow the design system in `DESIGN.md` (Framer-inspired dark theme with pure black background, Framer Blue accents, pill-shaped buttons)
+- **Prefer minimal borders**: Use background colors and subtle shadows instead of visible borders, similar to `CreateQuoteDetails.vue` pattern
+- CSS entry point is `apps/webVue/src/assets/styles/main.css` (global.css has been deprecated)
+- Use Tailwind v4 with `@theme` for custom properties
+- Avoid blue ring borders (`rgba(0, 153, 255, 0.15)`) on cards and containers - keep them borderless for cleaner look
+- Form inputs and buttons can still use accent colors for interactive states
+
 ## Platform Requirements
 
 - Bun workspaces are required by `package.json` and the workspace layout in `package.json`.
@@ -188,6 +197,7 @@ This is an existing quotes management monorepo with a NestJS API, shared oRPC co
 
 ## Import Organization
 
+- **Icons**: Always use Lucide icons (`lucide-vue-next`) or shadcn/ui components for icons. Never use primeicons (`pi-` classes) or inline SVGs.
 - Use `@/*` for app-local imports in both apps: defined in `apps/api/tsconfig.json` and `apps/webVue/tsconfig.app.json`.
 - Use `@repo/contract` for shared API types/contracts across `apps/api/src/main.ts`, `apps/api/src/auth/auth.service.ts`, `apps/webVue/src/lib/orpc.ts`, and `apps/webVue/src/views/quotes/composables/useQuotes.ts`.
 - `packages/contract` uses relative imports with explicit `.ts` extensions, such as `packages/contract/src/index.ts` and `packages/contract/src/quote/routes/contracts.ts`.
@@ -361,7 +371,37 @@ This is an existing quotes management monorepo with a NestJS API, shared oRPC co
 
 ## Project Skills
 
-No project skills found. Add skills to any of: `.claude/skills/`, `.agents/skills/`, `.cursor/skills/`, or `.github/skills/` with a `SKILL.md` index file.
+### Always Use
+
+- **caveman** - Token compression. Load always via `skill(name="caveman")` at task start. Use level: `lite` for simple tasks, `full` (default) for standard work, `ultra` for max compression.
+
+### Context Triggers
+
+Load skill when working in matching context:
+
+| Context                                               | Skills to Load                                              |
+| ----------------------------------------------------- | ----------------------------------------------------------- |
+| `apps/api/src/**/*.ts` (backend)                      | `nestjs-best-practices`, `zod`, `typescript-advanced-types` |
+| `apps/api/src/**/eslint.config.mjs` or linting        | `oxlint`                                                    |
+| `apps/webVue/src/**/*.vue`                            | `vue`, `vue-best-practices`                                 |
+| `apps/webVue/src/**/*.ts` (composables/stores)        | `vue-pinia-best-practices`                                  |
+| `apps/webVue/src/**/vite.config.ts` or frontend build | `vite`                                                      |
+| Styling `.vue` files                                  | `tailwind-css-patterns`, `tailwind-v4-shadcn`               |
+| UI components                                         | `shadcn`, `frontend-design`                                 |
+| Vue debugging                                         | `vue-debug-guides`                                          |
+| Accessibility audit                                   | `accessibility`                                             |
+| SEO optimization                                      | `seo`                                                       |
+| `turbo.json`, monorepo tasks                          | `turborepo`                                                 |
+| TypeScript type logic                                 | `typescript-advanced-types`                                 |
+
+### Usage Pattern
+
+```
+skill(name="caveman")
+skill(name="nestjs-best-practices")  // when editing backend
+skill(name="vue-best-practices")     // when editing .vue files
+skill(name="oxlint")                 // when running/fixing lints
+```
 
 <!-- GSD:skills-end -->
 

@@ -5,7 +5,7 @@ This document provides instructions for AI agents to implement and evolve the us
 ## 1. Sources of Truth
 
 - **Visual Design**: Refer to `DESIGN.md` for the overall atmosphere, typography rules, and component specifications.
-- **Design Tokens**: Refer to `apps/webVue/src/assets/styles/global.css` and `apps/webVue/src/assets/styles/main.css` for the CSS variable mappings (colors, spacing, radius).
+- **Design Tokens**: Refer to `apps/webVue/src/assets/styles/main.css` for the CSS variable mappings (colors, spacing, radius).
 - **Implementation Pattern**: Refer to `apps/webVue/src/views/home/HomeView.vue` and `HomeView.css` as the gold standard for current UI architecture.
 
 ## 2. Architectural Pattern: Class-Based Styling
@@ -39,13 +39,14 @@ Use these predefined utilities (defined in `main.css`) to achieve the "Framer" l
   - **Display**: Use `compressed-title` for hero and section headings.
   - **Body**: Use Inter with standard weight.
 - **Depth**: Use `blue-ring` for containment and subtle white top-edge highlights for floating elements.
+- **Minimal Borders**: Prefer borderless cards and containers - use background colors and subtle shadows instead of visible borders, similar to `CreateQuoteDetails.vue` pattern. Avoid blue ring borders on cards and containers.
 
 ## 5. Implementation Workflow for AI Agents
 
 When asked to create or modify a UI component:
 
 1. **Analyze**: Read `DESIGN.md` to understand the intended visual role of the component.
-2. **Token Check**: Check `global.css` to see which variables (`--color-primary`, `--color-surface`, etc.) are available.
+2. **Token Check**: Check `main.css` to see which variables (`--color-primary`, `--color-surface`, etc.) are available.
 3. **Style Definition**: Create or update the `.css` file. Define semantic BEM classes using `@apply`.
 4. **Template Integration**: Apply the semantic classes to the `.vue` file.
 5. **Verification**: Ensure no direct Tailwind strings remain in the template unless they are simple layout utilities (like `flex`, `grid`, `gap-X`, `p-X`, `m-X`) that don't define "brand" styling.

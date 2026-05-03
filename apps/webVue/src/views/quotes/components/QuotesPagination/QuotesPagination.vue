@@ -1,18 +1,20 @@
 <script setup lang="ts">
-import { Button } from '@/components/ui/button'
+import { Button } from "@/components/ui/button";
 
 interface Props {
-  page: number
-  totalPages: number
-  onPageChange: (delta: number) => void
+  page: number;
+  totalPages: number;
+  onPageChange: (delta: number) => void;
 }
 
-defineProps<Props>()
+defineProps<Props>();
 </script>
 
 <template>
   <footer class="quotes-view__footer">
-    <div class="quotes-view__pagination-info">Page {{ page }} of {{ totalPages }}</div>
+    <div class="quotes-view__pagination-info">
+      Page {{ page }} of {{ totalPages }}
+    </div>
     <div class="quotes-view__pagination-controls">
       <Button
         variant="outline"

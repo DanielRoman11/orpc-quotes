@@ -63,14 +63,14 @@ export function useCreateQuoteItems(form: Ref<CreateQuoteInput>) {
   }
 
   const getCategories = computed(() => {
-    if (form.value.items.length === 0) return ['No category']
-    const categories = form.value.items.map((item) => item.category?.trim() || 'No category')
+    if (form.value.items.length === 0) return []
+    const categories = form.value.items.map((item) => item.category?.trim())
     return Array.from(new Set(categories))
   })
 
   function updateCategory(oldCat: string, newCat: string) {
     form.value.items.forEach((item) => {
-      if ((item.category?.trim() || 'No category') === oldCat) {
+      if (item.category?.trim() === oldCat) {
         item.category = newCat.trim() || undefined
       }
     })

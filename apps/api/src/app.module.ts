@@ -10,7 +10,7 @@ import { AppController } from './app.controller'
 import { AppService } from './app.service'
 import { ProductModule } from './product/product.module'
 import { MailModule } from './mail'
-import { onError, ORPCModule } from '@orpc/nest'
+import { onError, ORPCError, ORPCModule } from '@orpc/nest'
 import { AuthModule } from './auth/auth.module'
 import { AuthGuard } from './auth/auth.guard'
 import { UserModule } from './user/user.module'
@@ -18,10 +18,7 @@ import { REQUEST } from '@nestjs/core'
 import { AuthUser } from '@repo/contract'
 import { FastifyRequest } from 'fastify/types/request'
 import { safe } from './utils/common'
-
-function isPlainObject(value: unknown): value is Record<PropertyKey, unknown> {
-  return value !== null && typeof value === 'object' && !Array.isArray(value)
-}
+import { ValidationError } from '@orpc/server'
 
 declare module '@orpc/nest' {
   interface ORPCGlobalContext {
@@ -89,15 +86,7 @@ declare module '@orpc/nest' {
       useFactory: (request: FastifyRequest, logger: Logger) => ({
         context: { request },
         sendResponseInterceptors: [
-          async ({ response, standardResponse, next }) => {
-            if (
-              standardResponse.status < 200 ||
-              standardResponse.status >= 300 ||
-              !(isPlainObject(standardResponse.body) || Array.isArray(standardResponse.body))
-            ) {
-              return next()
-            }
-
+          async ({ response, standardResponse }) => {
             response.status(standardResponse.status)
 
             for (const [key, value] of Object.entries(standardResponse.headers)) {
@@ -113,6 +102,14 @@ declare module '@orpc/nest' {
           onError((error, context) => {
             const [, path] = safe(() => JSON.stringify(context.path))
             logger.error(error, path)
+
+            if (
+              error instanceof ORPCError &&
+              error.cause instanceof ValidationError &&
+              error.cause.issues
+            ) {
+              console.log('VALIDATION ISSUES:', JSON.stringify(error.cause.issues, null, 2))
+            }
           }),
         ],
       }),

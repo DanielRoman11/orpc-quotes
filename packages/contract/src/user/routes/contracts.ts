@@ -1,8 +1,5 @@
 import { oc } from "@orpc/contract";
-import {
-  GetUserImageInputSchema,
-  ListUsersInputSchema,
-} from "../schemas/index.ts";
+import { UserInputs } from "../schemas.ts";
 
 export const currentUserContract = oc.route({
   method: "GET",
@@ -11,14 +8,14 @@ export const currentUserContract = oc.route({
   tags: ["User"],
 });
 
-export const listUsersContract = oc.input(ListUsersInputSchema).route({
+export const listUsersContract = oc.input(UserInputs.listUsers).route({
   method: "GET",
   path: "/users",
   summary: "List all users with optional search",
   tags: ["User"],
 });
 
-export const getUserImageContract = oc.input(GetUserImageInputSchema).route({
+export const getUserImageContract = oc.input(UserInputs.getUserImage).route({
   method: "GET",
   path: "/users/image/{name}",
   summary: "Get user profile image URL by name",

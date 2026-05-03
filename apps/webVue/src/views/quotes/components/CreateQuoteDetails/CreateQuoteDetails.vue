@@ -1,20 +1,30 @@
 <script setup lang="ts">
-import './CreateQuoteDetails.css'
-import { computed } from 'vue'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { Input } from '@/components/ui/input'
-import { Button } from '@/components/ui/button'
+import "./CreateQuoteDetails.css";
+import { computed } from "vue";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select'
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
-import { Calendar } from '@/components/ui/calendar'
-import { getLocalTimeZone } from '@internationalized/date'
-import { ChevronDownIcon, PlusIcon, Search } from 'lucide-vue-next'
+} from "@/components/ui/select";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import { Calendar } from "@/components/ui/calendar";
+import { getLocalTimeZone } from "@internationalized/date";
+import { ChevronDownIcon, PlusIcon, Search } from "lucide-vue-next";
 import {
   QuoteStatusLabelSchema,
   QuoteStatusSchema,
@@ -22,50 +32,50 @@ import {
   type CreateQuoteInput,
   type Client as QuoteClient,
   type QuoteStatus,
-} from '@repo/contract'
-import { formatDateForInput, formatDateForLabel } from '@/utils/common'
+} from "@repo/contract";
+import { formatDateForInput, formatDateForLabel } from "@/utils/common";
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput,
-} from '@/components/ui/input-group'
+} from "@/components/ui/input-group";
 
 type FormErrors = Record<string, unknown> & {
-  itemsFields?: Record<string, string>[]
-}
+  itemsFields?: Record<string, string>[];
+};
 
 const props = defineProps<{
-  form: CreateQuoteInput
-  clientInput: string
-  clientSuggestions: QuoteClient[]
-  showClientDropdown: boolean
-  clientLoading: boolean
-  clientLocked: boolean
-  errors: FormErrors
-}>()
+  form: CreateQuoteInput;
+  clientInput: string;
+  clientSuggestions: QuoteClient[];
+  showClientDropdown: boolean;
+  clientLoading: boolean;
+  clientLocked: boolean;
+  errors: FormErrors;
+}>();
 
 const emit = defineEmits<{
-  (e: 'update:form', value: CreateQuoteInput): void
-  (e: 'client-input', value: string): void
-  (e: 'client-focus', event: FocusEvent): void
-  (e: 'client-blur', event: FocusEvent): void
-  (e: 'select-client', suggestion: QuoteClient): void
-  (e: 'cancel-client'): void
-  (e: 'open-client-modal'): void
-}>()
+  (e: "update:form", value: CreateQuoteInput): void;
+  (e: "client-input", value: string): void;
+  (e: "client-focus", event: FocusEvent): void;
+  (e: "client-blur", event: FocusEvent): void;
+  (e: "select-client", suggestion: QuoteClient): void;
+  (e: "cancel-client"): void;
+  (e: "open-client-modal"): void;
+}>();
 
 const formModel = computed({
   get: () => props.form,
   set: (value: CreateQuoteInput) => {
-    emit('update:form', value)
+    emit("update:form", value);
   },
-})
+});
 </script>
 
 <template>
   <Card class="create-quote-details">
-    <CardHeader>
+    <CardHeader class="create-quote-details__header">
       <CardTitle class="create-quote-details__title">Quote details</CardTitle>
       <CardDescription class="create-quote-details__description">
         Core information used to create the quote
@@ -83,12 +93,16 @@ const formModel = computed({
             disabled
             class="create-quote-details__input"
           />
-          <p v-if="errors.author" class="create-quote-details__error">Author is required.</p>
+          <p v-if="errors.author" class="create-quote-details__error">
+            Author is required.
+          </p>
         </div>
 
         <!-- Creation Date -->
         <div class="create-quote-details__field">
-          <label id="createdAt" class="create-quote-details__label">Creation date</label>
+          <label id="createdAt" class="create-quote-details__label"
+            >Creation date</label
+          >
           <Popover>
             <PopoverTrigger as-child>
               <Button id="createdAt" variant="default" size="lg">
@@ -102,7 +116,8 @@ const formModel = computed({
                 layout="month-and-year"
                 :model-value="formatDateForInput(form.createdAt)"
                 @update:model-value="
-                  (value) => (formModel.createdAt = value?.toDate(getLocalTimeZone()))
+                  (value) =>
+                    (formModel.createdAt = value?.toDate(getLocalTimeZone()))
                 "
               />
             </PopoverContent>
@@ -115,7 +130,9 @@ const formModel = computed({
 
         <!-- Expire Date -->
         <div class="create-quote-details__field">
-          <label id="expireDate" class="create-quote-details__label">Expire date</label>
+          <label id="expireDate" class="create-quote-details__label"
+            >Expire date</label
+          >
           <Popover>
             <PopoverTrigger as-child>
               <Button id="expireDate" variant="default" size="lg">
@@ -128,7 +145,8 @@ const formModel = computed({
                 layout="month-and-year"
                 :model-value="formatDateForInput(form.expireDate)"
                 @update:model-value="
-                  (value) => (formModel.expireDate = value?.toDate(getLocalTimeZone()))
+                  (value) =>
+                    (formModel.expireDate = value?.toDate(getLocalTimeZone()))
                 "
               />
             </PopoverContent>
@@ -150,7 +168,8 @@ const formModel = computed({
                 layout="month-and-year"
                 :model-value="formatDateForInput(form.deliveryDate)"
                 @update:model-value="
-                  (value) => (formModel.deliveryDate = value?.toDate(getLocalTimeZone()))
+                  (value) =>
+                    (formModel.deliveryDate = value?.toDate(getLocalTimeZone()))
                 "
               />
             </PopoverContent>
@@ -202,7 +221,9 @@ const formModel = computed({
             </SelectContent>
           </Select>
 
-          <p v-if="errors.currency" class="create-quote-details__error">Currency is required.</p>
+          <p v-if="errors.currency" class="create-quote-details__error">
+            Currency is required.
+          </p>
         </div>
 
         <br />
@@ -255,11 +276,19 @@ const formModel = computed({
                   Change
                 </Button>
               </InputGroupAddon>
-              <InputGroupAddon v-else align="inline-end" class="text-muted-foreground text-xs">
+              <InputGroupAddon
+                v-else
+                align="inline-end"
+                class="text-muted-foreground text-xs"
+              >
                 {{ clientSuggestions.length }} results
               </InputGroupAddon>
               <InputGroupAddon align="inline-end">
-                <InputGroupButton @click="$emit('open-client-modal')" variant="secondary" size="sm">
+                <InputGroupButton
+                  @click="$emit('open-client-modal')"
+                  variant="secondary"
+                  size="sm"
+                >
                   <PlusIcon class="size-3.5" />
                 </InputGroupButton>
               </InputGroupAddon>
@@ -271,7 +300,10 @@ const formModel = computed({
             v-if="showClientDropdown && !clientLocked"
             class="absolute left-0 right-0 top-[calc(100%+4px)] z-50 bg-[#090909] border border-white/10 rounded-xl shadow-2xl max-h-60 overflow-y-auto p-2"
           >
-            <div v-if="clientLoading" class="p-4 text-center text-muted text-xs">
+            <div
+              v-if="clientLoading"
+              class="p-4 text-center text-muted text-xs"
+            >
               <i class="pi pi-spin pi-spinner mr-2" />
               Loading clients...
             </div>
@@ -285,7 +317,10 @@ const formModel = computed({
                 <span>{{ suggestion.companyName }}</span>
                 <span class="text-xs text-muted">{{ suggestion.city }}</span>
               </button>
-              <div v-if="clientSuggestions.length === 0" class="p-4 text-center text-muted text-xs">
+              <div
+                v-if="clientSuggestions.length === 0"
+                class="p-4 text-center text-muted text-xs"
+              >
                 No clients found.
               </div>
             </template>
@@ -300,7 +335,9 @@ const formModel = computed({
         <div class="create-quote-details__field md:col-span-3">
           <label class="create-quote-details__label"
             >Private Annotations
-            <span class="text-xs text-accent">(clients will not see this notes)</span></label
+            <span class="text-xs text-accent"
+              >(clients will not see this notes)</span
+            ></label
           >
           <textarea
             v-model="formModel.annotations"
@@ -317,7 +354,7 @@ const formModel = computed({
             v-model="formModel.observations"
             rows="3"
             class="create-quote-details__textarea resize-none"
-            placeholder="Add client-facing observations..."
+            placeholder="Add observations for the client..."
           ></textarea>
         </div>
       </div>

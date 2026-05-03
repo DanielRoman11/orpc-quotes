@@ -2,7 +2,6 @@ import z from "zod/v4";
 
 import { DateInputSchema } from "../inputs/date-input.ts";
 import { AttachmentTypeSchema } from "../types/constants-type.ts";
-import { QuoteSchema } from "./quote.ts";
 
 export const AttachmentMetadataSchema = z.object({
   fileId: z.string().min(1).nullable(),

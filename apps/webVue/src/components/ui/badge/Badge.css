@@ -12,13 +12,15 @@
   border-radius: var(--radius-pill);
 }
 
-.ui-badge[aria-invalid='true'] {
+.ui-badge[aria-invalid="true"] {
   border-color: var(--color-destructive);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-destructive), transparent 80%);
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--color-destructive), transparent 80%);
 }
 
-.dark .ui-badge[aria-invalid='true'] {
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-destructive), transparent 60%);
+.dark .ui-badge[aria-invalid="true"] {
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--color-destructive), transparent 60%);
 }
 
 .ui-badge:focus-visible {
@@ -50,13 +52,19 @@
   color: #ffffff;
 }
 .ui-badge--destructive:hover {
-  background-color: color-mix(in srgb, var(--color-destructive), transparent 10%);
+  background-color: color-mix(
+    in srgb,
+    var(--color-destructive),
+    transparent 10%
+  );
 }
 .ui-badge--destructive:focus-visible {
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-destructive), transparent 80%);
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--color-destructive), transparent 80%);
 }
 .dark .ui-badge--destructive:focus-visible {
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-destructive), transparent 60%);
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--color-destructive), transparent 60%);
 }
 
 .ui-badge--outline {

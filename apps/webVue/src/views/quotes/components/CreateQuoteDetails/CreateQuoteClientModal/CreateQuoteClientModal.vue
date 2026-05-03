@@ -1,19 +1,19 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
-import type { CreateClientInput } from '@repo/contract'
+import { ref, watch } from "vue";
+import type { CreateClientInput } from "@repo/contract";
 
 const props = defineProps<{
-  show: boolean
-  createClientForm: CreateClientInput
-  createClientLoading: boolean
-  createClientError: string | null
-}>()
+  show: boolean;
+  createClientForm: CreateClientInput;
+  createClientLoading: boolean;
+  createClientError: string | null;
+}>();
 
 const emit = defineEmits<{
-  (e: 'close'): void
-  (e: 'update-form', value: CreateClientInput): void
-  (e: 'create-client'): void
-}>()
+  (e: "close"): void;
+  (e: "update-form", value: CreateClientInput): void;
+  (e: "create-client"): void;
+}>();
 </script>
 
 <template>
@@ -29,7 +29,10 @@ const emit = defineEmits<{
         class="sticky top-0 z-10 flex items-center justify-between p-6 border-b border-white/10 bg-surface/80 backdrop-blur-md"
       >
         <h3 class="text-white text-xl font-medium">Create client</h3>
-        <button @click="emit('close')" class="p-2 text-muted hover:text-white transition-colors">
+        <button
+          @click="emit('close')"
+          class="p-2 text-muted hover:text-white transition-colors"
+        >
           <i class="pi pi-times" />
         </button>
       </div>
@@ -38,7 +41,8 @@ const emit = defineEmits<{
         <div
           class="p-3 rounded-lg bg-primary/10 border border-primary/20 text-primary text-xs text-center"
         >
-          Create a new client below. The new client will be created and selected for this quote immediately.
+          Create a new client below. The new client will be created and selected
+          for this quote immediately.
         </div>
 
         <div class="pt-6 border-t border-white/10">
@@ -108,7 +112,10 @@ const emit = defineEmits<{
             </div>
           </div>
 
-          <p v-if="createClientError" class="text-red-400 text-xs text-center mb-6">
+          <p
+            v-if="createClientError"
+            class="text-red-400 text-xs text-center mb-6"
+          >
             {{ createClientError }}
           </p>
 

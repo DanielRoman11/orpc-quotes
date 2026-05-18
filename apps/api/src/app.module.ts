@@ -54,10 +54,24 @@ declare module '@orpc/nest' {
         return {
           pinoHttp: {
             level: IS_PRODUCTION ? 'info' : 'debug',
+            customSuccessMessage: (req, res) => {
+              const icon = res.statusCode >= 400 ? '✗' : '✓'
+              return `${icon} ${req.method} ${req.url} → ${res.statusCode}, (ms)`
+            },
+            customLogLevel: (req, res, err) => {
+              if (res.statusCode >= 500) return 'error'
+              if (res.statusCode >= 400) return 'warn'
+              return 'info'
+            },
             transport: {
               target: 'pino-pretty',
               options: {
+                colorize: true,
+                ignore: 'pid,hostname,req',
+                translateTime: 'yyyy-mm-dd HH:MM:ss',
+                singleLine: true,
                 messageKey: 'message',
+                levelFirst: true,
               },
             },
             messageKey: 'message',

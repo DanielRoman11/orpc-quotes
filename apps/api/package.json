@@ -34,6 +34,7 @@
     "@orpc/nest": "^1.13.13",
     "@orpc/openapi": "^1.13.13",
     "@orpc/server": "^1.13.13",
+    "@orpc/zod": "^1.14.3",
     "@repo/contract": "workspace:*",
     "@scalar/fastify-api-reference": "^1.51.0",
     "@scalar/nestjs-api-reference": "^1.1.6",

@@ -13,10 +13,10 @@ import fastifyMultipart from '@fastify/multipart'
 async function bootstrap() {
   const app = await NestFactory.create<NestFastifyApplication>(
     AppModule,
-    new FastifyAdapter({ logger: { timestamp: true }, disableRequestLogging: true }),
+    new FastifyAdapter({ logger: false, disableRequestLogging: true }),
     {
       bodyParser: false,
-      bufferLogs: false,
+      bufferLogs: true,
     },
   )
   await app.register(fastifyMultipart, {

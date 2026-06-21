@@ -1,9 +1,10 @@
 import { Inject, Injectable } from '@nestjs/common'
+import { Readable } from 'stream'
 import { ORPCError } from '@orpc/server'
 import { google, type drive_v3 } from 'googleapis'
 import { QUOTE_DRIVE_CONFIG_TOKEN, type QuoteDriveConfig } from '../config/quote-drive.config'
 import { to } from '@/utils/common'
-import { AttachmentMetadata, UploadFile } from '@repo/contract'
+import type { AttachmentMetadataEntity as AttachmentMetadataEntityType } from '@repo/contract'
 
 @Injectable()
 export class QuoteDriveService {
@@ -22,7 +23,7 @@ export class QuoteDriveService {
     this.drive = google.drive({ version: 'v3', auth: jwt })
   }
 
-  async uploadFile(params: UploadFile): Promise<AttachmentMetadata> {
+  async uploadFile(params: { fileStream: Readable; fileName: string; mimeType: string }): Promise<AttachmentMetadataEntityType> {
     const { fileStream, fileName, mimeType } = params
     const resolvedMimeType = mimeType || 'application/octet-stream'
 

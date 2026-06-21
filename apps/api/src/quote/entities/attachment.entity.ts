@@ -11,19 +11,18 @@ import {
 } from 'typeorm'
 import type { Relation } from 'typeorm'
 import {
-  AttachmentType,
-  AttachmentTypeSchema,
-  AttachmentDTO,
-  AttachmentMetadata,
+  AttachmentTypeEntity,
+  AttachmentEntity,
 } from '@repo/contract'
+import type { AttachmentMetadataEntity as AttachmentMetadataEntityType } from '@repo/contract'
 
 @Entity()
-export class Attachment implements AttachmentDTO {
+export class Attachment implements AttachmentEntity {
   @PrimaryGeneratedColumn('uuid')
   id: string
 
-  @Column('enum', { enum: [AttachmentTypeSchema.enum.upload, AttachmentTypeSchema.enum.link] })
-  type: AttachmentType
+  @Column('enum', { enum: [AttachmentTypeEntity.enum.upload, AttachmentTypeEntity.enum.link] })
+  type: AttachmentTypeEntity
 
   @Column()
   category: string
@@ -35,7 +34,7 @@ export class Attachment implements AttachmentDTO {
   name: string
 
   @Column('jsonb', { default: {} })
-  metadata: AttachmentMetadata
+  metadata: AttachmentMetadataEntityType
 
   @CreateDateColumn()
   createdAt: Date

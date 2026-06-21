@@ -23,6 +23,10 @@ export class AuthController {
       getSession: implement(contract.auth.getSession).handler(async ({ input }) => {
         return this.authService.getSession(input.accessToken)
       }),
+
+      login: implement(contract.auth.login).handler(async ({ input }) => {
+        return this.authService.login(input)
+      }),
     }
   }
 }

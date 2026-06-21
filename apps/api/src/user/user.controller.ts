@@ -23,6 +23,10 @@ export class UserController {
         const user = await this.userService.findByName(input.name)
         return user?.picture || null
       }),
+
+      updateRole: implement(contract.user.updateRole).handler(async ({ input }) => {
+        return this.userService.updateRole(input)
+      }),
     }
   }
 }

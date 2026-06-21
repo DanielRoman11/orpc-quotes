@@ -1,59 +1,42 @@
-import {
-  populateContractRouterPaths,
-  type PopulatedContractRouterPaths,
-} from "@orpc/contract";
-import { authContractRouter, type AuthContractRouter } from "./auth/auth.ts";
-import {
-  clientContractRouter,
-  type ClientContractRouter,
-} from "./client/client.ts";
-import {
-  productContractRouter,
-  type ProductContractRouter,
-} from "./product/product.ts";
-import {
-  quoteContractRouter,
-  type QuoteContractRouter,
-} from "./quote/quote.ts";
-import { userContractRouter, type UserContractRouter } from "./user/user.ts";
+import { populateContractRouterPaths, type PopulatedContractRouterPaths } from "@orpc/contract";
+import { authRouter, type AuthRouter }       from "./auth/index.js";
+import { clientRouter, type ClientRouter }    from "./client/index.js";
+import { companyRouter, type CompanyRouter }  from "./company/index.js";
+import { productRouter, type ProductRouter }  from "./product/index.js";
+import { quoteRouter, type QuoteRouter }      from "./quote/index.js";
+import { userRouter, type UserRouter }        from "./user/index.js";
 
-export * from "./auth/auth.ts";
-export * from "./auth/schemas.ts";
-export * from "./auth/contracts.ts";
-export {
-  clientContractRouter,
-  type ClientContractRouter,
-} from "./client/client.ts";
-export * from "./client/schemas.ts";
-export * from "./client/contracts.ts";
-export * from "./client/routes/contracts.ts";
-export * from "./product/product.ts";
-export * from "./product/schemas.ts";
-export * from "./product/contracts.ts";
-export {
-  quoteContractRouter,
-  type QuoteContractRouter,
-} from "./quote/quote.ts";
-export * from "./quote/schemas.ts";
-export * from "./quote/routes/contracts.ts";
-export * from "./quote/contracts.ts";
-export * from "./user/user.ts";
-export * from "./user/schemas.ts";
-export * from "./user/contracts.ts";
+// [imports]
 
-export type AppContractRouter = {
-  auth: AuthContractRouter;
-  client: ClientContractRouter;
-  product: ProductContractRouter;
-  quote: QuoteContractRouter;
-  user: UserContractRouter;
+type AppRouter_ = {
+  auth:    AuthRouter;
+  client:  ClientRouter;
+  company: CompanyRouter;
+  product: ProductRouter;
+  quote:   QuoteRouter;
+  user:    UserRouter;
 };
 
-export const contract: PopulatedContractRouterPaths<AppContractRouter> =
-  populateContractRouterPaths({
-    auth: authContractRouter,
-    client: clientContractRouter,
-    product: productContractRouter,
-    quote: quoteContractRouter,
-    user: userContractRouter,
-  });
+export const contract: PopulatedContractRouterPaths<AppRouter_> = populateContractRouterPaths({
+  auth:    authRouter,
+  client:  clientRouter,
+  company: companyRouter,
+  product: productRouter,
+  quote:   quoteRouter,
+  user:    userRouter,
+  // [routes]
+});
+
+export * from "./auth/inputs.js";
+export * from "./auth/entities.js";
+export * from "./client/inputs.js";
+export * from "./client/entities.js";
+export * from "./company/inputs.js";
+export * from "./company/entities.js";
+export * from "./product/inputs.js";
+export * from "./product/entities.js";
+export * from "./quote/inputs.js";
+export * from "./quote/entities.js";
+export * from "./user/inputs.js";
+export * from "./user/entities.js";
+// [exports]

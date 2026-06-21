@@ -4,7 +4,7 @@ import { Repository, ILike } from 'typeorm'
 import { Product } from './entities/product.entity'
 import { createPaginationResult, to, type PaginationResult } from '@/utils/common'
 import { ORPCError } from '@orpc/server'
-import { CreateProductInput, ListProductInput, UpdateProductInput } from '@repo/contract'
+import { type ProductInputs } from '@repo/contract'
 
 @Injectable()
 export class ProductService {
@@ -13,7 +13,7 @@ export class ProductService {
     private readonly productRepository: Repository<Product>,
   ) {}
 
-  async create(input: CreateProductInput) {
+  async create(input: ProductInputs['create']) {
     const [result, resultError] = await to(this.productRepository.save(input))
 
     if (resultError) {
@@ -27,11 +27,8 @@ export class ProductService {
     return result
   }
 
-  async findAll({
-    search,
-    page = 1,
-    limit = 10,
-  }: ListProductInput): Promise<PaginationResult<Product>> {
+  async findAll(input: ProductInputs['list']): Promise<PaginationResult<Product>> {
+    const { search, page = 1, limit = 10 } = input
     const searchTerm = search?.trim()
     const [result, resultError] = await to(
       this.productRepository.findAndCount({
@@ -65,15 +62,21 @@ export class ProductService {
     return result
   }
 
-  async update(input: UpdateProductInput) {
-    const [result, resultError] = await to(this.productRepository.update(input.id, input))
+  async update(input: ProductInputs['update']) {
+    const [existing, existingError] = await to(this.productRepository.preload(input))
+
+    if (existingError) {
+      throw new ORPCError('INTERNAL_ERROR', { message: 'Error preloading product' })
+    }
+
+    if (!existing) {
+      throw new ORPCError('NOT_FOUND', { message: 'Product not found' })
+    }
+
+    const [result, resultError] = await to(this.productRepository.save(existing))
 
     if (resultError) {
       throw new ORPCError('INTERNAL_ERROR', { message: 'Error updating product' })
-    }
-
-    if (!result) {
-      throw new ORPCError('BAD_REQUEST', { message: 'Product could not be updated' })
     }
 
     return result

@@ -3,11 +3,10 @@ import { Controller, Logger } from '@nestjs/common'
 import { InjectRepository } from '@nestjs/typeorm'
 import { ORPCError } from '@orpc/server'
 import {
-  AttachmentSchema,
-  AttachmentTypeSchema,
-  AuthUser,
-  ManualLinkAttachmentInput,
-  UploadAttachmentInput,
+  AttachmentEntity,
+  AttachmentTypeEntity,
+  AuthUserEntity,
+  type QuoteInputs,
 } from '@repo/contract'
 import { Quote } from '../entities/quote.entity'
 import { Repository } from 'typeorm'
@@ -30,7 +29,7 @@ export class QuoteFilesService {
     private userService: UserService,
   ) {}
 
-  async uploadAttachment(input: UploadAttachmentInput, authUser: AuthUser) {
+  async uploadAttachment(input: QuoteInputs['uploadAttachment'], authUser: AuthUserEntity) {
     if (!authUser) {
       throw new ORPCError('UNAUTHORIZED', { message: 'Unauthorized' })
     }
@@ -100,7 +99,7 @@ export class QuoteFilesService {
     const attachment = this.attachmentRepo.create({
       name: displayName,
       user,
-      type: AttachmentTypeSchema.enum.upload,
+      type: AttachmentTypeEntity.enum.upload,
       category: input.category,
       link: driveMetadata.url,
       metadata: {
@@ -132,7 +131,7 @@ export class QuoteFilesService {
     return saved
   }
 
-  async manualLinkAttachment(input: ManualLinkAttachmentInput) {
+  async manualLinkAttachment(input: QuoteInputs['manualLinkAttachment']) {
     const [quote, quoteError] = await to(this.quoteRepo.findOne({ where: { id: input.id } }))
 
     if (quoteError) {
@@ -150,7 +149,7 @@ export class QuoteFilesService {
     const metadataName = input.metadata?.name ?? input.link ?? 'file'
 
     const attachment = this.attachmentRepo.create({
-      type: AttachmentTypeSchema.enum.link,
+      type: AttachmentTypeEntity.enum.link,
       category: input.category,
       link: input.link,
       metadata: {
@@ -178,6 +177,6 @@ export class QuoteFilesService {
       throw new ORPCError('INTERNAL_SERVER_ERROR', { message: 'Attachment could not be created' })
     }
 
-    return AttachmentSchema.parse(saved)
+    return AttachmentEntity.parse(saved)
   }
 }

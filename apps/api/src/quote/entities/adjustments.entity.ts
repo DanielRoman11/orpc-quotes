@@ -9,7 +9,7 @@ import {
   DeleteDateColumn,
 } from 'typeorm'
 import { Quote } from './quote.entity'
-import { CalculationTypeSchema, type CalculationType } from '@repo/contract'
+import { CalculationTypeEntity } from '@repo/contract'
 
 @Entity()
 export class Adjustments {
@@ -24,9 +24,9 @@ export class Adjustments {
 
   @Column({
     type: 'enum',
-    enum: CalculationTypeSchema.options,
+    enum: CalculationTypeEntity.options,
   })
-  calculationType: CalculationType
+  calculationType: CalculationTypeEntity
 
   @Column('decimal')
   value: number

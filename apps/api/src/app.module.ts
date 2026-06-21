@@ -6,8 +6,6 @@ import { ClientModule } from './client/client.module'
 import * as Joi from 'joi'
 import { Logger, LoggerModule } from 'nestjs-pino'
 import { QuoteModule } from './quote/quote.module'
-import { AppController } from './app.controller'
-import { AppService } from './app.service'
 import { ProductModule } from './product/product.module'
 import { MailModule } from './mail'
 import { onError, ORPCError, ORPCModule } from '@orpc/nest'
@@ -15,14 +13,14 @@ import { AuthModule } from './auth/auth.module'
 import { AuthGuard } from './auth/auth.guard'
 import { UserModule } from './user/user.module'
 import { REQUEST } from '@nestjs/core'
-import { AuthUser } from '@repo/contract'
+import { AuthUserEntity } from '@repo/contract'
 import { FastifyRequest } from 'fastify/types/request'
 import { safe } from './utils/common'
 import { ValidationError } from '@orpc/server'
 
 declare module '@orpc/nest' {
   interface ORPCGlobalContext {
-    request: FastifyRequest & { user?: AuthUser }
+    request: FastifyRequest & { user?: AuthUserEntity }
   }
 }
 
@@ -58,7 +56,7 @@ declare module '@orpc/nest' {
               const icon = res.statusCode >= 400 ? '✗' : '✓'
               return `${icon} ${req.method} ${req.url} → ${res.statusCode}, (ms)`
             },
-            customLogLevel: (req, res, err) => {
+            customLogLevel: (_, res) => {
               if (res.statusCode >= 500) return 'error'
               if (res.statusCode >= 400) return 'warn'
               return 'info'
@@ -136,9 +134,8 @@ declare module '@orpc/nest' {
     AuthModule,
     UserModule,
   ],
-  controllers: [AppController],
+  controllers: [],
   providers: [
-    AppService,
     {
       provide: APP_GUARD,
       useClass: AuthGuard,

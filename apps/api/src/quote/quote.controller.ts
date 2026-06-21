@@ -15,8 +15,8 @@ export class QuoteController {
   @Implement(contract.quote)
   quote() {
     return {
-      create: implement(contract.quote.create).handler(async ({ input, context }) => {
-        return this.quoteService.create(input, context.request.user)
+      create: implement(contract.quote.create).handler(async ({ input }) => {
+        return this.quoteService.create(input)
       }),
 
       list: implement(contract.quote.list).handler(async ({ input }) => {
@@ -24,11 +24,11 @@ export class QuoteController {
       }),
 
       find: implement(contract.quote.find).handler(async ({ input }) => {
-        return this.quoteService.findOneQuoteWithCriteria(input)
+        return this.quoteService.findOneWithCriteria(input)
       }),
 
-      update: implement(contract.quote.update).handler(async ({ input, context }) => {
-        return this.quoteService.update(input, context.request.user)
+      update: implement(contract.quote.update).handler(async ({ input }) => {
+        return this.quoteService.update(input)
       }),
 
       remove: implement(contract.quote.remove).handler(async ({ input }) => {

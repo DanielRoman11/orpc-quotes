@@ -4,12 +4,12 @@ import { Client } from './entities/client.entity'
 import { FindOperator, ILike, Repository } from 'typeorm'
 import { to } from '@/utils/common'
 import { ORPCError } from '@orpc/server'
-import { CreateClientInput, UpdateClientInput } from '@repo/contract'
+import { type ClientInputs } from '@repo/contract'
 
 @Injectable()
 export class ClientService {
   constructor(@InjectRepository(Client) private readonly clientRepo: Repository<Client>) {}
-  async create(input: CreateClientInput) {
+  async create(input: ClientInputs['create']) {
     const [result, resultError] = await to(this.clientRepo.save(input))
     if (resultError) {
       throw new ORPCError('INTERNAL_SERVER_ERROR', {
@@ -42,8 +42,18 @@ export class ClientService {
     return result
   }
 
-  async update(input: UpdateClientInput) {
-    const [result, resultError] = await to(this.clientRepo.update(input.id, { ...input }))
+  async update(input: ClientInputs['update']) {
+    const [existing, existingError] = await to(this.clientRepo.preload({ id: input.id, ...input }))
+    if (existingError) {
+      throw new ORPCError('INTERNAL_SERVER_ERROR', {
+        message: 'Error preloading client',
+        cause: existingError,
+      })
+    }
+    if (!existing) {
+      throw new ORPCError('NOT_FOUND', { message: 'Client not found' })
+    }
+    const [result, resultError] = await to(this.clientRepo.save(existing))
     if (resultError) {
       throw new ORPCError('INTERNAL_SERVER_ERROR', {
         message: 'Error updating client',

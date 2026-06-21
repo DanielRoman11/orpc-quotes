@@ -1,0 +1,9 @@
+### Login - Get API Token
+POST {{API_URL}}/request/auth/login
+Content-Type: application/json
+
+{"email": "daniel.mora@hidroconsulting.com.co"}
+
+> {%
+  client.global.set("TOKEN", response.body.accessToken)
+%}

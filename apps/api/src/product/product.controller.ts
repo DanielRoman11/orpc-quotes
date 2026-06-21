@@ -19,7 +19,8 @@ export class ProductController {
       }),
 
       list: implement(contract.product.list).handler(async ({ input }) => {
-        return this.productService.findAll(input)
+        const result = await this.productService.findAll(input)
+        return result.data
       }),
 
       find: implement(contract.product.find).handler(async ({ input }) => {
@@ -31,7 +32,7 @@ export class ProductController {
       }),
 
       delete: implement(contract.product.delete).handler(async ({ input }) => {
-        return this.productService.remove(input.id)
+        await this.productService.remove(input.id)
       }),
     }
   }

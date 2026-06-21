@@ -4,6 +4,7 @@ import { Repository, Like } from 'typeorm'
 import { User } from './entities/user.entity'
 import { to } from '@/utils/common'
 import { ORPCError } from '@orpc/server'
+import type { UserInputs } from '@repo/contract'
 
 @Injectable()
 export class UserService {
@@ -90,6 +91,35 @@ export class UserService {
     }
 
     return user
+  }
+
+  async updateRole(input: UserInputs['updateRole']) {
+    const [existing, existingError] = await to(this.userRepository.preload({
+      id: input.userId,
+      role: input.role,
+    }))
+
+    if (existingError) {
+      throw new ORPCError('INTERNAL_SERVER_ERROR', {
+        message: 'Error preloading user',
+        cause: existingError,
+      })
+    }
+
+    if (!existing) {
+      throw new ORPCError('NOT_FOUND', { message: 'User not found' })
+    }
+
+    const [result, resultError] = await to(this.userRepository.save(existing))
+
+    if (resultError) {
+      throw new ORPCError('INTERNAL_SERVER_ERROR', {
+        message: 'Error updating user role',
+        cause: resultError,
+      })
+    }
+
+    return result
   }
 
   async findAll(search?: string): Promise<User[]> {

@@ -31,7 +31,7 @@ export class ClientController {
       }),
 
       remove: implement(contract.client.remove).handler(async ({ input }) => {
-        return this.clientService.remove(input.id)
+        await this.clientService.remove(input.id)
       }),
     }
   }

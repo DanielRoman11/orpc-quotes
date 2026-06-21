@@ -13,12 +13,9 @@ import {
 import { QuoteItem } from './quoteItem.entity'
 import { Attachment } from './attachment.entity'
 import {
-  Currency,
-  CurrencySchema,
-  QuotePriority,
-  QuotePrioritySchema,
-  QuoteStatus,
-  QuoteStatusSchema,
+  CurrencyEntity,
+  QuotePriorityEntity,
+  QuoteStatusEntity,
 } from '@repo/contract'
 import { Adjustments } from './adjustments.entity'
 
@@ -45,23 +42,26 @@ export class Quote {
   @Column({ nullable: true })
   deliverySite?: string
 
+  @Column({ type: 'int', default: 1 })
+  companyId: number
+
   @Column('decimal')
   totalPrice: number
 
   @Column('enum', {
-    enum: QuotePrioritySchema.options,
+    enum: QuotePriorityEntity.options,
   })
-  priority: QuotePriority
+  priority: QuotePriorityEntity
 
   @Column('enum', {
-    enum: CurrencySchema.options,
+    enum: CurrencyEntity.options,
   })
-  currency: Currency
+  currency: CurrencyEntity
 
   @Column('enum', {
-    enum: QuoteStatusSchema.options,
+    enum: QuoteStatusEntity.options,
   })
-  status: QuoteStatus
+  status: QuoteStatusEntity
 
   @Column({ type: 'timestamp', nullable: true })
   approvedAt: Date

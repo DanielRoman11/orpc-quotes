@@ -3,42 +3,11 @@ import { ConfigService } from '@nestjs/config'
 import { ORPCError } from '@orpc/server'
 import { createHmac, timingSafeEqual } from 'node:crypto'
 import type {
-  AuthSession,
-  AuthUser,
-  ExchangeGoogleCodeInput,
-  GoogleAuthUrlInput,
+  AuthSessionEntity,
+  AuthUserEntity,
+  AuthInputs,
 } from '@repo/contract'
-
-type GoogleTokenResponse = {
-  access_token?: string
-  expires_in?: number
-  id_token?: string
-  error?: string
-  error_description?: string
-}
-
-type GoogleUserInfoResponse = {
-  sub?: string
-  email?: string
-  email_verified?: boolean
-  name?: string
-  given_name?: string
-  family_name?: string
-  picture?: string
-  hd?: string
-}
-
-type SessionPayload = {
-  sub: string
-  email: string
-  name: string
-  givenName: string | null
-  familyName: string | null
-  picture: string | null
-  domain: string
-  iat: number
-  exp: number
-}
+import { GoogleTokenResponse, GoogleUserInfoResponse, SessionPayload } from './auth.types'
 
 @Injectable()
 export class AuthService {
@@ -57,7 +26,7 @@ export class AuthService {
     this.allowedDomain = this.getEnv('AUTH_ALLOWED_DOMAIN').toLowerCase()
   }
 
-  getGoogleAuthorizationUrl(input: GoogleAuthUrlInput) {
+  getGoogleAuthorizationUrl(input: AuthInputs['googleAuthUrl']) {
     const redirectUri = input.redirectUri ?? this.defaultRedirectUri
     const params = new URLSearchParams({
       client_id: this.googleClientId,
@@ -80,7 +49,7 @@ export class AuthService {
     }
   }
 
-  async exchangeGoogleCode(input: ExchangeGoogleCodeInput): Promise<AuthSession> {
+  async exchangeGoogleCode(input: AuthInputs['exchangeGoogleCode']): Promise<AuthSessionEntity> {
     const redirectUri = input.redirectUri ?? this.defaultRedirectUri
     const tokenResponse = await this.fetchGoogleToken(input.code, redirectUri)
     const googleAccessToken = tokenResponse.access_token
@@ -103,6 +72,7 @@ export class AuthService {
       familyName: user.familyName ?? null,
       picture: user.picture ?? null,
       domain: user.domain,
+      companyId: user.companyId,
       iat: now,
       exp: expiresAtSeconds,
     })
@@ -114,7 +84,7 @@ export class AuthService {
     }
   }
 
-  getSession(accessToken: string): AuthSession {
+  getSession(accessToken: string): AuthSessionEntity {
     const payload = this.verifySession(accessToken)
     return {
       accessToken,
@@ -127,11 +97,12 @@ export class AuthService {
         familyName: payload.familyName,
         picture: payload.picture,
         domain: payload.domain,
+        companyId: payload.companyId,
       },
     }
   }
 
-  getUserFromToken(accessToken: string): AuthUser {
+  getUserFromToken(accessToken: string): AuthUserEntity {
     const payload = this.verifySession(accessToken)
     return {
       id: payload.sub,
@@ -141,6 +112,42 @@ export class AuthService {
       familyName: payload.familyName,
       picture: payload.picture,
       domain: payload.domain,
+      companyId: payload.companyId,
+    }
+  }
+
+  login(input: AuthInputs['login']): AuthSessionEntity {
+    const email = input.email.toLowerCase()
+    const domain = this.extractDomain(email)
+
+    if (domain !== this.allowedDomain) {
+      throw new ORPCError('FORBIDDEN', {
+        message: `Only '@${this.allowedDomain}' accounts are allowed`,
+      })
+    }
+
+    const [name] = email.split('@')
+    const now = Math.floor(Date.now() / 1000)
+    const expiresAtSeconds = now + this.sessionDurationSeconds
+    const id = `dev-${email.replace(/[^a-z0-9]/g, '-')}`
+
+    const accessToken = this.signSession({
+      sub: id,
+      email,
+      name,
+      givenName: name,
+      familyName: null,
+      picture: null,
+      domain,
+      companyId: 1,
+      iat: now,
+      exp: expiresAtSeconds,
+    })
+
+    return {
+      accessToken,
+      expiresAt: new Date(expiresAtSeconds * 1000).toISOString(),
+      user: { id, email, name, givenName: name, familyName: null, picture: null, domain, companyId: 1 },
     }
   }
 
@@ -192,7 +199,7 @@ export class AuthService {
     return json
   }
 
-  private toAuthUser(googleUser: GoogleUserInfoResponse): AuthUser {
+  private toAuthUser(googleUser: GoogleUserInfoResponse): AuthUserEntity {
     if (!googleUser.sub || !googleUser.email || !googleUser.name) {
       throw new ORPCError('UNAUTHORIZED', {
         message: 'Google profile is missing required user fields',
@@ -213,7 +220,7 @@ export class AuthService {
       (hostedDomain && hostedDomain !== this.allowedDomain)
     ) {
       throw new ORPCError('FORBIDDEN', {
-        message: `Only @${this.allowedDomain} accounts are allowed`,
+        message: `Only '@${this.allowedDomain}' accounts are allowed`,
       })
     }
 
@@ -225,6 +232,7 @@ export class AuthService {
       familyName: googleUser.family_name ?? null,
       picture: googleUser.picture ?? null,
       domain: this.allowedDomain,
+      companyId: 1,
     }
   }
 

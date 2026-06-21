@@ -1,403 +1,131 @@
-import { Injectable, Logger } from '@nestjs/common'
-import { InjectRepository } from '@nestjs/typeorm'
-import {
-  FindOneOptions,
-  ILike,
-  Repository,
-  type DeepPartial,
-  type FindOptionsRelations,
-} from 'typeorm'
-import { Quote } from '../entities/quote.entity'
-import {
-  addDaysToDate,
-  formatDateString,
-  PaginationResult,
-  createPaginationResult,
-  to,
-} from '../../utils/common'
+import { Injectable, Scope } from '@nestjs/common'
+import { ORPCError } from '@orpc/server'
+import { QuoteRepository } from '../quote.repository'
+import { RequestContext } from '@/common/context'
+import { EXCHANGE_RATES_TO_COP, PRIORITY_THRESHOLDS, QUOTE_DEFAULTS } from '@/common/constants'
+import { addDaysToDate, formatDateString } from '@/utils/common'
 import BigNumber from 'bignumber.js'
 import { QuoteItem } from '../entities/quoteItem.entity'
-import { ORPCError } from '@orpc/server'
-import { UserService } from '@/user/user.service'
-import type { AuthUser, CreateQuoteInput, FindAllQuotesInput, QuotePriority } from '@repo/contract'
-import { QuotePrioritySchema, QuoteStatusSchema, UpdateQuoteInput } from '@repo/contract'
-import { QuoteDriveService } from './quote-drive.service'
-import { CurrencySchema, FindQuoteInput } from '@repo/contract'
+import type { QuoteInputs } from '@repo/contract'
+import { QuotePriorityEntity } from '@repo/contract'
+import { QuoteStatusEntity } from '@repo/contract'
+import type { DeepPartial } from 'typeorm'
+import type { Quote } from '../entities/quote.entity'
 
-@Injectable()
+@Injectable({ scope: Scope.REQUEST })
 export class QuoteService {
-  private readonly logger = new Logger(QuoteService.name)
-  private today = formatDateString(new Date())
-
   constructor(
-    @InjectRepository(Quote)
-    private readonly quoteRepo: Repository<Quote>,
-    private readonly userService: UserService,
-    private readonly quoteDriveService: QuoteDriveService,
+    private readonly repo: QuoteRepository,
+    private readonly ctx: RequestContext,
   ) {}
 
-  private async generateConsecutive() {
-    const [last, lastError] = await to(
-      this.quoteRepo.find({
-        select: ['id'],
-        order: { id: 'DESC' },
-        take: 1,
-      }),
-    )
-
-    if (lastError) {
-      throw new ORPCError('INTERNAL_SERVER_ERROR', {
-        message: 'Error getting last quote',
-        cause: lastError,
-      })
-    }
-
-    const id = last.length ? last[0].id : 'FT-CO-0001'
-    const lastConsecutive = Number(id.split('-').at(-1)) + 1
-    return `FT-CO-${lastConsecutive.toString().padStart(4, '0')}`
+  private get today() {
+    return formatDateString(new Date())
   }
 
-  private calculatePriority(totalPrice: number, currency: string): QuotePriority {
-    if (!totalPrice) {
-      return QuotePrioritySchema.enum.low
-    }
-
-    const exchangeRates: Record<string, number> = {
-      [CurrencySchema.enum.USD]: 4000,
-      [CurrencySchema.enum.EUR]: 4500,
-      [CurrencySchema.enum.COP]: 1,
-    }
-
-    const rate = exchangeRates[currency] ?? 1
+  private calculatePriority(totalPrice: number, currency: string): QuotePriorityEntity {
+    if (!totalPrice) return QuotePriorityEntity.enum.low
+    const rate = EXCHANGE_RATES_TO_COP[currency] ?? 1
     const priceInCOP = totalPrice * rate
-
-    if (priceInCOP > 10_000_000) {
-      return QuotePrioritySchema.enum.high
-    }
-
-    if (priceInCOP > 5_000_000) {
-      return QuotePrioritySchema.enum.medium
-    }
-
-    return QuotePrioritySchema.enum.low
+    if (priceInCOP > PRIORITY_THRESHOLDS.HIGH) return QuotePriorityEntity.enum.high
+    if (priceInCOP > PRIORITY_THRESHOLDS.MEDIUM) return QuotePriorityEntity.enum.medium
+    return QuotePriorityEntity.enum.low
   }
 
   private calculateTotalPrice(items: QuoteItem[]) {
     return items
-      .reduce((total, item) => {
-        return !item.price ? total : total.plus(new BigNumber(item.price).times(item.quantity))
-      }, new BigNumber(0))
+      .reduce(
+        (total, item) =>
+          !item.price ? total : total.plus(new BigNumber(item.price).times(item.quantity)),
+        new BigNumber(0),
+      )
       .toNumber()
-      .toFixed(2)
   }
 
-  async create(dto: CreateQuoteInput, authUser?: AuthUser) {
-    if (!authUser?.email || !authUser.name) {
-      throw new ORPCError('UNAUTHORIZED', { message: 'Authenticated user is required' })
-    }
+  private async generateConsecutive() {
+    const last = await this.repo.findLast()
+    const lastNum = last ? Number(last.id.split('-').at(-1)) + 1 : 1
+    return `FT-CO-${lastNum.toString().padStart(4, '0')}`
+  }
 
-    const [author, authorError] = await to(
-      this.userService.findOrCreateUser(
-        authUser.name,
-        authUser.email,
-        authUser.picture ?? undefined,
-      ),
-    )
-
-    if (authorError) {
-      throw new ORPCError('INTERNAL_SERVER_ERROR', {
-        message: 'Error fetching author',
-        cause: authorError,
-      })
-    }
-
-    const [id, idError] = await to(this.generateConsecutive())
-    if (idError) {
-      throw new ORPCError('INTERNAL_SERVER_ERROR', {
-        message: 'Error generating consecutive',
-        cause: idError,
-      })
-    }
-
-    if (!id) {
-      throw new ORPCError('INTERNAL_SERVER_ERROR', {
-        message: 'Consecutive could not be generated',
-      })
-    }
-
+  async create(dto: QuoteInputs['createQuote']) {
+    const { user } = this.ctx
+    const id = await this.generateConsecutive()
     const items = dto.items as unknown as QuoteItem[]
-    const totalPrice = Number(this.calculateTotalPrice(items))
-    const status = dto.status ?? QuoteStatusSchema.enum['draft']
+    const totalPrice = this.calculateTotalPrice(items)
+    const status = dto.status ?? QuoteStatusEntity.enum.draft
     const priority = this.calculatePriority(totalPrice, dto.currency)
     const deliveryDate =
-      !dto.deliveryDate && status === QuoteStatusSchema.enum.sent ? this.today : undefined
+      !dto.deliveryDate && status === QuoteStatusEntity.enum.sent ? this.today : undefined
 
-    const approvedBy = dto.approvedBy ? await this.userService.findOne(dto.approvedBy) : undefined
     const quoteData: DeepPartial<Quote> = {
-      author,
-      annotations: dto.annotations,
-      currency: dto.currency,
-      items,
       id,
       status,
-      expireDate: dto.expireDate ? new Date(dto.expireDate) : addDaysToDate(this.today, 15),
-      deliveryDate,
-      totalPrice,
       priority,
-      approvedBy,
-      client: dto.client,
-    } as unknown as DeepPartial<Quote>
-    const [savedQuote, savedQuoteError] = await to(this.quoteRepo.save(quoteData))
-
-    if (savedQuoteError) {
-      throw new ORPCError('INTERNAL_SERVER_ERROR', {
-        message: `Error creating quote: ${savedQuoteError}`,
-      })
-    }
-
-    if (!savedQuote) {
-      throw new ORPCError('BAD_REQUEST', { message: 'Quote could not be created' })
-    }
-
-    return this.findOne(savedQuote.id, {
-      relations: ['client', 'author', 'approvedBy', 'items', 'items.product', 'adjustments'],
-    })
-  }
-
-  async findAll(query: FindAllQuotesInput) {
-    const { search, page = 1, limit = 10 } = query
-
-    const skip = (page - 1) * limit
-
-    const whereConditions = search
-      ? [
-          { id: ILike(`%${search}%`) },
-          { items: { product: { description: ILike(`%${search}%`) } } },
-          { client: { companyName: ILike(`%${search}%`) } },
-        ]
-      : undefined
-
-    const [[data, total], findCountError] = await to(
-      this.quoteRepo.findAndCount({
-        relations: ['client', 'items', 'items.product', 'author', 'adjustments', 'approvedBy'],
-        where: whereConditions,
-        skip,
-        take: limit,
-        order: { id: 'DESC' },
-      }),
-    )
-
-    if (findCountError) {
-      throw new ORPCError('INTERNAL_SERVER_ERROR', {
-        message: 'Error fetching quotes',
-        cause: findCountError,
-      })
-    }
-
-    return createPaginationResult(data, total, page, limit)
-  }
-
-  async findOne(id: string, options?: FindOneOptions<Quote>) {
-    const [quote, quoteError] = await to(
-      this.quoteRepo.findOne({
-        where: { id },
-        ...options,
-      }),
-    )
-
-    if (quoteError) {
-      throw new ORPCError('INTERNAL_SERVER_ERROR', {
-        message: `Error fetching quote: ${quoteError}`,
-      })
-    }
-
-    if (!quote) {
-      throw new ORPCError('NOT_FOUND', { message: 'No quote found' })
-    }
-
-    return quote
-  }
-
-  private buildQuoteRelations(
-    relations?: FindQuoteInput['relations'],
-  ): FindOptionsRelations<Quote> {
-    return {
-      items: {
-        product: true,
-      },
-      client: relations?.client ?? true,
-      author: relations?.author ?? true,
-      attachments: relations?.attachments,
-      adjustments: relations?.adjustments,
-    }
-  }
-
-  async findOneQuoteWithCriteria(input: FindQuoteInput) {
-    const { id, relations } = input
-    const [quote, quoteError] = await to(
-      this.quoteRepo.findOne({
-        where: { id },
-        relations: this.buildQuoteRelations(relations),
-      }),
-    )
-    if (quoteError) {
-      throw new ORPCError('INTERNAL_SERVER_ERROR', {
-        message: `Error fetching quote: ${quoteError}`,
-      })
-    }
-    if (!quote) {
-      throw new ORPCError('NOT_FOUND', { message: 'No quote found' })
-    }
-    return quote
-  }
-
-  async update(input: UpdateQuoteInput, user: AuthUser) {
-    const { id, ...dto } = input
-    if (!user?.email || !user.name) {
-      throw new ORPCError('UNAUTHORIZED', { message: 'Authenticated user is required' })
-    }
-    const [quote, quoteError] = await to(this.findOne(id))
-    if (quoteError) {
-      throw new ORPCError('INTERNAL_SERVER_ERROR', {
-        message: 'Unexpected error fetching quote',
-        cause: quoteError,
-      })
-    }
-
-    const [author, authorError] = await to(
-      this.userService.findOrCreateUser(user.name, user.email, user.picture),
-    )
-
-    if (authorError) {
-      throw new ORPCError('INTERNAL_SERVER_ERROR', {
-        message: 'Error fetching author',
-        cause: authorError,
-      })
-    }
-
-    const items = dto.items as unknown as QuoteItem[]
-    const totalPrice = dto.items
-      ? Number(this.calculateTotalPrice(items))
-      : Number(quote.totalPrice)
-    const priority = this.calculatePriority(totalPrice, dto.currency ?? quote.currency)
-    const approvedBy = dto.approvedBy
-      ? await this.userService.findOne(dto.approvedBy)
-      : quote.approvedBy
-    const updateData: DeepPartial<Quote> = {
-      ...quote,
-      ...dto,
-      author,
+      totalPrice,
       items,
-      approvedBy,
-      expireDate: dto.expireDate ? new Date(dto.expireDate) : quote.expireDate,
-      totalPrice,
-      priority,
-    } as unknown as DeepPartial<Quote>
-
-    const [savedQuote, savedQuoteError] = await to(this.quoteRepo.save(updateData))
-    if (savedQuoteError) {
-      throw new ORPCError('INTERNAL_SERVER_ERROR', {
-        message: 'Unexpected error updating quote',
-        cause: savedQuoteError,
-      })
+      currency: dto.currency,
+      annotations: dto.annotations,
+      client: dto.client as any,
+      author: { email: user.email } as any,
+      companyId: this.ctx.companyId,
+      expireDate: dto.expireDate
+        ? new Date(dto.expireDate)
+        : addDaysToDate(this.today, QUOTE_DEFAULTS.EXPIRE_DAYS),
+      deliveryDate,
     }
 
-    if (!savedQuote) {
-      throw new ORPCError('UNPROCESSABLE_CONTENT', { message: 'Quote content is not available' })
-    }
+    const saved = await this.repo.save(quoteData)
+    return this.repo.findWithRelations(saved.id)
+  }
 
-    return this.findOne(savedQuote.id, {
-      relations: ['client', 'author', 'approvedBy', 'items', 'items.product', 'adjustments'],
+  async findAll(query: QuoteInputs['findAllQuotes']) {
+    return this.repo.findAll(query)
+  }
+
+  async findOneWithCriteria(input: QuoteInputs['findQuote']) {
+    return this.repo.findOne(input.id, {
+      relations: {
+        items: { product: true },
+        client: input.relations?.client ?? true,
+        author: input.relations?.author ?? true,
+        attachments: input.relations?.attachments,
+        adjustments: input.relations?.adjustments,
+      },
     })
+  }
+
+  async update(input: QuoteInputs['updateQuote']) {
+    const { id, ...dto } = input
+    const quote = await this.repo.findWithItems(id)
+    const items = (dto.items ?? quote.items) as unknown as QuoteItem[]
+    const totalPrice = this.calculateTotalPrice(items)
+    const priority = this.calculatePriority(totalPrice, dto.currency ?? quote.currency)
+
+    const saved = await this.repo.save({ ...quote, ...dto, items, totalPrice, priority } as any)
+    return this.repo.findWithRelations(saved.id)
   }
 
   async remove(id: string) {
-    const [result, error] = await to(this.quoteRepo.delete(id))
-    if (error) {
-      throw new ORPCError('INTERNAL_SERVER_ERROR', { message: `Error deleting quote: ${error}` })
-    }
-
-    if (!result) {
-      throw new ORPCError('UNPROCESSABLE_CONTENT', { message: 'Result content is not available' })
-    }
-
-    return result
+    return this.repo.delete(id)
   }
 
   async updateItemPrice(quoteId: string, itemId: number, price: number) {
-    const [quote, quoteError] = await to(
-      this.quoteRepo.findOne({
-        where: { id: quoteId },
-        relations: ['items'],
-      }),
-    )
-
-    if (quoteError) {
-      throw new ORPCError('INTERNAL_SERVER_ERROR', {
-        message: 'Error fetching quote',
-        cause: quoteError,
-      })
-    }
-
-    if (!quote) {
-      throw new ORPCError('NOT_FOUND', { message: 'Quote not found' })
-    }
-
-    const item = quote.items.find((item) => item.id === itemId)
-    if (!item) {
-      throw new ORPCError('NOT_FOUND', { message: 'Item not found' })
-    }
+    const quote = await this.repo.findWithItems(quoteId)
+    const item = quote.items.find((i) => i.id === itemId)
+    if (!item) throw new ORPCError('NOT_FOUND', { message: 'Item not found' })
 
     item.price = price.toString()
-
-    const totalPrice = Number(this.calculateTotalPrice(quote.items))
+    const totalPrice = this.calculateTotalPrice(quote.items)
     const priority = this.calculatePriority(totalPrice, quote.currency)
 
-    const [, updatedQuoteError] = await to(
-      this.quoteRepo.save({
-        ...quote,
-        items: quote.items,
-        totalPrice,
-        priority,
-      }),
-    )
-
-    if (updatedQuoteError) {
-      throw new ORPCError('INTERNAL_SERVER_ERROR', {
-        message: 'Error updating quote',
-        cause: updatedQuoteError,
-      })
-    }
-
+    await this.repo.save({ ...quote, items: quote.items, totalPrice, priority })
     return { message: 'Precio actualizado correctamente', item, totalPrice }
   }
 
   async getItemsWithoutPrice(quoteId: string) {
-    const [quote, quoteError] = await to(
-      this.quoteRepo.findOne({
-        where: { id: quoteId },
-        relations: ['items'],
-      }),
-    )
-
-    if (quoteError) {
-      throw new ORPCError('INTERNAL_SERVER_ERROR', {
-        message: 'Error fetching quote',
-        cause: quoteError,
-      })
-    }
-
-    if (!quote) {
-      throw new ORPCError('NOT_FOUND', { message: 'Quote not found' })
-    }
-
-    const data = quote.items.filter((item) => !item.price)
-
-    return {
-      quoteId,
-      data,
-      count: data.length,
-      totalItems: quote.items.length,
-    }
+    const quote = await this.repo.findWithItems(quoteId)
+    const data = quote.items.filter((i) => !i.price)
+    return { quoteId, data, count: data.length, totalItems: quote.items.length }
   }
 }

@@ -1,3 +1,4 @@
+import type { RoleEntity } from '@repo/contract'
 import { Attachment } from '@/quote/entities/attachment.entity'
 import { Quote } from '@/quote/entities/quote.entity'
 import { Column, Entity, OneToMany, PrimaryGeneratedColumn, Relation } from 'typeorm'
@@ -15,6 +16,9 @@ export class User {
 
   @Column({ nullable: true })
   picture: string
+
+  @Column({ type: 'varchar', default: 'staff' })
+  role: RoleEntity
 
   @OneToMany(() => Quote, (quote) => quote.author, {
     eager: false,

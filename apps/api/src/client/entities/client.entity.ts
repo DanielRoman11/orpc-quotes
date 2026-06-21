@@ -1,4 +1,4 @@
-import { PersonType, PersonTypeSchema } from '@repo/contract'
+import { PersonTypeEntity } from '@repo/contract'
 import { Quote } from '../../quote/entities/quote.entity'
 import {
   Column,
@@ -37,8 +37,8 @@ export class Client {
   @Column({ nullable: true })
   taxId?: string
 
-  @Column('enum', { enum: PersonTypeSchema.options, default: PersonTypeSchema.enum.company })
-  personType: PersonType
+  @Column('enum', { enum: PersonTypeEntity.options, default: PersonTypeEntity.enum.company })
+  personType: PersonTypeEntity
 
   @OneToMany(() => Quote, (quote) => quote.client)
   quotes: Relation<Quote[]>

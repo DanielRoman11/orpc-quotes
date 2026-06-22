@@ -5,6 +5,7 @@ import { TypeOrmModule } from '@nestjs/typeorm'
 import { ClientModule } from './client/client.module'
 import * as Joi from 'joi'
 import { Logger, LoggerModule } from 'nestjs-pino'
+import { CommonModule } from './common/common.module'
 import { QuoteModule } from './quote/quote.module'
 import { ProductModule } from './product/product.module'
 import { MailModule } from './mail'
@@ -127,6 +128,7 @@ declare module '@orpc/nest' {
       }),
       inject: [REQUEST, Logger],
     }),
+    CommonModule,
     ClientModule,
     QuoteModule,
     ProductModule,

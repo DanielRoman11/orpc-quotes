@@ -2,7 +2,6 @@ import type { client } from "@/lib/orpc";
 import { parseDate } from "@internationalized/date";
 import type { InferClientInputs } from "@orpc/client";
 import {
-  PersonTypeSchema,
   type Client,
   type CreateClientInput,
   type Quote,

@@ -10,13 +10,12 @@ import { QuoteRepository } from './quote.repository'
 import { QuoteDriveService } from './services/quote-drive.service'
 import { QuoteDriveConfigProvider } from './config/quote-drive.config'
 import { QuoteFilesService } from './services/quote-files.service'
-import { RequestContext } from '@/common/context'
+import { UserModule } from '@/user/user.module'
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Quote, QuoteItem, Attachment, Adjustments])],
+  imports: [TypeOrmModule.forFeature([Quote, QuoteItem, Attachment, Adjustments]), UserModule],
   controllers: [QuoteController],
   providers: [
-    RequestContext,
     QuoteRepository,
     QuoteService,
     QuoteDriveService,

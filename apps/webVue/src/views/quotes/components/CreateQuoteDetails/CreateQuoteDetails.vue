@@ -26,9 +26,9 @@ import { Calendar } from "@/components/ui/calendar";
 import { getLocalTimeZone } from "@internationalized/date";
 import { ChevronDownIcon, PlusIcon, Search } from "lucide-vue-next";
 import {
-  QuoteStatusLabelSchema,
-  QuoteStatusSchema,
-  CurrencySchema,
+  QuoteStatusLabelEntity,
+  QuoteStatusEntity,
+  CurrencyEntity,
   type CreateQuoteInput,
   type Client as QuoteClient,
   type QuoteStatus,
@@ -183,15 +183,15 @@ const formModel = computed({
             <SelectTrigger class="create-quote-details__select-trigger">
               <SelectValue
                 class="capitalize"
-                :placeholder="QuoteStatusSchema.enum.draft"
-                :default-value="QuoteStatusSchema.enum.draft"
+                :placeholder="QuoteStatusEntity.enum.draft"
+                :default-value="QuoteStatusEntity.enum.draft"
               />
             </SelectTrigger>
             <SelectContent class="create-quote-details__select-content">
               <SelectItem
-                v-for="(stat, i) in QuoteStatusLabelSchema.options"
+                v-for="(stat, i) in QuoteStatusLabelEntity.options"
                 :key="stat"
-                :value="QuoteStatusSchema.options[i] as QuoteStatus"
+                :value="QuoteStatusEntity.options[i] as QuoteStatus"
                 class="create-quote-details__select-item capitalize"
               >
                 {{ stat }}
@@ -211,7 +211,7 @@ const formModel = computed({
 
             <SelectContent class="create-quote-details__select-content">
               <SelectItem
-                v-for="cur in CurrencySchema.options"
+                v-for="cur in CurrencyEntity.options"
                 :key="cur"
                 :value="cur"
                 class="create-quote-details__select-item"

@@ -1,11 +1,11 @@
 import { Module } from '@nestjs/common'
 import { AuthController } from './auth.controller'
 import { AuthService } from './auth.service'
-import { AuthGuard } from './auth.guard'
+import { RequestContext } from '@/common/context'
 
 @Module({
   controllers: [AuthController],
-  providers: [AuthService, AuthGuard],
-  exports: [AuthService, AuthGuard],
+  providers: [AuthService, RequestContext],
+  exports: [AuthService],
 })
 export class AuthModule {}

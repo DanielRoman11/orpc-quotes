@@ -1,76 +1,105 @@
 <script setup lang="ts">
-import "./HomeView.css";
+import { Button } from "@/components/ui/button"
+import {
+  Sparkles,
+  CloudUpload,
+  ShieldCheck,
+  FilePenLine,
+  MessageSquareShare,
+  Rocket,
+  Linkedin,
+  Github,
+  Globe,
+  ArrowRight,
+} from "lucide-vue-next"
+import "./HomeView.css"
 </script>
 
 <template>
-  <div class="home-view">
-    <!-- Navbar -->
-    <nav class="home-nav">
-      <div class="home-nav__container">
-        <div class="home-nav__logo">
-          <img src="/QuoterLogo.webp" alt="Quoter" class="home-nav__logo-img" />
+  <div class="landing">
+    <!-- Nav -->
+    <nav class="landing-nav">
+      <div class="landing-nav__inner">
+        <div class="landing-nav__logo">
+          <img src="/QuoterLogo.webp" alt="Quoter" class="landing-nav__logo-img" />
+          <span class="landing-nav__logo-text">Quoter</span>
         </div>
-        <div class="home-nav__links">
-          <a href="#resources" class="home-nav__link">Resources</a>
-          <a href="#features" class="home-nav__link">Features</a>
-          <router-link to="/login" class="home-nav__cta"> Login </router-link>
+        <div class="landing-nav__links">
+          <a href="#how" class="landing-nav__link">How it works</a>
+          <a href="#features" class="landing-nav__link">Features</a>
+          <router-link to="/login">
+            <Button variant="default" size="lg" class="!h-8 !px-4 !text-xs font-medium">
+              Login
+            </Button>
+          </router-link>
         </div>
       </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section class="home-hero">
-      <div class="home-hero__container">
-        <h1 class="home-hero__title">
-          Build better <br />
+    <!-- Hero -->
+    <section class="landing-hero">
+      <div class="landing-hero__glow" />
+      <div class="landing-hero__container">
+        <h1 class="landing-hero__title">
+          Build better<br />
           quotes, faster
         </h1>
-        <p class="home-hero__subtitle">
+        <p class="landing-hero__subtitle">
           The industrial-grade quote management platform trusted by
           precision-driven teams. Centralize artifacts, automate calculations,
           and deliver professional quotes in seconds.
         </p>
-        <div class="home-hero__actions">
-          <router-link to="/login" class="home-btn-primary">
-            Get Started
+        <div class="landing-hero__actions">
+          <router-link to="/login">
+            <Button
+              variant="default"
+              size="lg"
+              class="!h-10 !px-6 !text-sm font-medium"
+            >
+              Get Started
+              <ArrowRight class="size-4" />
+            </Button>
           </router-link>
-          <a href="#features" class="home-btn-secondary"> Explore Features </a>
+          <a href="#how">
+            <Button
+              variant="secondary"
+              size="lg"
+              class="!h-10 !px-6 !text-sm font-medium"
+            >
+              How it works
+            </Button>
+          </a>
         </div>
       </div>
 
-      <!-- Hero Visual -->
-      <div class="home-hero__visual-wrap">
-        <div class="home-hero__glow" />
-        <div class="home-hero__mock-window">
-          <div class="home-hero__mock-toolbar">
-            <div class="home-hero__mock-dots">
-              <div class="home-hero__mock-dot home-hero__mock-dot--red" />
-              <div class="home-hero__mock-dot home-hero__mock-dot--yellow" />
-              <div class="home-hero__mock-dot home-hero__mock-dot--green" />
+      <!-- Hero Mockup -->
+      <div class="landing-hero__mockup-wrap">
+        <div class="landing-hero__mockup">
+          <div class="landing-hero__mockup-bar">
+            <div class="landing-hero__mockup-dots">
+              <div class="landing-hero__mockup-dot landing-hero__mockup-dot--red" />
+              <div class="landing-hero__mockup-dot landing-hero__mockup-dot--yellow" />
+              <div class="landing-hero__mockup-dot landing-hero__mockup-dot--green" />
             </div>
-            <div class="home-hero__mock-url">app.quoter.com/quotes/create</div>
+            <div class="landing-hero__mockup-url">app.quoter.com/quotes/create</div>
           </div>
-          <div class="home-hero__mock-content">
-            <div class="home-hero__mock-sidebar">
-              <div class="home-hero__mock-skeleton h-8 w-3/4" />
-              <div
-                class="h-32 w-full bg-white/5 rounded-xl border border-white/10"
-              />
-              <div class="home-hero__mock-skeleton h-8 w-1/2" />
-              <div
-                class="h-32 w-full bg-white/5 rounded-xl border border-white/10"
-              />
+          <div class="landing-hero__mockup-body">
+            <div class="landing-hero__mockup-sidebar">
+              <div class="landing-hero__mockup-skeleton h-8 w-3/4" />
+              <div class="h-32 w-full bg-white/[0.03] rounded-xl border border-white/[0.04]" />
+              <div class="landing-hero__mockup-skeleton h-8 w-1/2" />
+              <div class="h-32 w-full bg-white/[0.03] rounded-xl border border-white/[0.04]" />
             </div>
-            <div class="home-hero__mock-main">
-              <div class="flex justify-between mb-6">
-                <div class="h-6 w-32 bg-white/20 rounded-md" />
-                <div class="h-6 w-20 bg-primary/40 rounded-md" />
+            <div class="landing-hero__mockup-main">
+              <div class="flex justify-between mb-5">
+                <div class="h-5 w-32 bg-white/20 rounded-md" />
+                <div class="h-5 w-20 bg-primary/30 rounded-md" />
               </div>
               <div class="space-y-3">
-                <div class="h-4 w-full bg-white/10 rounded-md" />
-                <div class="h-4 w-full bg-white/10 rounded-md" />
-                <div class="h-4 w-2/3 bg-white/10 rounded-md" />
-                <div class="h-px w-full bg-white/10 my-4" />
+                <div class="h-4 w-full bg-white/[0.07] rounded-md" />
+                <div class="h-4 w-full bg-white/[0.07] rounded-md" />
+                <div class="h-4 w-2/3 bg-white/[0.07] rounded-md" />
+                <div class="h-px w-full bg-white/[0.04] my-4" />
                 <div class="flex justify-end">
                   <div class="h-8 w-24 bg-white rounded-full" />
                 </div>
@@ -81,92 +110,116 @@ import "./HomeView.css";
       </div>
     </section>
 
-    <!-- Showcase Gallery -->
-    <section class="home-gallery">
-      <div class="home-gallery__grid">
-        <div class="home-gallery__item gallery-item--lg">
-          <div class="home-gallery__mock-img"></div>
+    <!-- How It Works -->
+    <section id="how" class="landing-how">
+      <div class="landing-how__inner">
+        <div class="landing-how__header">
+          <h2 class="landing-how__title">
+            From blank page to delivered quote
+          </h2>
+          <p class="landing-how__subtitle">
+            Three steps to turn a client request into a polished, professional quote.
+          </p>
         </div>
-        <div class="home-gallery__item gallery-item--sm">
-          <div class="home-gallery__mock-img"></div>
-        </div>
-        <div class="home-gallery__item gallery-item--sm">
-          <div class="home-gallery__mock-img"></div>
-        </div>
-        <div class="home-gallery__item gallery-item--lg">
-          <div class="home-gallery__mock-img"></div>
+
+        <div class="landing-how__grid">
+          <!-- Step 1 -->
+          <div class="landing-how__card">
+            <div class="landing-how__step">1</div>
+            <h3 class="landing-how__card-title">Create</h3>
+            <p class="landing-how__card-text">
+              Draft quotes with AI-assisted generation. Add items, set prices,
+              and attach relevant files — all in one place.
+            </p>
+            <div class="landing-how__connector" />
+          </div>
+
+          <!-- Step 2 -->
+          <div class="landing-how__card">
+            <div class="landing-how__step">2</div>
+            <h3 class="landing-how__card-title">Collaborate</h3>
+            <p class="landing-how__card-text">
+              Share drafts with your team, review line items, and make
+              adjustments before anything goes out the door.
+            </p>
+            <div class="landing-how__connector" />
+          </div>
+
+          <!-- Step 3 -->
+          <div class="landing-how__card relative">
+            <div class="landing-how__step">3</div>
+            <h3 class="landing-how__card-title">Deliver</h3>
+            <p class="landing-how__card-text">
+              Send the final quote with all artifacts attached. Google Drive
+              keeps every file linked and versioned.
+            </p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Feature Grid -->
-    <section id="features" class="home-features">
-      <div class="home-features__container">
-        <div class="home-features__header">
-          <h2 class="home-features__title">Precision in every detail</h2>
-          <p class="home-features__subtitle">
+    <!-- Features -->
+    <section id="features" class="landing-features">
+      <div class="landing-features__inner">
+        <div class="landing-features__header">
+          <h2 class="landing-features__title">
+            Precision in every detail
+          </h2>
+          <p class="landing-features__subtitle">
             Everything you need to manage quote artifacts and calculations in
             one unified canvas.
           </p>
         </div>
 
-        <div class="home-features__grid">
-          <!-- AI Feature (First) -->
-          <div class="home-feature-card group">
-            <div class="home-feature-card__icon-wrap">
-              <i class="pi pi-sparkles text-xl" />
+        <div class="landing-features__grid">
+          <!-- Feature 1: AI Generation -->
+          <div class="landing-features__block">
+            <div class="landing-features__content">
+              <div class="landing-features__block-title">
+                AI-Powered Generation
+              </div>
+              <div class="landing-features__block-text">
+                Skip the blank canvas. Generate complex quote structures and
+                item lists in seconds with integrated AI. Describe what you
+                need, and Quoter builds the foundation.
+              </div>
             </div>
-            <h3 class="home-feature-card__title">AI-Powered Generation</h3>
-            <p class="home-feature-card__text">
-              Skip the blank canvas. Generate complex quote structures and item
-              lists in seconds with integrated AI.
-            </p>
-          </div>
-          <!-- Feature 2 -->
-          <div class="home-feature-card group">
-            <div class="home-feature-card__icon-wrap">
-              <i class="pi pi-cloud-upload text-xl" />
+            <div class="landing-features__visual">
+              <Sparkles class="size-10 text-primary/40" />
             </div>
-            <h3 class="home-feature-card__title">Cloud Centralized</h3>
-            <p class="home-feature-card__text">
-              All quote artifacts are linked directly to Google Drive, ensuring
-              a single source of truth.
-            </p>
           </div>
-          <!-- Feature 3 -->
-          <div class="home-feature-card group">
-            <div class="home-feature-card__icon-wrap">
-              <i class="pi pi-shield text-xl" />
-            </div>
-            <h3 class="home-feature-card__title">Secure Access</h3>
-            <p class="home-feature-card__text">
-              Enterprise-grade security with Google OAuth, keeping your
-              sensitive quote data protected.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- Pricing Section -->
-    <section class="home-pricing">
-      <div class="home-pricing__container">
-        <h2 class="home-pricing__title">Simple. Transparent.</h2>
-        <div class="home-pricing__card-wrap">
-          <div class="home-pricing__card">
-            <div class="home-pricing__info">
-              <span class="home-pricing__badge">Enterprise</span>
-              <h3 class="home-pricing__title">Internal Staff Plan</h3>
-              <p class="home-pricing__description">
-                Full access to all quote management tools, artifact
-                centralization, and team collaboration.
-              </p>
+          <!-- Feature 2: Cloud Centralized -->
+          <div class="landing-features__block">
+            <div class="landing-features__content md:order-2">
+              <div class="landing-features__block-title">
+                Cloud Centralized
+              </div>
+              <div class="landing-features__block-text">
+                All quote artifacts are linked directly to Google Drive, ensuring
+                a single source of truth. Invoices, specifications, calculations
+                — everything stays attached to the right quote.
+              </div>
             </div>
-            <div class="home-pricing__price-wrap">
-              <div class="home-pricing__price">Included</div>
-              <router-link to="/login" class="home-btn-primary inline-block">
-                Access System
-              </router-link>
+            <div class="landing-features__visual">
+              <CloudUpload class="size-10 text-primary/40" />
+            </div>
+          </div>
+
+          <!-- Feature 3: Secure Access -->
+          <div class="landing-features__block">
+            <div class="landing-features__content">
+              <div class="landing-features__block-title">
+                Secure Access
+              </div>
+              <div class="landing-features__block-text">
+                Enterprise-grade security with Google OAuth, keeping your
+                sensitive quote data protected. Role-based access ensures the
+                right people see the right information.
+              </div>
+            </div>
+            <div class="landing-features__visual">
+              <ShieldCheck class="size-10 text-primary/40" />
             </div>
           </div>
         </div>
@@ -174,41 +227,56 @@ import "./HomeView.css";
     </section>
 
     <!-- Footer CTA -->
-    <footer class="home-footer">
-      <div class="home-footer__container">
-        <div class="home-footer__logo">
-          <img
-            src="/QuoterLogo.webp"
-            alt="Quoter"
-            class="home-footer__logo-img"
-          />
-          <span class="home-footer__logo-text">Quoter</span>
+    <footer class="landing-footer">
+      <div class="landing-footer__inner">
+        <h2 class="landing-footer__title">
+          Ready to streamline your quotes?
+        </h2>
+        <p class="landing-footer__text">
+          Get started in minutes. No setup fees, no complex onboarding — just
+          a better way to manage quotes.
+        </p>
+        <div class="landing-footer__action">
+          <router-link to="/login">
+            <Button
+              variant="default"
+              size="lg"
+              class="!h-11 !px-8 !text-sm font-medium"
+            >
+              Get Started
+              <ArrowRight class="size-4" />
+            </Button>
+          </router-link>
         </div>
-        <div class="home-footer__socials">
-          <a
-            href="https://linkedin.com/in/danielroman-"
-            target="_blank"
-            class="home-footer__social-link"
-          >
-            <i class="pi pi-linkedin" />
-          </a>
-          <a
-            href="https://github.com/danielroman11"
-            target="_blank"
-            class="home-footer__social-link"
-          >
-            <i class="pi pi-github" />
-          </a>
-          <a
-            href="https://daker.dev"
-            target="_blank"
-            class="home-footer__social-link"
-          >
-            <i class="pi pi-globe" />
-          </a>
-        </div>
-        <div class="home-footer__copy">
-          &copy; 2026 Quoter. All rights reserved.
+
+        <div class="landing-footer__bar">
+          <div class="landing-footer__brand">
+            <img src="/QuoterLogo.webp" alt="Quoter" class="landing-footer__brand-img" />
+            <span class="landing-footer__brand-text">&copy; 2026 Quoter. All rights reserved.</span>
+          </div>
+          <div class="landing-footer__socials">
+            <a
+              href="https://linkedin.com/in/danielroman-"
+              target="_blank"
+              class="landing-footer__social-link"
+            >
+              <Linkedin class="size-4" />
+            </a>
+            <a
+              href="https://github.com/danielroman11"
+              target="_blank"
+              class="landing-footer__social-link"
+            >
+              <Github class="size-4" />
+            </a>
+            <a
+              href="https://daker.dev"
+              target="_blank"
+              class="landing-footer__social-link"
+            >
+              <Globe class="size-4" />
+            </a>
+          </div>
         </div>
       </div>
     </footer>

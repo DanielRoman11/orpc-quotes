@@ -5,9 +5,9 @@ import { orpc } from "@/lib/orpc";
 import { api } from "@/lib/http";
 import { getErrorMessage } from "@/utils/common";
 import {
-  QuotePrioritySchema,
-  QuoteStatusLabelSchema,
-  QuoteStatusSchema,
+  QuotePriorityEntity,
+  QuoteStatusLabelEntity,
+  QuoteStatusEntity,
   type QuoteListOutput,
 } from "@repo/contract";
 import { useQuoteAttachments } from "./useQuoteAttachments";
@@ -129,13 +129,13 @@ export function useQuotesList() {
     return "Quote detail";
   });
 
-  const statusOptions = QuoteStatusSchema.options.map((option, i) => {
+  const statusOptions = QuoteStatusEntity.options.map((option, i) => {
     return {
-      label: QuoteStatusLabelSchema.options[i] as string,
+      label: QuoteStatusLabelEntity.options[i] as string,
       value: option,
     };
   });
-  const priorityOptions = QuotePrioritySchema.options.map((option) => {
+  const priorityOptions = QuotePriorityEntity.options.map((option) => {
     return {
       label: option,
       value: option,

@@ -32,19 +32,22 @@ export const CompanyInputs = {
     permissionIds: z.array(z.number().int().min(1)).default([]),
   }),
   updateRole: z.object({
+    companyId:     z.coerce.number().int().min(1),
     id:            z.coerce.number().int().min(1),
     name:          z.string().min(1).optional(),
     description:   z.string().nullish().optional(),
     permissionIds: z.array(z.number().int().min(1)).optional(),
   }),
   findRole: z.object({
-    id: z.coerce.number().int().min(1),
+    companyId: z.coerce.number().int().min(1),
+    id:        z.coerce.number().int().min(1),
   }),
   listRoles: z.object({
     companyId: z.coerce.number().int().min(1),
   }),
   removeRole: z.object({
-    id: z.coerce.number().int().min(1),
+    companyId: z.coerce.number().int().min(1),
+    id:        z.coerce.number().int().min(1),
   }),
   addMember: z.object({
     companyId: z.coerce.number().int().min(1),

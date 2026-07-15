@@ -18,8 +18,9 @@ if (existsSync(base)) {
 
 mkdirSync(base, { recursive: true });
 
-writeFileSync(join(base, "inputs.ts"),
-`import { z } from "zod";
+writeFileSync(
+  join(base, "inputs.ts"),
+  `import { z } from "zod";
 
 export const ${domainCap}Inputs = {
   find:    z.object({ id: z.number() }),
@@ -28,10 +29,12 @@ export const ${domainCap}Inputs = {
   update:  z.object({ id: z.number() }),
   remove:  z.object({ id: z.number() }),
 } as const;
-`);
+`,
+);
 
-writeFileSync(join(base, "entities.ts"),
-`import { z } from "zod";
+writeFileSync(
+  join(base, "entities.ts"),
+  `import { z } from "zod";
 
 export const ${domainCap}Entity = z.object({
   id:        z.number(),
@@ -40,10 +43,12 @@ export const ${domainCap}Entity = z.object({
 });
 
 export type ${domainCap}Entity = z.infer<typeof ${domainCap}Entity>;
-`);
+`,
+);
 
-writeFileSync(join(base, "index.ts"),
-`import { z } from "zod";
+writeFileSync(
+  join(base, "index.ts"),
+  `import { z } from "zod";
 import { route, router }            from "../_lib/define.js";
 import { ${domainCap}Inputs }       from "./inputs.js";
 import { ${domainCap}Entity }       from "./entities.js";
@@ -55,7 +60,8 @@ export const ${domain}Router = router({
   update: route({ method: "PATCH",  path: "/${domain}/{id}", input: ${domainCap}Inputs.update,  output: ${domainCap}Entity,          tags: ["${domainCap}"] }),
   remove: route({ method: "DELETE", path: "/${domain}/{id}", input: ${domainCap}Inputs.remove,  output: z.void(),                    tags: ["${domainCap}"] }),
 });
-`);
+`,
+);
 
 // Auto-patch index.ts
 const indexPath = join("src", "index.ts");
@@ -63,17 +69,17 @@ let index = readFileSync(indexPath, "utf-8");
 
 index = index.replace(
   "// [imports]",
-  `import { ${domain}Router } from "./${domain}/index.js";\n// [imports]`
+  `import { ${domain}Router } from "./${domain}/index.js";\n// [imports]`,
 );
 
 index = index.replace(
   "// [routes]",
-  `  ${domain}: ${domain}Router,\n  // [routes]`
+  `  ${domain}: ${domain}Router,\n  // [routes]`,
 );
 
 index = index.replace(
   "// [exports]",
-  `export * from "./${domain}/inputs.js";\nexport * from "./${domain}/entities.js";\n// [exports]`
+  `export * from "./${domain}/inputs.js";\nexport * from "./${domain}/entities.js";\n// [exports]`,
 );
 
 writeFileSync(indexPath, index);

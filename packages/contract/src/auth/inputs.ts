@@ -1,23 +1,23 @@
 import { z } from "zod";
 
 export const AuthInputs = {
-  exchangeGoogleCode: z.object({
-    code:        z.string().min(1),
-    redirectUri: z.string().url().optional(),
+  exchangeGoogleCodeInput: z.object({
+    code: z.string().min(1),
+    redirectUri: z.url().optional(),
   }),
-  googleAuthUrl: z.object({
-    redirectUri: z.string().url().optional(),
-    state:       z.string().min(1).max(500).optional(),
-    prompt:      z.string().min(1).max(50).optional(),
+  googleAuthUrlInput: z.object({
+    redirectUri: z.url().optional(),
+    state: z.string().min(1).max(500).optional(),
+    prompt: z.string().min(1).max(50).optional(),
   }),
-  login: z.object({
-    email: z.string().email(),
+  loginInput: z.object({
+    email: z.email(),
   }),
-  resolveSession: z.object({
+  resolveSessionInput: z.object({
     accessToken: z.string().min(1),
   }),
 } as const;
 
 export type AuthInputs = {
-  [K in keyof typeof AuthInputs]: z.infer<(typeof AuthInputs)[K]>
+  [K in keyof typeof AuthInputs]: z.infer<(typeof AuthInputs)[K]>;
 };

@@ -20,15 +20,18 @@ All inputs grouped in a single const object. No individual named exports per sch
 import { z } from "zod";
 
 export const ClientInputs = {
-  find:    z.object({ id: z.number() }),
-  findAll: z.object({ page: z.number().default(1), search: z.string().optional() }),
-  create:  z.object({ companyName: z.string(), email: z.string().optional() }),
-  update:  z.object({ id: z.number(), companyName: z.string().optional() }),
-  remove:  z.object({ id: z.number() }),
+  find: z.object({ id: z.number() }),
+  findAll: z.object({
+    page: z.number().default(1),
+    search: z.string().optional(),
+  }),
+  create: z.object({ companyName: z.string(), email: z.string().optional() }),
+  update: z.object({ id: z.number(), companyName: z.string().optional() }),
+  remove: z.object({ id: z.number() }),
 } as const;
 
 export type ClientInputs = {
-  [K in keyof typeof ClientInputs]: z.infer<(typeof ClientInputs)[K]>
+  [K in keyof typeof ClientInputs]: z.infer<(typeof ClientInputs)[K]>;
 };
 ```
 
@@ -47,23 +50,23 @@ Each entity is a named const + an inferred type of the same name. Related sub-en
 import { z } from "zod";
 
 export const ClientContactEntity = z.object({
-  id:    z.number(),
-  name:  z.string(),
+  id: z.number(),
+  name: z.string(),
   email: z.string().nullable(),
   phone: z.string().nullable(),
 });
 
 export const ClientEntity = z.object({
-  id:          z.number(),
+  id: z.number(),
   companyName: z.string(),
-  email:       z.string().nullable(),
-  contacts:    z.array(ClientContactEntity),
-  createdAt:   z.string(),
-  updatedAt:   z.string(),
+  email: z.string().nullable(),
+  contacts: z.array(ClientContactEntity),
+  createdAt: z.string(),
+  updatedAt: z.string(),
 });
 
 export type ClientContactEntity = z.infer<typeof ClientContactEntity>;
-export type ClientEntity        = z.infer<typeof ClientEntity>;
+export type ClientEntity = z.infer<typeof ClientEntity>;
 ```
 
 ```ts
@@ -82,15 +85,45 @@ Only imports and route definitions. No schema logic, no type declarations. Route
 // ✅ correct
 import { z } from "zod";
 import { route, router } from "../_lib/define.js";
-import { ClientInputs }  from "./inputs.js";
-import { ClientEntity }  from "./entities.js";
+import { ClientInputs } from "./inputs.js";
+import { ClientEntity } from "./entities.js";
 
 export const clientRouter = router({
-  list:   route({ method: "GET",    path: "/client",      input: ClientInputs.findAll, output: z.array(ClientEntity), tags: ["Client"] }),
-  find:   route({ method: "GET",    path: "/client/{id}", input: ClientInputs.find,    output: ClientEntity,          tags: ["Client"] }),
-  create: route({ method: "POST",   path: "/client",      input: ClientInputs.create,  output: ClientEntity,          tags: ["Client"] }),
-  update: route({ method: "PATCH",  path: "/client/{id}", input: ClientInputs.update,  output: ClientEntity,          tags: ["Client"] }),
-  remove: route({ method: "DELETE", path: "/client/{id}", input: ClientInputs.remove,  output: z.void(),              tags: ["Client"] }),
+  list: route({
+    method: "GET",
+    path: "/client",
+    input: ClientInputs.findAll,
+    output: z.array(ClientEntity),
+    tags: ["Client"],
+  }),
+  find: route({
+    method: "GET",
+    path: "/client/{id}",
+    input: ClientInputs.find,
+    output: ClientEntity,
+    tags: ["Client"],
+  }),
+  create: route({
+    method: "POST",
+    path: "/client",
+    input: ClientInputs.create,
+    output: ClientEntity,
+    tags: ["Client"],
+  }),
+  update: route({
+    method: "PATCH",
+    path: "/client/{id}",
+    input: ClientInputs.update,
+    output: ClientEntity,
+    tags: ["Client"],
+  }),
+  remove: route({
+    method: "DELETE",
+    path: "/client/{id}",
+    input: ClientInputs.remove,
+    output: z.void(),
+    tags: ["Client"],
+  }),
 });
 ```
 
@@ -121,11 +154,16 @@ import { ClientInputs } from "./inputs";
 
 ```ts
 // ✅ correct
-import { contract, ClientInputs, ClientEntity, AppRouter } from "@repo/contract";
+import {
+  contract,
+  ClientInputs,
+  ClientEntity,
+  AppRouter,
+} from "@repo/contract";
 
 // ❌ wrong
 import { ClientInputs } from "@repo/contract/src/client/inputs";
-import { clientRouter }  from "@repo/contract/dist/client/index";
+import { clientRouter } from "@repo/contract/dist/client/index";
 ```
 
 ## Rule 7 — src/index.ts uses sentinel comments for scaffold auto-patching
@@ -145,15 +183,15 @@ export type AppRouter = typeof contract;
 
 ## Rule 8 — naming conventions
 
-| Thing            | Convention              | Example                |
-|------------------|-------------------------|------------------------|
-| Input object     | `{Domain}Inputs`        | `ClientInputs`         |
-| Entity schema    | `{Domain}Entity`        | `ClientEntity`         |
-| Sub-entity       | `{Domain}{Sub}Entity`   | `ClientContactEntity`  |
-| Router const     | `{domain}Router`        | `clientRouter`         |
-| Route keys       | camelCase verb or noun  | `list`, `find`, `create`, `updateRole` |
-| Tags             | `["{Domain}"]`          | `["Client"]`           |
-| Path params      | `{id}` style            | `/client/{id}`         |
+| Thing         | Convention             | Example                                |
+| ------------- | ---------------------- | -------------------------------------- |
+| Input object  | `{Domain}Inputs`       | `ClientInputs`                         |
+| Entity schema | `{Domain}Entity`       | `ClientEntity`                         |
+| Sub-entity    | `{Domain}{Sub}Entity`  | `ClientContactEntity`                  |
+| Router const  | `{domain}Router`       | `clientRouter`                         |
+| Route keys    | camelCase verb or noun | `list`, `find`, `create`, `updateRole` |
+| Tags          | `["{Domain}"]`         | `["Client"]`                           |
+| Path params   | `{id}` style           | `/client/{id}`                         |
 
 ## Rule 9 — non-CRUD routes
 
@@ -181,13 +219,13 @@ export const quoteRouter = router({
 import { z } from "zod";
 
 export const PaginationInput = z.object({
-  page:  z.number().int().min(1).default(1),
+  page: z.number().int().min(1).default(1),
   limit: z.number().int().min(1).max(100).default(20),
 });
 
 export const DateRangeInput = z.object({
   from: z.string().datetime().optional(),
-  to:   z.string().datetime().optional(),
+  to: z.string().datetime().optional(),
 });
 ```
 
@@ -196,6 +234,8 @@ export const DateRangeInput = z.object({
 import { PaginationInput, DateRangeInput } from "../_lib/common.js";
 
 export const QuoteInputs = {
-  findAll: PaginationInput.extend({ status: z.string().optional() }).merge(DateRangeInput),
+  findAll: PaginationInput.extend({ status: z.string().optional() }).merge(
+    DateRangeInput,
+  ),
 } as const;
 ```

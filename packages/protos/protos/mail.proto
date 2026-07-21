@@ -1,0 +1,35 @@
+syntax = "proto3";
+package mail;
+
+service MailService {
+  rpc SendEmail(SendEmailRequest) returns (SendEmailResponse);
+}
+
+message EmailRecipient {
+  string name = 1;
+  string email = 2;
+}
+
+message EmailAttachment {
+  string name = 1;
+  string content = 2;
+  string type = 3;
+}
+
+message SendEmailRequest {
+  repeated EmailRecipient to = 1;
+  optional string subject = 2;
+  optional string htmlContent = 3;
+  optional string textContent = 4;
+  optional int32 templateId = 5;
+  optional string params = 6;
+  repeated EmailRecipient cc = 7;
+  repeated EmailRecipient bcc = 8;
+  optional EmailRecipient replyTo = 9;
+  repeated EmailAttachment attachments = 10;
+}
+
+message SendEmailResponse {
+  bool success = 1;
+  optional string messageId = 2;
+}

@@ -16,6 +16,10 @@
     "scaffold": "tsx src/_lib/scaffold.ts",
     "check-types": "tsc --noEmit"
   },
+  "dependencies": {
+    "@repo/protos": "workspace:*",
+    "zod": "^4.0.0"
+  },
   "devDependencies": {
     "tsx": "^4.0.0"
   }

@@ -1,0 +1,3 @@
+### List all clients
+GET {{API_URL}}/client
+Authorization: Bearer {{TOKEN}}

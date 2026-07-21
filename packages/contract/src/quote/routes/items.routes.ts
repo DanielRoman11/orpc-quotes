@@ -1,9 +1,14 @@
 import z from "zod/v4";
 import { route } from "../../_lib/define.js";
 import { QuoteInputs } from "../inputs.js";
-import { QuoteItemEntity } from "../entities.js";
 
-const QuoteItemSummaryEntity = QuoteItemEntity.omit({ product: true });
+const QuoteItemSummaryEntity = z.object({
+  id: z.number(),
+  quantity: z.number(),
+  price: z.string().nullish(),
+  category: z.string(),
+  annotations: z.string().nullish(),
+});
 
 const UpdateItemPriceOutput = z.object({
   message: z.string(),

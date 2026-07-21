@@ -1,0 +1,69 @@
+### Create quote
+POST {{API_URL}}/quote
+Authorization: Bearer {{TOKEN}}
+Content-Type: application/json
+
+{
+  "clientId": 1,
+  "items": [
+{
+    "quantity": 10,
+    "category": "service",
+    "annotations": "Installation service",
+    "price": 150000,
+    "productDescription": "Industrial valve installation",
+    "productUnit": "unit"
+  },
+  {
+    "quantity": 5,
+    "category": "material",
+    "annotations": "PVC pipes 4in",
+    "price": 85000,
+    "productDescription": "PVC pipe 4 inch diameter",
+    "productUnit": "meter"
+  }
+  ],
+  "expireDate": "2026-08-18",
+  "deliveryDate": "2026-08-01",
+  "priority": "medium",
+  "currency": "COP",
+  "status": "draft",
+  "paymentType": "transfer",
+  "deliverySite": "Main office"
+}
+
+> {%
+  client.global.set("QUOTE_ID", response.body.id)
+%}
+
+### Find quote by ID
+GET {{API_URL}}/quote/{{QUOTE_ID}}
+Authorization: Bearer {{TOKEN}}
+
+### Find quote with relations
+GET {{API_URL}}/quote/{{QUOTE_ID}}?relations.client=true&relations.author=true&relations.attachments=true&relations.adjustments=true
+Authorization: Bearer {{TOKEN}}
+
+### List all quotes
+GET {{API_URL}}/quote?page=1&limit=10
+Authorization: Bearer {{TOKEN}}
+
+### Search quotes
+GET {{API_URL}}/quote?search=Acme&page=1&limit=10
+Authorization: Bearer {{TOKEN}}
+
+### Update quote
+PATCH {{API_URL}}/quote/{{QUOTE_ID}}
+Authorization: Bearer {{TOKEN}}
+Content-Type: application/json
+
+{
+  "annotations": "Updated: client requested changes to delivery terms",
+  "observations": "Client approved additional scope",
+  "priority": "high",
+  "status": "under_review"
+}
+
+### Remove quote
+DELETE {{API_URL}}/quote/{{QUOTE_ID}}
+Authorization: Bearer {{TOKEN}}

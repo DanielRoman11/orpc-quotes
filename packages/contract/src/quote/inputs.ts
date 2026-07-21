@@ -1,5 +1,4 @@
 import z from "zod/v4";
-import { ClientInputs } from "../client/inputs.js";
 import {
   CalculationTypeEntity,
   CurrencyEntity,
@@ -22,7 +21,7 @@ const createQuoteSchema = z.object({
   approvedBy: z.number().min(1).optional(),
   approvedAt: DateSchema.optional(),
   author: z.string().min(1).optional(),
-  client: ClientInputs.createInput,
+  client: z.number().positive(),
   items: z
     .array(
       z.object({
@@ -30,11 +29,9 @@ const createQuoteSchema = z.object({
         category: z.string().min(2).max(255).optional(),
         annotations: z.string().optional(),
         price: z.number().positive().optional().nullable(),
-        product: z.object({
-          id: z.number().positive().optional(),
-          description: z.string().min(5),
-          unit: z.string().min(1).max(20).nullable(),
-        }),
+        productId: z.number().positive().optional(),
+        productDescription: z.string().min(5),
+        productUnit: z.string().min(1).max(20).nullable(),
       }),
     )
     .min(1),

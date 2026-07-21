@@ -1,0 +1,18 @@
+syntax = "proto3";
+package common;
+
+message Empty {}
+
+message PaginationInput {
+  int32 page = 1;
+  int32 limit = 2;
+}
+
+message PaginationResult {
+  int32 total = 1;
+  int32 page = 2;
+  int32 limit = 3;
+  int32 totalPages = 4;
+  bool hasNext = 5;
+  bool hasPrev = 6;
+}

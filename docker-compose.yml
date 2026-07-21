@@ -1,5 +1,4 @@
 services:
-  # Base de datos
   quotesDb:
     image: postgres:15-alpine
     container_name: quotesDb

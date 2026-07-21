@@ -1,0 +1,45 @@
+syntax = "proto3";
+package user;
+
+import "common.proto";
+
+service UserService {
+  rpc FindOrCreate(FindOrCreateRequest) returns (UserResponse);
+  rpc FindById(FindByIdRequest) returns (UserResponse);
+  rpc FindAll(FindAllRequest) returns (UserListResponse);
+  rpc UpdateRole(UpdateRoleRequest) returns (UserResponse);
+}
+
+message FindOrCreateRequest {
+  string email = 1;
+  string name = 2;
+  optional string picture = 3;
+}
+
+message FindByIdRequest {
+  int32 id = 1;
+}
+
+message FindAllRequest {
+  optional string search = 1;
+  optional int32 page = 2;
+  optional int32 limit = 3;
+}
+
+message UpdateRoleRequest {
+  int32 userId = 1;
+  string role = 2;
+}
+
+message UserResponse {
+  int32 id = 1;
+  string email = 2;
+  string name = 3;
+  optional string picture = 4;
+  string role = 5;
+}
+
+message UserListResponse {
+  repeated UserResponse users = 1;
+  common.PaginationResult pagination = 2;
+}

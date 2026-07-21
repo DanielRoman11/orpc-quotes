@@ -1,0 +1,244 @@
+syntax = "proto3";
+package quote;
+
+import "common.proto";
+
+service QuoteService {
+  rpc FindById(FindQuoteRequest) returns (QuoteResponse);
+  rpc FindAll(FindAllQuotesRequest) returns (QuoteListResponse);
+  rpc Create(CreateQuoteRequest) returns (QuoteResponse);
+  rpc Update(UpdateQuoteRequest) returns (QuoteResponse);
+  rpc Delete(DeleteQuoteRequest) returns (common.Empty);
+  rpc UpdateItemPrice(UpdateItemPriceRequest) returns (UpdateItemPriceResponse);
+  rpc GetItemsWithoutPrice(GetItemsWithoutPriceRequest) returns (GetItemsWithoutPriceResponse);
+  rpc CreateAttachment(CreateAttachmentRequest) returns (AttachmentResponse);
+  rpc CreateManualAttachment(CreateManualAttachmentRequest) returns (AttachmentResponse);
+}
+
+enum CalculationType {
+  CALCULATION_TYPE_UNSPECIFIED = 0;
+  PERCENTAGE = 1;
+  FIXED = 2;
+}
+
+enum Currency {
+  CURRENCY_UNSPECIFIED = 0;
+  COP = 1;
+  USD = 2;
+  EUR = 3;
+}
+
+enum QuotePriority {
+  QUOTE_PRIORITY_UNSPECIFIED = 0;
+  LOW = 1;
+  MEDIUM = 2;
+  HIGH = 3;
+  URGENT = 4;
+  CRITICAL = 5;
+}
+
+enum QuoteStatus {
+  QUOTE_STATUS_UNSPECIFIED = 0;
+  DRAFT = 1;
+  UNDER_REVIEW = 2;
+  SENT = 3;
+  VIEWED = 4;
+  IN_NEGOTIATION = 5;
+  APPROVED = 6;
+  REJECTED = 7;
+  EXPIRED = 8;
+  CANCELLED = 9;
+}
+
+enum AttachmentType {
+  ATTACHMENT_TYPE_UNSPECIFIED = 0;
+  UPLOAD = 1;
+  LINK = 2;
+}
+
+message FindQuoteRequest {
+  string id = 1;
+  optional bool withClient = 2;
+  optional bool withAuthor = 3;
+  optional bool withAttachments = 4;
+  optional bool withAdjustments = 5;
+}
+
+message FindAllQuotesRequest {
+  optional string search = 1;
+  optional int32 page = 2;
+  optional int32 limit = 3;
+  optional bool distribute = 4;
+}
+
+message CreateQuoteRequest {
+  optional string expireDate = 1;
+  optional string deliveryDate = 2;
+  optional string annotations = 3;
+  optional string observations = 4;
+  optional string paymentType = 5;
+  optional string deliverySite = 6;
+  optional QuotePriority priority = 7;
+  optional Currency currency = 8;
+  optional QuoteStatus status = 9;
+  optional int32 approvedBy = 10;
+  optional string approvedAt = 11;
+  optional string author = 12;
+  optional int32 client = 13;
+  repeated CreateQuoteItem items = 14;
+  repeated CreateAdjustment adjustments = 15;
+}
+
+message UpdateQuoteRequest {
+  string id = 1;
+  optional string expireDate = 2;
+  optional string deliveryDate = 3;
+  optional string annotations = 4;
+  optional string observations = 5;
+  optional string paymentType = 6;
+  optional string deliverySite = 7;
+  optional QuotePriority priority = 8;
+  optional Currency currency = 9;
+  optional QuoteStatus status = 10;
+  optional int32 approvedBy = 11;
+  optional string approvedAt = 12;
+  optional int32 client = 13;
+  optional int32 companyId = 14;
+}
+
+message DeleteQuoteRequest {
+  string id = 1;
+}
+
+message UpdateItemPriceRequest {
+  string quoteId = 1;
+  int32 itemId = 2;
+  double price = 3;
+}
+
+message GetItemsWithoutPriceRequest {
+  string quoteId = 1;
+}
+
+message CreateAttachmentRequest {
+  string quoteId = 1;
+  string category = 2;
+  optional AttachmentMetadata metadata = 3;
+}
+
+message CreateManualAttachmentRequest {
+  string quoteId = 1;
+  string category = 2;
+  string link = 3;
+  optional AttachmentMetadata metadata = 4;
+}
+
+message AttachmentMetadata {
+  optional string fileId = 1;
+  optional string url = 2;
+  optional string name = 3;
+  optional string mimeType = 4;
+  optional int32 size = 5;
+  optional string createdAt = 6;
+  optional string updatedAt = 7;
+}
+
+message QuoteItem {
+  int32 id = 1;
+  int32 quantity = 2;
+  optional string price = 3;
+  string category = 4;
+  optional string annotations = 5;
+  int32 productId = 6;
+  string productDescription = 7;
+  optional string productUnit = 8;
+}
+
+message AttachmentResponse {
+  string id = 1;
+  AttachmentType type = 2;
+  string category = 3;
+  string name = 4;
+  string link = 5;
+  optional AttachmentMetadata metadata = 6;
+  string createdAt = 7;
+  string updatedAt = 8;
+  optional string quoteId = 9;
+  optional int32 userId = 10;
+}
+
+message AdjustmentResponse {
+  string id = 1;
+  string name = 2;
+  string type = 3;
+  CalculationType calculationType = 4;
+  double value = 5;
+  optional double amount = 6;
+  int32 order = 7;
+  optional string description = 8;
+  string createdAt = 9;
+  string updatedAt = 10;
+}
+
+message CreateQuoteItem {
+  optional int32 quantity = 1;
+  optional string category = 2;
+  optional string annotations = 3;
+  optional double price = 4;
+  optional int32 productId = 5;
+  string productDescription = 6;
+  optional string productUnit = 7;
+}
+
+message CreateAdjustment {
+  optional string id = 1;
+  string name = 2;
+  string type = 3;
+  CalculationType calculationType = 4;
+  double value = 5;
+  optional double amount = 6;
+  int32 order = 7;
+  optional string description = 8;
+}
+
+message QuoteResponse {
+  string id = 1;
+  int32 companyId = 2;
+  optional string expireDate = 3;
+  optional string deliveryDate = 4;
+  optional string annotations = 5;
+  optional string observations = 6;
+  optional string paymentType = 7;
+  optional string deliverySite = 8;
+  double totalPrice = 9;
+  QuotePriority priority = 10;
+  Currency currency = 11;
+  QuoteStatus status = 12;
+  optional string approvedAt = 13;
+  string createdAt = 14;
+  string updatedAt = 15;
+  optional int32 approvedBy = 16;
+  optional int32 client = 17;
+  optional int32 authorId = 18;
+  repeated QuoteItem items = 19;
+  repeated AttachmentResponse attachments = 20;
+  repeated AdjustmentResponse adjustments = 21;
+}
+
+message QuoteListResponse {
+  repeated QuoteResponse quotes = 1;
+  common.PaginationResult pagination = 2;
+}
+
+message UpdateItemPriceResponse {
+  string message = 1;
+  QuoteItem item = 2;
+  double totalPrice = 3;
+}
+
+message GetItemsWithoutPriceResponse {
+  string quoteId = 1;
+  repeated QuoteItem items = 2;
+  int32 count = 3;
+  int32 totalItems = 4;
+}

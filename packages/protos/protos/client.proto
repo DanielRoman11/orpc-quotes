@@ -1,0 +1,71 @@
+syntax = "proto3";
+package client;
+
+import "common.proto";
+
+service ClientService {
+  rpc Create(CreateClientRequest) returns (ClientResponse);
+  rpc FindAll(FindAllClientsRequest) returns (ClientListResponse);
+  rpc FindById(FindByIdRequest) returns (ClientResponse);
+  rpc Update(UpdateClientRequest) returns (ClientResponse);
+  rpc Delete(DeleteRequest) returns (common.Empty);
+  rpc Suggestions(SuggestionsRequest) returns (ClientListResponse);
+}
+
+message FindByIdRequest {
+  int32 id = 1;
+}
+
+message DeleteRequest {
+  int32 id = 1;
+}
+
+message CreateClientRequest {
+  string companyName = 1;
+  optional string email = 2;
+  optional string address = 3;
+  optional string city = 4;
+  optional string contact = 5;
+  optional string phoneNumber = 6;
+  optional string taxId = 7;
+  optional string personType = 8;
+}
+
+message UpdateClientRequest {
+  int32 id = 1;
+  optional string companyName = 2;
+  optional string email = 3;
+  optional string address = 4;
+  optional string city = 5;
+  optional string contact = 6;
+  optional string phoneNumber = 7;
+  optional string taxId = 8;
+  optional string personType = 9;
+}
+
+message FindAllClientsRequest {
+  optional string search = 1;
+  optional int32 page = 2;
+  optional int32 limit = 3;
+}
+
+message SuggestionsRequest {
+  string companyName = 1;
+}
+
+message ClientResponse {
+  int32 id = 1;
+  string companyName = 2;
+  optional string email = 3;
+  optional string address = 4;
+  optional string city = 5;
+  optional string contact = 6;
+  optional string phoneNumber = 7;
+  optional string taxId = 8;
+  optional string personType = 9;
+}
+
+message ClientListResponse {
+  repeated ClientResponse clients = 1;
+  common.PaginationResult pagination = 2;
+}

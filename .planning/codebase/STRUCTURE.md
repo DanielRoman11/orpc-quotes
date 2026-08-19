@@ -8,7 +8,7 @@
 orpc-quotes/
 ├── apps/                    # Deployable applications
 │   ├── api/                 # NestJS + Fastify backend
-│   └── webVue/              # Vue 3 + Vite frontend
+│   └── web-admin/              # Vue 3 + Vite frontend
 ├── packages/                # Shared workspace packages
 │   ├── contract/            # Shared oRPC contract and schemas
 │   ├── eslint-config/       # Shared ESLint presets
@@ -52,35 +52,35 @@ orpc-quotes/
 - Contains: Global mail module, service, and interface types.
 - Key files: `apps/api/src/mail/mail.module.ts`, `apps/api/src/mail/mail.service.ts`.
 
-**`apps/webVue/`:**
+**`apps/web-admin/`:**
 
 - Purpose: Frontend application package.
 - Contains: Vite config, TypeScript configs, static assets, built output, and all Vue source under `src/`.
-- Key files: `apps/webVue/package.json`, `apps/webVue/vite.config.ts`, `apps/webVue/tsconfig.app.json`, `apps/webVue/index.html`.
+- Key files: `apps/web-admin/package.json`, `apps/web-admin/vite.config.ts`, `apps/web-admin/tsconfig.app.json`, `apps/web-admin/index.html`.
 
-**`apps/webVue/src/`:**
+**`apps/web-admin/src/`:**
 
 - Purpose: Frontend runtime source.
 - Contains: `App.vue`, layouts, reusable components, router, stores, feature views, plugins, CSS, and transport helpers.
-- Key files: `apps/webVue/src/main.ts`, `apps/webVue/src/App.vue`, `apps/webVue/src/router/index.ts`.
+- Key files: `apps/web-admin/src/main.ts`, `apps/web-admin/src/App.vue`, `apps/web-admin/src/router/index.ts`.
 
-**`apps/webVue/src/views/`:**
+**`apps/web-admin/src/views/`:**
 
 - Purpose: Feature-oriented screens and feature-local UI logic.
 - Contains: `auth/`, `dashboard/`, `home/`, and `quotes/` view trees, with nested `components/` and `composables/`.
-- Key files: `apps/webVue/src/views/quotes/composables/useQuotes.ts`, `apps/webVue/src/views/dashboard/composables/useStats.ts`, `apps/webVue/src/views/auth/LoginView.vue`.
+- Key files: `apps/web-admin/src/views/quotes/composables/useQuotes.ts`, `apps/web-admin/src/views/dashboard/composables/useStats.ts`, `apps/web-admin/src/views/auth/LoginView.vue`.
 
-**`apps/webVue/src/lib/`:**
+**`apps/web-admin/src/lib/`:**
 
 - Purpose: Shared frontend transport and session helpers.
 - Contains: HTTP client setup, oRPC client setup, browser session persistence helpers.
-- Key files: `apps/webVue/src/lib/http.ts`, `apps/webVue/src/lib/orpc.ts`, `apps/webVue/src/lib/auth-session.ts`.
+- Key files: `apps/web-admin/src/lib/http.ts`, `apps/web-admin/src/lib/orpc.ts`, `apps/web-admin/src/lib/auth-session.ts`.
 
-**`apps/webVue/src/stores/`:**
+**`apps/web-admin/src/stores/`:**
 
 - Purpose: App-wide state containers and UI/session state.
 - Contains: `auth.ts` and `layout.ts`.
-- Key files: `apps/webVue/src/stores/auth.ts`, `apps/webVue/src/stores/layout.ts`.
+- Key files: `apps/web-admin/src/stores/auth.ts`, `apps/web-admin/src/stores/layout.ts`.
 
 **`packages/contract/`:**
 
@@ -112,8 +112,8 @@ orpc-quotes/
 
 - `apps/api/src/main.ts`: Backend process entry.
 - `apps/api/src/app.module.ts`: Backend composition root.
-- `apps/webVue/src/main.ts`: Frontend process entry.
-- `apps/webVue/src/App.vue`: Frontend shell entry.
+- `apps/web-admin/src/main.ts`: Frontend process entry.
+- `apps/web-admin/src/App.vue`: Frontend shell entry.
 - `packages/contract/src/index.ts`: Shared contract entry.
 
 **Configuration:**
@@ -122,9 +122,9 @@ orpc-quotes/
 - `turbo.json`: Root task graph.
 - `apps/api/package.json`: API scripts and Jest config.
 - `apps/api/tsconfig.json`: API compiler options and `@/*` alias.
-- `apps/webVue/package.json`: Web scripts and dependencies.
-- `apps/webVue/vite.config.ts`: Vite plugins and aliases.
-- `apps/webVue/tsconfig.app.json`: Web app TS include list and `@/*` alias.
+- `apps/web-admin/package.json`: Web scripts and dependencies.
+- `apps/web-admin/vite.config.ts`: Vite plugins and aliases.
+- `apps/web-admin/tsconfig.app.json`: Web app TS include list and `@/*` alias.
 
 **Core Logic:**
 
@@ -132,15 +132,15 @@ orpc-quotes/
 - `apps/api/src/auth/auth.service.ts`: Google OAuth and token/session behavior.
 - `apps/api/src/client/client.service.ts`: Client CRUD and suggestions.
 - `apps/api/src/order/order.service.ts`: Order CRUD linked to quotes.
-- `apps/webVue/src/views/quotes/composables/useQuotes.ts`: Quote page state, queries, mutations, and UI behavior.
-- `apps/webVue/src/views/dashboard/composables/useStats.ts`: Dashboard aggregation and chart shaping.
-- `apps/webVue/src/stores/auth.ts`: Session lifecycle and auth helpers.
+- `apps/web-admin/src/views/quotes/composables/useQuotes.ts`: Quote page state, queries, mutations, and UI behavior.
+- `apps/web-admin/src/views/dashboard/composables/useStats.ts`: Dashboard aggregation and chart shaping.
+- `apps/web-admin/src/stores/auth.ts`: Session lifecycle and auth helpers.
 
 **Testing:**
 
 - `apps/api/src/**/*.spec.ts`: Backend unit specs, for example `apps/api/src/quote/quote.service.spec.ts` and `apps/api/src/product/product.controller.spec.ts`.
 - `apps/api/test/`: Backend e2e test assets and Jest e2e config.
-- `apps/webVue/src/**/__tests__/`: Reserved by config but not currently populated.
+- `apps/web-admin/src/**/__tests__/`: Reserved by config but not currently populated.
 
 ## Naming Conventions
 
@@ -149,15 +149,15 @@ orpc-quotes/
 - Nest feature classes use suffix-based names: `*.module.ts`, `*.controller.ts`, `*.service.ts`, `*.entity.ts`, `*.dto.ts`, `*.spec.ts`; examples: `apps/api/src/quote/quote.module.ts`, `apps/api/src/client/client.service.ts`.
 - Contract route files are always `routes/contracts.ts`; example: `packages/contract/src/quote/routes/contracts.ts`.
 - Contract schema files are grouped as `schemas/index.ts`; example: `packages/contract/src/auth/schemas/index.ts`.
-- Vue single-file components use PascalCase names; examples: `apps/webVue/src/views/auth/LoginView.vue`, `apps/webVue/src/layouts/AppTopbar.vue`, `apps/webVue/src/components/common/Card.vue`.
-- Feature composables use `use*.ts`; examples: `apps/webVue/src/views/quotes/composables/useQuotes.ts`, `apps/webVue/src/views/dashboard/composables/useStats.ts`.
-- Plain CSS files mirror their component or view names; examples: `apps/webVue/src/views/auth/LoginView.css`, `apps/webVue/src/layouts/AppFooter.css`.
+- Vue single-file components use PascalCase names; examples: `apps/web-admin/src/views/auth/LoginView.vue`, `apps/web-admin/src/layouts/AppTopbar.vue`, `apps/web-admin/src/components/common/Card.vue`.
+- Feature composables use `use*.ts`; examples: `apps/web-admin/src/views/quotes/composables/useQuotes.ts`, `apps/web-admin/src/views/dashboard/composables/useStats.ts`.
+- Plain CSS files mirror their component or view names; examples: `apps/web-admin/src/views/auth/LoginView.css`, `apps/web-admin/src/layouts/AppFooter.css`.
 
 **Directories:**
 
 - Backend feature directories are lower-case singular nouns under `apps/api/src/`; examples: `apps/api/src/quote/`, `apps/api/src/product/`, `apps/api/src/user/`.
 - Backend subdirectories use role names like `dto/` and `entities/`; examples: `apps/api/src/product/dto/`, `apps/api/src/quote/entities/`.
-- Frontend route areas live under `apps/webVue/src/views/<feature>/`; examples: `apps/webVue/src/views/quotes/`, `apps/webVue/src/views/dashboard/`.
+- Frontend route areas live under `apps/web-admin/src/views/<feature>/`; examples: `apps/web-admin/src/views/quotes/`, `apps/web-admin/src/views/dashboard/`.
 - Frontend shared areas use purpose names such as `layouts/`, `components/`, `stores/`, `router/`, `lib/`, and `plugins/`.
 - Contract package directories mirror backend domains: `packages/contract/src/auth/`, `packages/contract/src/client/`, `packages/contract/src/quote/`, `packages/contract/src/user/`.
 
@@ -176,21 +176,21 @@ orpc-quotes/
 
 **New frontend route/page:**
 
-- Primary code: add a `.vue` view under `apps/webVue/src/views/<feature>/`.
-- Route registration: `apps/webVue/src/router/index.ts`.
+- Primary code: add a `.vue` view under `apps/web-admin/src/views/<feature>/`.
+- Route registration: `apps/web-admin/src/router/index.ts`.
 - Shell-aware pages: set `meta.shell` and `meta.public` in the route record if they should bypass or use the main layout.
 
 **New frontend feature component:**
 
-- Implementation: colocate in `apps/webVue/src/views/<feature>/components/` if feature-specific.
-- Shared UI: place reusable pieces in `apps/webVue/src/components/`.
+- Implementation: colocate in `apps/web-admin/src/views/<feature>/components/` if feature-specific.
+- Shared UI: place reusable pieces in `apps/web-admin/src/components/`.
 - Styling: add a sibling `.css` file matching the component name if following the current pattern.
 
 **New frontend composable or API helper:**
 
-- Feature-specific logic: `apps/webVue/src/views/<feature>/composables/`.
-- Cross-feature transport/session helper: `apps/webVue/src/lib/`.
-- Cross-feature state: `apps/webVue/src/stores/`.
+- Feature-specific logic: `apps/web-admin/src/views/<feature>/composables/`.
+- Cross-feature transport/session helper: `apps/web-admin/src/lib/`.
+- Cross-feature state: `apps/web-admin/src/stores/`.
 
 **New utility/helper on the backend:**
 
@@ -201,7 +201,7 @@ orpc-quotes/
 
 - Backend unit tests: place next to the source file as `*.spec.ts` in `apps/api/src/<feature>/`.
 - Backend e2e tests: place under `apps/api/test/`.
-- Frontend tests: if added, follow the exclusion/include intent around `apps/webVue/src/**/__tests__/` from `apps/webVue/tsconfig.app.json`.
+- Frontend tests: if added, follow the exclusion/include intent around `apps/web-admin/src/**/__tests__/` from `apps/web-admin/tsconfig.app.json`.
 
 ## Special Directories
 
@@ -217,13 +217,13 @@ orpc-quotes/
 - Generated: Yes.
 - Committed: Yes, currently present in the workspace.
 
-**`apps/webVue/dist/`:**
+**`apps/web-admin/dist/`:**
 
 - Purpose: Built frontend assets.
 - Generated: Yes.
 - Committed: Yes, currently present in the workspace.
 
-**`apps/webVue/public/`:**
+**`apps/web-admin/public/`:**
 
 - Purpose: Static files copied by Vite.
 - Generated: No.
@@ -235,7 +235,7 @@ orpc-quotes/
 - Generated: Yes.
 - Committed: Yes, currently present in the workspace.
 
-**`node_modules/`, `apps/api/node_modules/`, `apps/webVue/node_modules/`:**
+**`node_modules/`, `apps/api/node_modules/`, `apps/web-admin/node_modules/`:**
 
 - Purpose: Installed dependencies.
 - Generated: Yes.
@@ -249,7 +249,7 @@ orpc-quotes/
 
 **Environment files present:**
 
-- `.env` exists at `apps/api/.env` and `apps/webVue/.env`.
+- `.env` exists at `apps/api/.env` and `apps/web-admin/.env`.
 - Generated: No.
 - Committed: Present in the workspace; contents were not read.
 

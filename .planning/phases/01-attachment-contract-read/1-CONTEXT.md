@@ -95,7 +95,7 @@ Define the shared attachment/quote read surface for the new Attachment entity be
 ### Integration Points
 
 - `Quote` entity is defined in `apps/api/src/quote/entities/quote.entity.ts`; the new `Attachment` entity should live beside it and be injected in the quote module.
-- The frontend currently fetches quotes via `apps/webVue/src/views/quotes/composables/useQuotes.ts`; adapt it to pass `include=attachments` when needed.
+- The frontend currently fetches quotes via `apps/web-admin/src/views/quotes/composables/useQuotes.ts`; adapt it to pass `include=attachments` when needed.
 
 </code_context>
 

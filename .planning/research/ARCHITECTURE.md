@@ -29,7 +29,7 @@ apps/api/src/quote-attachment/
   quote-drive.service.ts
   entities/quote-attachment.entity.ts
 
-apps/webVue/src/views/quotes/
+apps/web-admin/src/views/quotes/
   composables/useQuoteAttachments.ts
   components/QuoteAttachmentPanel.vue
 ```

@@ -9,6 +9,45 @@ import { Empty, PaginationResult } from "./common.js";
 
 export const protobufPackage = "client";
 
+export enum PersonType {
+  unspecified = "unspecified",
+  individual = "individual",
+  company = "company",
+  UNRECOGNIZED = "UNRECOGNIZED",
+}
+
+export function personTypeFromJSON(object: any): PersonType {
+  switch (object) {
+    case 0:
+    case "unspecified":
+      return PersonType.unspecified;
+    case 1:
+    case "individual":
+      return PersonType.individual;
+    case 2:
+    case "company":
+      return PersonType.company;
+    case -1:
+    case "UNRECOGNIZED":
+    default:
+      return PersonType.UNRECOGNIZED;
+  }
+}
+
+export function personTypeToJSON(object: PersonType): string {
+  switch (object) {
+    case PersonType.unspecified:
+      return "unspecified";
+    case PersonType.individual:
+      return "individual";
+    case PersonType.company:
+      return "company";
+    case PersonType.UNRECOGNIZED:
+    default:
+      return "UNRECOGNIZED";
+  }
+}
+
 export interface FindByIdRequest {
   id: number;
 }
@@ -25,7 +64,7 @@ export interface CreateClientRequest {
   contact?: string | undefined;
   phoneNumber?: string | undefined;
   taxId?: string | undefined;
-  personType?: string | undefined;
+  personType?: PersonType | undefined;
 }
 
 export interface UpdateClientRequest {
@@ -37,7 +76,7 @@ export interface UpdateClientRequest {
   contact?: string | undefined;
   phoneNumber?: string | undefined;
   taxId?: string | undefined;
-  personType?: string | undefined;
+  personType?: PersonType | undefined;
 }
 
 export interface FindAllClientsRequest {
@@ -59,7 +98,7 @@ export interface ClientResponse {
   contact?: string | undefined;
   phoneNumber?: string | undefined;
   taxId?: string | undefined;
-  personType?: string | undefined;
+  personType?: PersonType | undefined;
 }
 
 export interface ClientListResponse {
@@ -144,7 +183,7 @@ export const CreateClientRequest: MessageFns<CreateClientRequest> = {
       contact: isSet(object.contact) ? globalThis.String(object.contact) : undefined,
       phoneNumber: isSet(object.phoneNumber) ? globalThis.String(object.phoneNumber) : undefined,
       taxId: isSet(object.taxId) ? globalThis.String(object.taxId) : undefined,
-      personType: isSet(object.personType) ? globalThis.String(object.personType) : undefined,
+      personType: isSet(object.personType) ? personTypeFromJSON(object.personType) : undefined,
     };
   },
 
@@ -172,7 +211,7 @@ export const CreateClientRequest: MessageFns<CreateClientRequest> = {
       obj.taxId = message.taxId;
     }
     if (message.personType !== undefined) {
-      obj.personType = message.personType;
+      obj.personType = personTypeToJSON(message.personType);
     }
     return obj;
   },
@@ -219,7 +258,7 @@ export const UpdateClientRequest: MessageFns<UpdateClientRequest> = {
       contact: isSet(object.contact) ? globalThis.String(object.contact) : undefined,
       phoneNumber: isSet(object.phoneNumber) ? globalThis.String(object.phoneNumber) : undefined,
       taxId: isSet(object.taxId) ? globalThis.String(object.taxId) : undefined,
-      personType: isSet(object.personType) ? globalThis.String(object.personType) : undefined,
+      personType: isSet(object.personType) ? personTypeFromJSON(object.personType) : undefined,
     };
   },
 
@@ -250,7 +289,7 @@ export const UpdateClientRequest: MessageFns<UpdateClientRequest> = {
       obj.taxId = message.taxId;
     }
     if (message.personType !== undefined) {
-      obj.personType = message.personType;
+      obj.personType = personTypeToJSON(message.personType);
     }
     return obj;
   },
@@ -364,7 +403,7 @@ export const ClientResponse: MessageFns<ClientResponse> = {
       contact: isSet(object.contact) ? globalThis.String(object.contact) : undefined,
       phoneNumber: isSet(object.phoneNumber) ? globalThis.String(object.phoneNumber) : undefined,
       taxId: isSet(object.taxId) ? globalThis.String(object.taxId) : undefined,
-      personType: isSet(object.personType) ? globalThis.String(object.personType) : undefined,
+      personType: isSet(object.personType) ? personTypeFromJSON(object.personType) : undefined,
     };
   },
 
@@ -395,7 +434,7 @@ export const ClientResponse: MessageFns<ClientResponse> = {
       obj.taxId = message.taxId;
     }
     if (message.personType !== undefined) {
-      obj.personType = message.personType;
+      obj.personType = personTypeToJSON(message.personType);
     }
     return obj;
   },

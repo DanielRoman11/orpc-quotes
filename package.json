@@ -3,7 +3,7 @@
   "devDependencies": {
     "prettier": "^3.7.4",
     "turbo": "^2.9.4",
-    "typescript": "7.0.2"
+    "typescript": "^6.0.0"
   },
   "engines": {
     "node": ">=18"
@@ -23,6 +23,7 @@
     "packages/*"
   ],
   "dependencies": {
+    "@js-temporal/polyfill": "^0.5.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-vue-next": "^1.0.0",

@@ -1,9 +1,10 @@
 ### Login - Get API Token
-POST {{API_URL}}/request/auth/login
+POST {{API_URL}}/auth/login
 Content-Type: application/json
 
 {"email": "daniel.mora@hidroconsulting.com.co"}
 
 > {%
-  client.global.set("TOKEN", response.body.accessToken)
+  $kulala.client.global.headers.set("Authorization", `Bearer ${response.body.accessToken}`)
+  $kulala.client.global.headers.set("Content-Type", "application/json")
 %}

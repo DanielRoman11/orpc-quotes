@@ -10,10 +10,10 @@ import { Empty, PaginationResult } from "./common.js";
 export const protobufPackage = "quote";
 
 export enum CalculationType {
-  CALCULATION_TYPE_UNSPECIFIED = 0,
-  PERCENTAGE = 1,
-  FIXED = 2,
-  UNRECOGNIZED = -1,
+  CALCULATION_TYPE_UNSPECIFIED = "CALCULATION_TYPE_UNSPECIFIED",
+  PERCENTAGE = "PERCENTAGE",
+  FIXED = "FIXED",
+  UNRECOGNIZED = "UNRECOGNIZED",
 }
 
 export function calculationTypeFromJSON(object: any): CalculationType {
@@ -49,11 +49,11 @@ export function calculationTypeToJSON(object: CalculationType): string {
 }
 
 export enum Currency {
-  CURRENCY_UNSPECIFIED = 0,
-  COP = 1,
-  USD = 2,
-  EUR = 3,
-  UNRECOGNIZED = -1,
+  CURRENCY_UNSPECIFIED = "CURRENCY_UNSPECIFIED",
+  COP = "COP",
+  USD = "USD",
+  EUR = "EUR",
+  UNRECOGNIZED = "UNRECOGNIZED",
 }
 
 export function currencyFromJSON(object: any): Currency {
@@ -94,13 +94,13 @@ export function currencyToJSON(object: Currency): string {
 }
 
 export enum QuotePriority {
-  QUOTE_PRIORITY_UNSPECIFIED = 0,
-  LOW = 1,
-  MEDIUM = 2,
-  HIGH = 3,
-  URGENT = 4,
-  CRITICAL = 5,
-  UNRECOGNIZED = -1,
+  QUOTE_PRIORITY_UNSPECIFIED = "QUOTE_PRIORITY_UNSPECIFIED",
+  LOW = "LOW",
+  MEDIUM = "MEDIUM",
+  HIGH = "HIGH",
+  URGENT = "URGENT",
+  CRITICAL = "CRITICAL",
+  UNRECOGNIZED = "UNRECOGNIZED",
 }
 
 export function quotePriorityFromJSON(object: any): QuotePriority {
@@ -151,17 +151,17 @@ export function quotePriorityToJSON(object: QuotePriority): string {
 }
 
 export enum QuoteStatus {
-  QUOTE_STATUS_UNSPECIFIED = 0,
-  DRAFT = 1,
-  UNDER_REVIEW = 2,
-  SENT = 3,
-  VIEWED = 4,
-  IN_NEGOTIATION = 5,
-  APPROVED = 6,
-  REJECTED = 7,
-  EXPIRED = 8,
-  CANCELLED = 9,
-  UNRECOGNIZED = -1,
+  QUOTE_STATUS_UNSPECIFIED = "QUOTE_STATUS_UNSPECIFIED",
+  DRAFT = "DRAFT",
+  UNDER_REVIEW = "UNDER_REVIEW",
+  SENT = "SENT",
+  VIEWED = "VIEWED",
+  IN_NEGOTIATION = "IN_NEGOTIATION",
+  APPROVED = "APPROVED",
+  REJECTED = "REJECTED",
+  EXPIRED = "EXPIRED",
+  CANCELLED = "CANCELLED",
+  UNRECOGNIZED = "UNRECOGNIZED",
 }
 
 export function quoteStatusFromJSON(object: any): QuoteStatus {
@@ -232,10 +232,10 @@ export function quoteStatusToJSON(object: QuoteStatus): string {
 }
 
 export enum AttachmentType {
-  ATTACHMENT_TYPE_UNSPECIFIED = 0,
-  UPLOAD = 1,
-  LINK = 2,
-  UNRECOGNIZED = -1,
+  ATTACHMENT_TYPE_UNSPECIFIED = "ATTACHMENT_TYPE_UNSPECIFIED",
+  upload = "upload",
+  link = "link",
+  UNRECOGNIZED = "UNRECOGNIZED",
 }
 
 export function attachmentTypeFromJSON(object: any): AttachmentType {
@@ -244,11 +244,11 @@ export function attachmentTypeFromJSON(object: any): AttachmentType {
     case "ATTACHMENT_TYPE_UNSPECIFIED":
       return AttachmentType.ATTACHMENT_TYPE_UNSPECIFIED;
     case 1:
-    case "UPLOAD":
-      return AttachmentType.UPLOAD;
+    case "upload":
+      return AttachmentType.upload;
     case 2:
-    case "LINK":
-      return AttachmentType.LINK;
+    case "link":
+      return AttachmentType.link;
     case -1:
     case "UNRECOGNIZED":
     default:
@@ -260,11 +260,50 @@ export function attachmentTypeToJSON(object: AttachmentType): string {
   switch (object) {
     case AttachmentType.ATTACHMENT_TYPE_UNSPECIFIED:
       return "ATTACHMENT_TYPE_UNSPECIFIED";
-    case AttachmentType.UPLOAD:
-      return "UPLOAD";
-    case AttachmentType.LINK:
-      return "LINK";
+    case AttachmentType.upload:
+      return "upload";
+    case AttachmentType.link:
+      return "link";
     case AttachmentType.UNRECOGNIZED:
+    default:
+      return "UNRECOGNIZED";
+  }
+}
+
+export enum AdjustmentType {
+  ADJUSTMENT_TYPE_UNSPECIFIED = "ADJUSTMENT_TYPE_UNSPECIFIED",
+  DISCOUNT = "DISCOUNT",
+  SURCHARGE = "SURCHARGE",
+  UNRECOGNIZED = "UNRECOGNIZED",
+}
+
+export function adjustmentTypeFromJSON(object: any): AdjustmentType {
+  switch (object) {
+    case 0:
+    case "ADJUSTMENT_TYPE_UNSPECIFIED":
+      return AdjustmentType.ADJUSTMENT_TYPE_UNSPECIFIED;
+    case 1:
+    case "DISCOUNT":
+      return AdjustmentType.DISCOUNT;
+    case 2:
+    case "SURCHARGE":
+      return AdjustmentType.SURCHARGE;
+    case -1:
+    case "UNRECOGNIZED":
+    default:
+      return AdjustmentType.UNRECOGNIZED;
+  }
+}
+
+export function adjustmentTypeToJSON(object: AdjustmentType): string {
+  switch (object) {
+    case AdjustmentType.ADJUSTMENT_TYPE_UNSPECIFIED:
+      return "ADJUSTMENT_TYPE_UNSPECIFIED";
+    case AdjustmentType.DISCOUNT:
+      return "DISCOUNT";
+    case AdjustmentType.SURCHARGE:
+      return "SURCHARGE";
+    case AdjustmentType.UNRECOGNIZED:
     default:
       return "UNRECOGNIZED";
   }
@@ -297,8 +336,9 @@ export interface CreateQuoteRequest {
   status?: QuoteStatus | undefined;
   approvedBy?: number | undefined;
   approvedAt?: string | undefined;
-  author?: string | undefined;
+  author?: number | undefined;
   client?: number | undefined;
+  companyId?: number | undefined;
   items: CreateQuoteItem[];
   adjustments: CreateAdjustment[];
 }
@@ -338,6 +378,7 @@ export interface CreateAttachmentRequest {
   quoteId: string;
   category: string;
   metadata?: AttachmentMetadata | undefined;
+  userId?: number | undefined;
 }
 
 export interface CreateManualAttachmentRequest {
@@ -345,6 +386,7 @@ export interface CreateManualAttachmentRequest {
   category: string;
   link: string;
   metadata?: AttachmentMetadata | undefined;
+  userId?: number | undefined;
 }
 
 export interface AttachmentMetadata {
@@ -384,7 +426,7 @@ export interface AttachmentResponse {
 export interface AdjustmentResponse {
   id: string;
   name: string;
-  type: string;
+  type: AdjustmentType;
   calculationType: CalculationType;
   value: number;
   amount?: number | undefined;
@@ -399,7 +441,7 @@ export interface CreateQuoteItem {
   category?: string | undefined;
   annotations?: string | undefined;
   price?: number | undefined;
-  productId?: number | undefined;
+  productId: number;
   productDescription: string;
   productUnit?: string | undefined;
 }
@@ -407,7 +449,7 @@ export interface CreateQuoteItem {
 export interface CreateAdjustment {
   id?: string | undefined;
   name: string;
-  type: string;
+  type: AdjustmentType;
   calculationType: CalculationType;
   value: number;
   amount?: number | undefined;
@@ -571,6 +613,7 @@ function createBaseCreateQuoteRequest(): CreateQuoteRequest {
     approvedAt: undefined,
     author: undefined,
     client: undefined,
+    companyId: undefined,
     items: [],
     adjustments: [],
   };
@@ -590,8 +633,9 @@ export const CreateQuoteRequest: MessageFns<CreateQuoteRequest> = {
       status: isSet(object.status) ? quoteStatusFromJSON(object.status) : undefined,
       approvedBy: isSet(object.approvedBy) ? globalThis.Number(object.approvedBy) : undefined,
       approvedAt: isSet(object.approvedAt) ? globalThis.String(object.approvedAt) : undefined,
-      author: isSet(object.author) ? globalThis.String(object.author) : undefined,
+      author: isSet(object.author) ? globalThis.Number(object.author) : undefined,
       client: isSet(object.client) ? globalThis.Number(object.client) : undefined,
+      companyId: isSet(object.companyId) ? globalThis.Number(object.companyId) : undefined,
       items: globalThis.Array.isArray(object?.items) ? object.items.map((e: any) => CreateQuoteItem.fromJSON(e)) : [],
       adjustments: globalThis.Array.isArray(object?.adjustments)
         ? object.adjustments.map((e: any) => CreateAdjustment.fromJSON(e))
@@ -635,10 +679,13 @@ export const CreateQuoteRequest: MessageFns<CreateQuoteRequest> = {
       obj.approvedAt = message.approvedAt;
     }
     if (message.author !== undefined) {
-      obj.author = message.author;
+      obj.author = Math.round(message.author);
     }
     if (message.client !== undefined) {
       obj.client = Math.round(message.client);
+    }
+    if (message.companyId !== undefined) {
+      obj.companyId = Math.round(message.companyId);
     }
     if (message.items?.length) {
       obj.items = message.items.map((e) => CreateQuoteItem.toJSON(e));
@@ -667,6 +714,7 @@ export const CreateQuoteRequest: MessageFns<CreateQuoteRequest> = {
     message.approvedAt = object.approvedAt ?? undefined;
     message.author = object.author ?? undefined;
     message.client = object.client ?? undefined;
+    message.companyId = object.companyId ?? undefined;
     message.items = object.items?.map((e) => CreateQuoteItem.fromPartial(e)) || [];
     message.adjustments = object.adjustments?.map((e) => CreateAdjustment.fromPartial(e)) || [];
     return message;
@@ -876,7 +924,7 @@ export const GetItemsWithoutPriceRequest: MessageFns<GetItemsWithoutPriceRequest
 };
 
 function createBaseCreateAttachmentRequest(): CreateAttachmentRequest {
-  return { quoteId: "", category: "", metadata: undefined };
+  return { quoteId: "", category: "", metadata: undefined, userId: undefined };
 }
 
 export const CreateAttachmentRequest: MessageFns<CreateAttachmentRequest> = {
@@ -885,6 +933,7 @@ export const CreateAttachmentRequest: MessageFns<CreateAttachmentRequest> = {
       quoteId: isSet(object.quoteId) ? globalThis.String(object.quoteId) : "",
       category: isSet(object.category) ? globalThis.String(object.category) : "",
       metadata: isSet(object.metadata) ? AttachmentMetadata.fromJSON(object.metadata) : undefined,
+      userId: isSet(object.userId) ? globalThis.Number(object.userId) : undefined,
     };
   },
 
@@ -899,6 +948,9 @@ export const CreateAttachmentRequest: MessageFns<CreateAttachmentRequest> = {
     if (message.metadata !== undefined) {
       obj.metadata = AttachmentMetadata.toJSON(message.metadata);
     }
+    if (message.userId !== undefined) {
+      obj.userId = Math.round(message.userId);
+    }
     return obj;
   },
 
@@ -912,12 +964,13 @@ export const CreateAttachmentRequest: MessageFns<CreateAttachmentRequest> = {
     message.metadata = (object.metadata !== undefined && object.metadata !== null)
       ? AttachmentMetadata.fromPartial(object.metadata)
       : undefined;
+    message.userId = object.userId ?? undefined;
     return message;
   },
 };
 
 function createBaseCreateManualAttachmentRequest(): CreateManualAttachmentRequest {
-  return { quoteId: "", category: "", link: "", metadata: undefined };
+  return { quoteId: "", category: "", link: "", metadata: undefined, userId: undefined };
 }
 
 export const CreateManualAttachmentRequest: MessageFns<CreateManualAttachmentRequest> = {
@@ -927,6 +980,7 @@ export const CreateManualAttachmentRequest: MessageFns<CreateManualAttachmentReq
       category: isSet(object.category) ? globalThis.String(object.category) : "",
       link: isSet(object.link) ? globalThis.String(object.link) : "",
       metadata: isSet(object.metadata) ? AttachmentMetadata.fromJSON(object.metadata) : undefined,
+      userId: isSet(object.userId) ? globalThis.Number(object.userId) : undefined,
     };
   },
 
@@ -944,6 +998,9 @@ export const CreateManualAttachmentRequest: MessageFns<CreateManualAttachmentReq
     if (message.metadata !== undefined) {
       obj.metadata = AttachmentMetadata.toJSON(message.metadata);
     }
+    if (message.userId !== undefined) {
+      obj.userId = Math.round(message.userId);
+    }
     return obj;
   },
 
@@ -960,6 +1017,7 @@ export const CreateManualAttachmentRequest: MessageFns<CreateManualAttachmentReq
     message.metadata = (object.metadata !== undefined && object.metadata !== null)
       ? AttachmentMetadata.fromPartial(object.metadata)
       : undefined;
+    message.userId = object.userId ?? undefined;
     return message;
   },
 };
@@ -1107,7 +1165,7 @@ export const QuoteItem: MessageFns<QuoteItem> = {
 function createBaseAttachmentResponse(): AttachmentResponse {
   return {
     id: "",
-    type: 0,
+    type: AttachmentType.ATTACHMENT_TYPE_UNSPECIFIED,
     category: "",
     name: "",
     link: "",
@@ -1123,7 +1181,7 @@ export const AttachmentResponse: MessageFns<AttachmentResponse> = {
   fromJSON(object: any): AttachmentResponse {
     return {
       id: isSet(object.id) ? globalThis.String(object.id) : "",
-      type: isSet(object.type) ? attachmentTypeFromJSON(object.type) : 0,
+      type: isSet(object.type) ? attachmentTypeFromJSON(object.type) : AttachmentType.ATTACHMENT_TYPE_UNSPECIFIED,
       category: isSet(object.category) ? globalThis.String(object.category) : "",
       name: isSet(object.name) ? globalThis.String(object.name) : "",
       link: isSet(object.link) ? globalThis.String(object.link) : "",
@@ -1140,7 +1198,7 @@ export const AttachmentResponse: MessageFns<AttachmentResponse> = {
     if (message.id !== "") {
       obj.id = message.id;
     }
-    if (message.type !== 0) {
+    if (message.type !== AttachmentType.ATTACHMENT_TYPE_UNSPECIFIED) {
       obj.type = attachmentTypeToJSON(message.type);
     }
     if (message.category !== "") {
@@ -1176,7 +1234,7 @@ export const AttachmentResponse: MessageFns<AttachmentResponse> = {
   fromPartial<I extends Exact<DeepPartial<AttachmentResponse>, I>>(object: I): AttachmentResponse {
     const message = createBaseAttachmentResponse();
     message.id = object.id ?? "";
-    message.type = object.type ?? 0;
+    message.type = object.type ?? AttachmentType.ATTACHMENT_TYPE_UNSPECIFIED;
     message.category = object.category ?? "";
     message.name = object.name ?? "";
     message.link = object.link ?? "";
@@ -1195,8 +1253,8 @@ function createBaseAdjustmentResponse(): AdjustmentResponse {
   return {
     id: "",
     name: "",
-    type: "",
-    calculationType: 0,
+    type: AdjustmentType.ADJUSTMENT_TYPE_UNSPECIFIED,
+    calculationType: CalculationType.CALCULATION_TYPE_UNSPECIFIED,
     value: 0,
     amount: undefined,
     order: 0,
@@ -1211,8 +1269,10 @@ export const AdjustmentResponse: MessageFns<AdjustmentResponse> = {
     return {
       id: isSet(object.id) ? globalThis.String(object.id) : "",
       name: isSet(object.name) ? globalThis.String(object.name) : "",
-      type: isSet(object.type) ? globalThis.String(object.type) : "",
-      calculationType: isSet(object.calculationType) ? calculationTypeFromJSON(object.calculationType) : 0,
+      type: isSet(object.type) ? adjustmentTypeFromJSON(object.type) : AdjustmentType.ADJUSTMENT_TYPE_UNSPECIFIED,
+      calculationType: isSet(object.calculationType)
+        ? calculationTypeFromJSON(object.calculationType)
+        : CalculationType.CALCULATION_TYPE_UNSPECIFIED,
       value: isSet(object.value) ? globalThis.Number(object.value) : 0,
       amount: isSet(object.amount) ? globalThis.Number(object.amount) : undefined,
       order: isSet(object.order) ? globalThis.Number(object.order) : 0,
@@ -1230,10 +1290,10 @@ export const AdjustmentResponse: MessageFns<AdjustmentResponse> = {
     if (message.name !== "") {
       obj.name = message.name;
     }
-    if (message.type !== "") {
-      obj.type = message.type;
+    if (message.type !== AdjustmentType.ADJUSTMENT_TYPE_UNSPECIFIED) {
+      obj.type = adjustmentTypeToJSON(message.type);
     }
-    if (message.calculationType !== 0) {
+    if (message.calculationType !== CalculationType.CALCULATION_TYPE_UNSPECIFIED) {
       obj.calculationType = calculationTypeToJSON(message.calculationType);
     }
     if (message.value !== 0) {
@@ -1264,8 +1324,8 @@ export const AdjustmentResponse: MessageFns<AdjustmentResponse> = {
     const message = createBaseAdjustmentResponse();
     message.id = object.id ?? "";
     message.name = object.name ?? "";
-    message.type = object.type ?? "";
-    message.calculationType = object.calculationType ?? 0;
+    message.type = object.type ?? AdjustmentType.ADJUSTMENT_TYPE_UNSPECIFIED;
+    message.calculationType = object.calculationType ?? CalculationType.CALCULATION_TYPE_UNSPECIFIED;
     message.value = object.value ?? 0;
     message.amount = object.amount ?? undefined;
     message.order = object.order ?? 0;
@@ -1282,7 +1342,7 @@ function createBaseCreateQuoteItem(): CreateQuoteItem {
     category: undefined,
     annotations: undefined,
     price: undefined,
-    productId: undefined,
+    productId: 0,
     productDescription: "",
     productUnit: undefined,
   };
@@ -1295,7 +1355,7 @@ export const CreateQuoteItem: MessageFns<CreateQuoteItem> = {
       category: isSet(object.category) ? globalThis.String(object.category) : undefined,
       annotations: isSet(object.annotations) ? globalThis.String(object.annotations) : undefined,
       price: isSet(object.price) ? globalThis.Number(object.price) : undefined,
-      productId: isSet(object.productId) ? globalThis.Number(object.productId) : undefined,
+      productId: isSet(object.productId) ? globalThis.Number(object.productId) : 0,
       productDescription: isSet(object.productDescription) ? globalThis.String(object.productDescription) : "",
       productUnit: isSet(object.productUnit) ? globalThis.String(object.productUnit) : undefined,
     };
@@ -1315,7 +1375,7 @@ export const CreateQuoteItem: MessageFns<CreateQuoteItem> = {
     if (message.price !== undefined) {
       obj.price = message.price;
     }
-    if (message.productId !== undefined) {
+    if (message.productId !== 0) {
       obj.productId = Math.round(message.productId);
     }
     if (message.productDescription !== "") {
@@ -1336,7 +1396,7 @@ export const CreateQuoteItem: MessageFns<CreateQuoteItem> = {
     message.category = object.category ?? undefined;
     message.annotations = object.annotations ?? undefined;
     message.price = object.price ?? undefined;
-    message.productId = object.productId ?? undefined;
+    message.productId = object.productId ?? 0;
     message.productDescription = object.productDescription ?? "";
     message.productUnit = object.productUnit ?? undefined;
     return message;
@@ -1347,8 +1407,8 @@ function createBaseCreateAdjustment(): CreateAdjustment {
   return {
     id: undefined,
     name: "",
-    type: "",
-    calculationType: 0,
+    type: AdjustmentType.ADJUSTMENT_TYPE_UNSPECIFIED,
+    calculationType: CalculationType.CALCULATION_TYPE_UNSPECIFIED,
     value: 0,
     amount: undefined,
     order: 0,
@@ -1361,8 +1421,10 @@ export const CreateAdjustment: MessageFns<CreateAdjustment> = {
     return {
       id: isSet(object.id) ? globalThis.String(object.id) : undefined,
       name: isSet(object.name) ? globalThis.String(object.name) : "",
-      type: isSet(object.type) ? globalThis.String(object.type) : "",
-      calculationType: isSet(object.calculationType) ? calculationTypeFromJSON(object.calculationType) : 0,
+      type: isSet(object.type) ? adjustmentTypeFromJSON(object.type) : AdjustmentType.ADJUSTMENT_TYPE_UNSPECIFIED,
+      calculationType: isSet(object.calculationType)
+        ? calculationTypeFromJSON(object.calculationType)
+        : CalculationType.CALCULATION_TYPE_UNSPECIFIED,
       value: isSet(object.value) ? globalThis.Number(object.value) : 0,
       amount: isSet(object.amount) ? globalThis.Number(object.amount) : undefined,
       order: isSet(object.order) ? globalThis.Number(object.order) : 0,
@@ -1378,10 +1440,10 @@ export const CreateAdjustment: MessageFns<CreateAdjustment> = {
     if (message.name !== "") {
       obj.name = message.name;
     }
-    if (message.type !== "") {
-      obj.type = message.type;
+    if (message.type !== AdjustmentType.ADJUSTMENT_TYPE_UNSPECIFIED) {
+      obj.type = adjustmentTypeToJSON(message.type);
     }
-    if (message.calculationType !== 0) {
+    if (message.calculationType !== CalculationType.CALCULATION_TYPE_UNSPECIFIED) {
       obj.calculationType = calculationTypeToJSON(message.calculationType);
     }
     if (message.value !== 0) {
@@ -1406,8 +1468,8 @@ export const CreateAdjustment: MessageFns<CreateAdjustment> = {
     const message = createBaseCreateAdjustment();
     message.id = object.id ?? undefined;
     message.name = object.name ?? "";
-    message.type = object.type ?? "";
-    message.calculationType = object.calculationType ?? 0;
+    message.type = object.type ?? AdjustmentType.ADJUSTMENT_TYPE_UNSPECIFIED;
+    message.calculationType = object.calculationType ?? CalculationType.CALCULATION_TYPE_UNSPECIFIED;
     message.value = object.value ?? 0;
     message.amount = object.amount ?? undefined;
     message.order = object.order ?? 0;
@@ -1427,9 +1489,9 @@ function createBaseQuoteResponse(): QuoteResponse {
     paymentType: undefined,
     deliverySite: undefined,
     totalPrice: 0,
-    priority: 0,
-    currency: 0,
-    status: 0,
+    priority: QuotePriority.QUOTE_PRIORITY_UNSPECIFIED,
+    currency: Currency.CURRENCY_UNSPECIFIED,
+    status: QuoteStatus.QUOTE_STATUS_UNSPECIFIED,
     approvedAt: undefined,
     createdAt: "",
     updatedAt: "",
@@ -1454,16 +1516,20 @@ export const QuoteResponse: MessageFns<QuoteResponse> = {
       paymentType: isSet(object.paymentType) ? globalThis.String(object.paymentType) : undefined,
       deliverySite: isSet(object.deliverySite) ? globalThis.String(object.deliverySite) : undefined,
       totalPrice: isSet(object.totalPrice) ? globalThis.Number(object.totalPrice) : 0,
-      priority: isSet(object.priority) ? quotePriorityFromJSON(object.priority) : 0,
-      currency: isSet(object.currency) ? currencyFromJSON(object.currency) : 0,
-      status: isSet(object.status) ? quoteStatusFromJSON(object.status) : 0,
+      priority: isSet(object.priority)
+        ? quotePriorityFromJSON(object.priority)
+        : QuotePriority.QUOTE_PRIORITY_UNSPECIFIED,
+      currency: isSet(object.currency) ? currencyFromJSON(object.currency) : Currency.CURRENCY_UNSPECIFIED,
+      status: isSet(object.status) ? quoteStatusFromJSON(object.status) : QuoteStatus.QUOTE_STATUS_UNSPECIFIED,
       approvedAt: isSet(object.approvedAt) ? globalThis.String(object.approvedAt) : undefined,
       createdAt: isSet(object.createdAt) ? globalThis.String(object.createdAt) : "",
       updatedAt: isSet(object.updatedAt) ? globalThis.String(object.updatedAt) : "",
       approvedBy: isSet(object.approvedBy) ? globalThis.Number(object.approvedBy) : undefined,
       client: isSet(object.client) ? globalThis.Number(object.client) : undefined,
       authorId: isSet(object.authorId) ? globalThis.Number(object.authorId) : undefined,
-      items: globalThis.Array.isArray(object?.items) ? object.items.map((e: any) => QuoteItem.fromJSON(e)) : [],
+      items: globalThis.Array.isArray(object?.items)
+        ? object.items.map((e: any) => QuoteItem.fromJSON(e))
+        : [],
       attachments: globalThis.Array.isArray(object?.attachments)
         ? object.attachments.map((e: any) => AttachmentResponse.fromJSON(e))
         : [],
@@ -1502,13 +1568,13 @@ export const QuoteResponse: MessageFns<QuoteResponse> = {
     if (message.totalPrice !== 0) {
       obj.totalPrice = message.totalPrice;
     }
-    if (message.priority !== 0) {
+    if (message.priority !== QuotePriority.QUOTE_PRIORITY_UNSPECIFIED) {
       obj.priority = quotePriorityToJSON(message.priority);
     }
-    if (message.currency !== 0) {
+    if (message.currency !== Currency.CURRENCY_UNSPECIFIED) {
       obj.currency = currencyToJSON(message.currency);
     }
-    if (message.status !== 0) {
+    if (message.status !== QuoteStatus.QUOTE_STATUS_UNSPECIFIED) {
       obj.status = quoteStatusToJSON(message.status);
     }
     if (message.approvedAt !== undefined) {
@@ -1555,9 +1621,9 @@ export const QuoteResponse: MessageFns<QuoteResponse> = {
     message.paymentType = object.paymentType ?? undefined;
     message.deliverySite = object.deliverySite ?? undefined;
     message.totalPrice = object.totalPrice ?? 0;
-    message.priority = object.priority ?? 0;
-    message.currency = object.currency ?? 0;
-    message.status = object.status ?? 0;
+    message.priority = object.priority ?? QuotePriority.QUOTE_PRIORITY_UNSPECIFIED;
+    message.currency = object.currency ?? Currency.CURRENCY_UNSPECIFIED;
+    message.status = object.status ?? QuoteStatus.QUOTE_STATUS_UNSPECIFIED;
     message.approvedAt = object.approvedAt ?? undefined;
     message.createdAt = object.createdAt ?? "";
     message.updatedAt = object.updatedAt ?? "";

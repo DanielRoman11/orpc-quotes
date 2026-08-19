@@ -1,4 +1,4 @@
-import { nodeConfig } from '@repo/eslint-config/node'
+import { nodeConfig } from '@repo/eslint-config/node.mjs'
 
 export default [
   ...nodeConfig,

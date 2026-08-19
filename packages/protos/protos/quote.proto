@@ -52,8 +52,14 @@ enum QuoteStatus {
 
 enum AttachmentType {
   ATTACHMENT_TYPE_UNSPECIFIED = 0;
-  UPLOAD = 1;
-  LINK = 2;
+  upload = 1;
+  link = 2;
+}
+
+enum AdjustmentType {
+  ADJUSTMENT_TYPE_UNSPECIFIED = 0;
+  DISCOUNT = 1;
+  SURCHARGE = 2;
 }
 
 message FindQuoteRequest {
@@ -83,10 +89,11 @@ message CreateQuoteRequest {
   optional QuoteStatus status = 9;
   optional int32 approvedBy = 10;
   optional string approvedAt = 11;
-  optional string author = 12;
+  optional int32 author = 12;
   optional int32 client = 13;
-  repeated CreateQuoteItem items = 14;
-  repeated CreateAdjustment adjustments = 15;
+  optional int32 companyId = 14;
+  repeated CreateQuoteItem items = 15;
+  repeated CreateAdjustment adjustments = 16;
 }
 
 message UpdateQuoteRequest {
@@ -124,6 +131,7 @@ message CreateAttachmentRequest {
   string quoteId = 1;
   string category = 2;
   optional AttachmentMetadata metadata = 3;
+  optional int32 userId = 4;
 }
 
 message CreateManualAttachmentRequest {
@@ -131,6 +139,7 @@ message CreateManualAttachmentRequest {
   string category = 2;
   string link = 3;
   optional AttachmentMetadata metadata = 4;
+  optional int32 userId = 5;
 }
 
 message AttachmentMetadata {
@@ -170,7 +179,7 @@ message AttachmentResponse {
 message AdjustmentResponse {
   string id = 1;
   string name = 2;
-  string type = 3;
+  AdjustmentType type = 3;
   CalculationType calculationType = 4;
   double value = 5;
   optional double amount = 6;
@@ -185,7 +194,7 @@ message CreateQuoteItem {
   optional string category = 2;
   optional string annotations = 3;
   optional double price = 4;
-  optional int32 productId = 5;
+  int32 productId = 5;
   string productDescription = 6;
   optional string productUnit = 7;
 }
@@ -193,7 +202,7 @@ message CreateQuoteItem {
 message CreateAdjustment {
   optional string id = 1;
   string name = 2;
-  string type = 3;
+  AdjustmentType type = 3;
   CalculationType calculationType = 4;
   double value = 5;
   optional double amount = 6;

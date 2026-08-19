@@ -3,6 +3,12 @@ package client;
 
 import "common.proto";
 
+enum PersonType {
+  unspecified = 0;
+  individual = 1;
+  company = 2;
+}
+
 service ClientService {
   rpc Create(CreateClientRequest) returns (ClientResponse);
   rpc FindAll(FindAllClientsRequest) returns (ClientListResponse);
@@ -28,7 +34,7 @@ message CreateClientRequest {
   optional string contact = 5;
   optional string phoneNumber = 6;
   optional string taxId = 7;
-  optional string personType = 8;
+  optional PersonType personType = 8;
 }
 
 message UpdateClientRequest {
@@ -40,7 +46,7 @@ message UpdateClientRequest {
   optional string contact = 6;
   optional string phoneNumber = 7;
   optional string taxId = 8;
-  optional string personType = 9;
+  optional PersonType personType = 9;
 }
 
 message FindAllClientsRequest {
@@ -62,7 +68,7 @@ message ClientResponse {
   optional string contact = 6;
   optional string phoneNumber = 7;
   optional string taxId = 8;
-  optional string personType = 9;
+  optional PersonType personType = 9;
 }
 
 message ClientListResponse {

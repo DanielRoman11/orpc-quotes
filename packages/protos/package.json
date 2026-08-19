@@ -47,7 +47,7 @@
     "./package.json": "./package.json"
   },
   "scripts": {
-    "gen": "protoc --plugin=protoc-gen-ts_proto=./node_modules/.bin/protoc-gen-ts_proto --ts_proto_opt=outputEncodeMethods=false,outputClientImpl=false,outputServices=generic-definitions,returnObservable=false,importSuffix=.js --ts_proto_out=./src/generated --proto_path=./protos ./protos/*.proto",
+    "gen": "protoc --plugin=protoc-gen-ts_proto=./node_modules/.bin/protoc-gen-ts_proto --ts_proto_opt=outputEncodeMethods=false,outputClientImpl=false,outputServices=generic-definitions,returnObservable=false,importSuffix=.js,stringEnums=true --ts_proto_out=./src/generated --proto_path=./protos ./protos/*.proto",
     "build": "npm run gen && tsc",
     "check-types": "tsc --noEmit"
   },

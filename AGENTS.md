@@ -33,7 +33,7 @@
 
 ## Temporal Over Date
 
-- Always use `Temporal` API for date/time, never `Date`. Native in Node 26 + TS 7.0 — use as global, no import.
+- Always use `Temporal` API for date/time, never `Date`. Uses polyfill `@js-temporal/polyfill` — import from `@js-temporal/polyfill`.
 - See `.planning/codebase/CONVENTIONS.md` for replacement patterns and guidance.
 - Use `performance.now()` for elapsed time measurements, not `Temporal`.
 

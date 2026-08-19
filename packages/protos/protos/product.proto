@@ -1,0 +1,53 @@
+syntax = "proto3";
+package product;
+
+import "common.proto";
+
+service ProductService {
+  rpc Create(CreateProductRequest) returns (ProductResponse);
+  rpc FindAll(FindAllProductsRequest) returns (ProductListResponse);
+  rpc FindById(FindByIdRequest) returns (ProductResponse);
+  rpc Update(UpdateProductRequest) returns (ProductResponse);
+  rpc Delete(DeleteRequest) returns (common.Empty);
+  rpc Suggestions(SuggestionsRequest) returns (ProductListResponse);
+}
+
+message FindByIdRequest {
+  int32 id = 1;
+}
+
+message DeleteRequest {
+  int32 id = 1;
+}
+
+message CreateProductRequest {
+  string description = 1;
+  string unit = 2;
+}
+
+message UpdateProductRequest {
+  int32 id = 1;
+  string description = 2;
+  string unit = 3;
+}
+
+message FindAllProductsRequest {
+  optional string search = 1;
+  optional int32 page = 2;
+  optional int32 limit = 3;
+}
+
+message SuggestionsRequest {
+  string description = 1;
+}
+
+message ProductResponse {
+  int32 id = 1;
+  string description = 2;
+  string unit = 3;
+}
+
+message ProductListResponse {
+  repeated ProductResponse products = 1;
+  common.PaginationResult pagination = 2;
+}

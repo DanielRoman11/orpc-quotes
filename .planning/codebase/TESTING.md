@@ -28,7 +28,7 @@ bun --cwd apps/api run test:cov     # Coverage report for backend tests
 
 - Backend unit/spec tests are co-located with source files in `apps/api/src/**`, for example `apps/api/src/quote/quote.service.spec.ts` and `apps/api/src/client/client.controller.spec.ts`.
 - Backend e2e tests live in a dedicated test folder: `apps/api/test/app.e2e-spec.ts`.
-- No committed frontend test files were detected under `apps/webVue/src`; `apps/webVue/tsconfig.app.json` excludes `src/**/__tests__/*`, but no matching test directory is present.
+- No committed frontend test files were detected under `apps/web-admin/src`; `apps/web-admin/tsconfig.app.json` excludes `src/**/__tests__/*`, but no matching test directory is present.
 
 **Naming:**
 
@@ -96,11 +96,11 @@ Source: `apps/api/src/quote/quote.controller.spec.ts`
 **What to Mock:**
 
 - When adding real unit tests for `apps/api/src/**`, mock repositories, external HTTP calls, and third-party clients such as TypeORM repositories in `apps/api/src/client/client.service.ts`, Google/Brevo fetch logic in `apps/api/src/auth/auth.service.ts`, and mail transport logic in `apps/api/src/mail/mail.service.ts`.
-- Mock frontend network layers through `apps/webVue/src/lib/http.ts` and `apps/webVue/src/lib/orpc.ts` instead of mocking individual UI components.
+- Mock frontend network layers through `apps/web-admin/src/lib/http.ts` and `apps/web-admin/src/lib/orpc.ts` instead of mocking individual UI components.
 
 **What NOT to Mock:**
 
-- Do not mock pure helpers in `apps/api/src/utils/common.ts` or `apps/webVue/src/utils/common.ts`; test them directly if they gain dedicated tests.
+- Do not mock pure helpers in `apps/api/src/utils/common.ts` or `apps/web-admin/src/utils/common.ts`; test them directly if they gain dedicated tests.
 - Do not mock the Nest testing module itself; current tests rely on `Test.createTestingModule(...)` for wiring.
 
 ## Fixtures and Factories
@@ -123,7 +123,7 @@ Source: `apps/api/test/app.e2e-spec.ts`
 
 **Location:**
 
-- Not applicable; no dedicated fixtures/factories directory exists in `apps/api` or `apps/webVue`.
+- Not applicable; no dedicated fixtures/factories directory exists in `apps/api` or `apps/web-admin`.
 
 ## Coverage
 
@@ -190,8 +190,8 @@ Source: `apps/api/test/app.e2e-spec.ts`
 
 - Put new backend class tests next to the source file as `apps/api/src/<feature>/<name>.spec.ts`.
 - Put backend route-level or app bootstrap tests in `apps/api/test/*.e2e-spec.ts` when they need a running Nest app and HTTP assertions.
-- Add tests around real risk areas first: `apps/api/src/quote/quote.service.ts`, `apps/api/src/auth/auth.service.ts`, `apps/api/src/auth/auth.guard.ts`, and `apps/webVue/src/views/quotes/composables/useQuotes.ts`.
-- If adding frontend tests, keep them under `apps/webVue/src/**/__tests__/*` to match the existing TypeScript exclusion pattern in `apps/webVue/tsconfig.app.json`, and add an explicit runner/config because none is committed now.
+- Add tests around real risk areas first: `apps/api/src/quote/quote.service.ts`, `apps/api/src/auth/auth.service.ts`, `apps/api/src/auth/auth.guard.ts`, and `apps/web-admin/src/views/quotes/composables/useQuotes.ts`.
+- If adding frontend tests, keep them under `apps/web-admin/src/**/__tests__/*` to match the existing TypeScript exclusion pattern in `apps/web-admin/tsconfig.app.json`, and add an explicit runner/config because none is committed now.
 - Prefer behavior assertions over more `should be defined` smoke tests; current baseline coverage is too shallow to document any stronger repository-wide pattern.
 
 ---

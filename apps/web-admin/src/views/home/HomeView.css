@@ -1,0 +1,266 @@
+@reference '../../assets/styles/main.css';
+
+.landing {
+  @apply void-canvas min-h-screen text-foreground selection:bg-primary selection:text-white;
+}
+
+/* ---- Nav ---- */
+
+.landing-nav {
+  @apply fixed top-0 left-0 right-0 z-50 px-4 md:px-8 py-4;
+}
+
+.landing-nav__inner {
+  @apply max-w-7xl mx-auto flex items-center justify-between px-5 md:px-8 py-3 rounded-full bg-black/60 backdrop-blur-md border border-white/[0.04];
+}
+
+.landing-nav__logo {
+  @apply flex items-center gap-2.5;
+}
+
+.landing-nav__logo-img {
+  @apply size-6;
+}
+
+.landing-nav__logo-text {
+  @apply text-white font-semibold text-sm tracking-tight;
+}
+
+.landing-nav__links {
+  @apply hidden md:flex items-center gap-8;
+}
+
+.landing-nav__link {
+  @apply text-white/70 text-sm hover:text-white transition-colors;
+}
+
+/* ---- Hero ---- */
+
+.landing-hero {
+  @apply relative pt-40 pb-20 md:pt-48 md:pb-28 px-4 md:px-8 overflow-hidden;
+}
+
+.landing-hero__glow {
+  @apply absolute top-1/4 left-1/2 -translate-x-1/2 size-[600px] md:size-[800px] bg-primary/10 rounded-full blur-[120px] opacity-40 pointer-events-none;
+}
+
+.landing-hero__container {
+  @apply max-w-7xl mx-auto text-center relative z-10;
+}
+
+.landing-hero__title {
+  @apply text-white text-[clamp(2.5rem,6vw,5rem)] font-bold leading-[0.92] tracking-[-0.03em] text-pretty mx-auto max-w-4xl;
+  text-wrap: balance;
+}
+
+.landing-hero__subtitle {
+  @apply text-muted-foreground text-base md:text-lg max-w-2xl mx-auto mt-6 leading-relaxed;
+}
+
+.landing-hero__actions {
+  @apply flex flex-col sm:flex-row items-center justify-center gap-3 mt-10;
+}
+
+/* ---- Hero Mockup ---- */
+
+.landing-hero__mockup-wrap {
+  @apply mt-16 md:mt-20 max-w-5xl mx-auto relative;
+}
+
+.landing-hero__mockup {
+  @apply relative rounded-2xl border border-white/[0.06] bg-surface overflow-hidden shadow-2xl;
+}
+
+.landing-hero__mockup-bar {
+  @apply flex items-center gap-3 px-4 py-3 border-b border-white/[0.04] bg-white/[0.02];
+}
+
+.landing-hero__mockup-dots {
+  @apply flex gap-1.5;
+}
+
+.landing-hero__mockup-dot {
+  @apply size-2.5 rounded-full;
+}
+
+.landing-hero__mockup-dot--red {
+  @apply bg-red-500/40;
+}
+
+.landing-hero__mockup-dot--yellow {
+  @apply bg-yellow-500/40;
+}
+
+.landing-hero__mockup-dot--green {
+  @apply bg-green-500/40;
+}
+
+.landing-hero__mockup-url {
+  @apply mx-auto bg-white/[0.06] rounded-md px-3 py-1 text-[10px] text-muted-foreground font-mono;
+}
+
+.landing-hero__mockup-body {
+  @apply p-5 md:p-8 grid grid-cols-12 gap-5;
+}
+
+.landing-hero__mockup-sidebar {
+  @apply col-span-4 space-y-4;
+}
+
+.landing-hero__mockup-main {
+  @apply col-span-8 bg-white/[0.03] rounded-xl border border-white/[0.04] p-4 md:p-5;
+}
+
+.landing-hero__mockup-skeleton {
+  @apply bg-white/[0.06] rounded-md animate-pulse;
+}
+
+/* ---- How It Works ---- */
+
+.landing-how {
+  @apply py-24 md:py-32 px-4 md:px-8;
+}
+
+.landing-how__inner {
+  @apply max-w-6xl mx-auto;
+}
+
+.landing-how__header {
+  @apply text-center mb-16 md:mb-20;
+}
+
+.landing-how__title {
+  @apply text-white text-[clamp(1.75rem,4vw,3rem)] font-semibold leading-[1.05] tracking-[-0.02em];
+  text-wrap: balance;
+}
+
+.landing-how__subtitle {
+  @apply text-muted-foreground text-base md:text-lg max-w-xl mx-auto mt-4 leading-relaxed;
+}
+
+.landing-how__grid {
+  @apply grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8;
+}
+
+.landing-how__card {
+  @apply relative flex flex-col gap-4 p-8 rounded-xl bg-surface border border-white/[0.04] transition-shadow;
+}
+
+.landing-how__card:hover {
+  box-shadow: 0 0 0 1px rgba(0, 153, 255, 0.15);
+}
+
+.landing-how__step {
+  @apply size-10 rounded-full bg-primary/10 text-primary text-sm font-semibold flex items-center justify-center shrink-0;
+}
+
+.landing-how__card-title {
+  @apply text-white text-lg font-semibold;
+}
+
+.landing-how__card-text {
+  @apply text-muted-foreground text-sm leading-relaxed;
+}
+
+/* Connector line between cards */
+.landing-how__connector {
+  @apply hidden md:block absolute top-1/2 -right-4 w-8 h-px bg-white/[0.06];
+}
+
+/* ---- Features ---- */
+
+.landing-features {
+  @apply py-24 md:py-32 px-4 md:px-8 border-t border-white/[0.04];
+}
+
+.landing-features__inner {
+  @apply max-w-6xl mx-auto;
+}
+
+.landing-features__header {
+  @apply text-center mb-16 md:mb-20;
+}
+
+.landing-features__title {
+  @apply text-white text-[clamp(1.75rem,4vw,3rem)] font-semibold leading-[1.05] tracking-[-0.02em];
+  text-wrap: balance;
+}
+
+.landing-features__subtitle {
+  @apply text-muted-foreground text-base md:text-lg max-w-xl mx-auto mt-4 leading-relaxed;
+}
+
+.landing-features__grid {
+  @apply flex flex-col gap-12 md:gap-20;
+}
+
+.landing-features__block {
+  @apply grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-center;
+}
+
+.landing-features__content {
+  @apply flex flex-col gap-4;
+}
+
+.landing-features__block-title {
+  @apply text-white text-xl md:text-2xl font-semibold leading-snug;
+}
+
+.landing-features__block-text {
+  @apply text-muted-foreground text-sm md:text-base leading-relaxed;
+}
+
+.landing-features__visual {
+  @apply rounded-xl bg-surface border border-white/[0.04] overflow-hidden aspect-video flex items-center justify-center;
+}
+
+.landing-features__visual-placeholder {
+  @apply text-muted-foreground/40 text-sm;
+}
+
+/* ---- Footer CTA ---- */
+
+.landing-footer {
+  @apply py-24 md:py-32 px-4 md:px-8 border-t border-white/[0.04] text-center;
+}
+
+.landing-footer__inner {
+  @apply max-w-2xl mx-auto;
+}
+
+.landing-footer__title {
+  @apply text-white text-[clamp(1.5rem,3.5vw,2.5rem)] font-semibold leading-[1.05] tracking-[-0.02em];
+  text-wrap: balance;
+}
+
+.landing-footer__text {
+  @apply text-muted-foreground text-base md:text-lg mt-4 leading-relaxed max-w-lg mx-auto;
+}
+
+.landing-footer__action {
+  @apply mt-8;
+}
+
+.landing-footer__bar {
+  @apply mt-20 pt-8 border-t border-white/[0.04] flex flex-col md:flex-row items-center justify-between gap-4;
+}
+
+.landing-footer__brand {
+  @apply flex items-center gap-2.5;
+}
+
+.landing-footer__brand-img {
+  @apply size-5;
+}
+
+.landing-footer__brand-text {
+  @apply text-white/60 text-xs;
+}
+
+.landing-footer__socials {
+  @apply flex items-center gap-5;
+}
+
+.landing-footer__social-link {
+  @apply text-white/40 hover:text-white/70 transition-colors;
+}

@@ -1,7 +1,7 @@
 ---
 phase: 03-quote-attachment-workflow-ui
 plan: 03
-subsystem: webVue
+subsystem: web-admin
 requires: [03-01, 03-02]
 provides:
   - "Quote dialog integration for saved attachments and the add-attachment workflow"
@@ -17,7 +17,7 @@ completed: 2026-04-09
 ## Verification
 
 - Automated:
-  - targeted `bun x eslint ...` on the touched quote workflow files in `apps/webVue` ✓
+  - targeted `bun x eslint ...` on the touched quote workflow files in `apps/web-admin` ✓
   - `vite build` completed successfully inside `bun run build` ✓
   - `bun run type-check` / `bun run build` still fail on pre-existing typing issues in `src/views/quotes/composables/useQuotes.ts` and `@repo/contract`
 - Human checkpoint: still required for final visual approval of the dialog workflow.

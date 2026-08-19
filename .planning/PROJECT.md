@@ -33,7 +33,7 @@ Internal staff can attach, organize, and retrieve quote-related documents throug
 
 ## Context
 
-- The repo is a Bun workspace with `apps/api`, `apps/webVue`, and `packages/contract`
+- The repo is a Bun workspace with `apps/api`, `apps/web-admin`, and `packages/contract`
 - The backend uses NestJS, Fastify, TypeORM, and a global auth guard
 - The frontend is a Vue 3 app used by the internal team
 - The old quote entity approach is considered useless for the new document workflow, and the goal is to centralize invoices, quotes, calculations, and staff-managed attachment metadata into a dedicated quote-linked entity

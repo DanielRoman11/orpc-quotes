@@ -1,0 +1,50 @@
+syntax = "proto3";
+package auth;
+
+service AuthService {
+  rpc GetGoogleAuthorizationUrl(GoogleUrlRequest) returns (GoogleUrlResponse);
+  rpc ExchangeGoogleCode(ExchangeCodeRequest) returns (AuthSessionResponse);
+  rpc GetSession(SessionRequest) returns (AuthSessionResponse);
+  rpc Login(LoginRequest) returns (AuthSessionResponse);
+}
+
+message GoogleUrlRequest {
+  optional string redirectUri = 1;
+  optional string state = 2;
+  optional string prompt = 3;
+}
+
+message GoogleUrlResponse {
+  string authorizationUrl = 1;
+  optional string state = 2;
+}
+
+message ExchangeCodeRequest {
+  string code = 1;
+  optional string redirectUri = 2;
+}
+
+message SessionRequest {
+  string accessToken = 1;
+}
+
+message LoginRequest {
+  string email = 1;
+}
+
+message AuthUserResponse {
+  string id = 1;
+  string email = 2;
+  string name = 3;
+  optional string givenName = 4;
+  optional string familyName = 5;
+  optional string picture = 6;
+  string domain = 7;
+  int32 companyId = 8;
+}
+
+message AuthSessionResponse {
+  string accessToken = 1;
+  string expiresAt = 2;
+  AuthUserResponse user = 3;
+}

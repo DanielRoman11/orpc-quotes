@@ -1,0 +1,111 @@
+### 1. Login
+POST {{API_URL}}/request/auth/login
+Content-Type: application/json
+
+{"email": "daniel.mora@hidroconsulting.com.co"}
+
+> {%
+  client.global.set("TOKEN", response.body.accessToken)
+%}
+
+### 2. Create quote with items
+POST {{API_URL}}/quote
+Authorization: Bearer {{TOKEN}}
+Content-Type: application/json
+
+{
+  "client": {
+    "companyName": "E2E Test Corp",
+    "email": "e2e@test.com",
+    "address": "456 Test Ave",
+    "city": "Test City",
+    "contact": "Test User",
+    "phoneNumber": "+571234567890",
+    "taxId": "TAX-E2E-001",
+    "personType": "company"
+  },
+  "items": [
+    {
+      "quantity": 2,
+      "category": "equipment",
+      "annotations": "Test equipment item",
+      "price": 500000,
+      "product": {
+        "description": "Pressure gauge calibration kit",
+        "unit": "unit"
+      }
+    },
+    {
+      "quantity": 10,
+      "category": "consumable",
+      "price": 25000,
+      "product": {
+        "description": "Filter cartridge 10 micron",
+        "unit": "unit"
+      }
+    }
+  ],
+  "priority": "low",
+  "currency": "COP",
+  "status": "draft",
+  "paymentType": "credit",
+  "annotations": "E2E test quote"
+}
+
+> {%
+  client.global.set("QUOTE_ID", response.body.id)
+  if (response.body.items && response.body.items.length > 0) {
+    client.global.set("ITEM_ID", response.body.items[0].id.toString())
+  }
+%}
+
+### 3. Find quote (with relations)
+GET {{API_URL}}/quote/{{QUOTE_ID}}?relations.client=true&relations.items=true
+Authorization: Bearer {{TOKEN}}
+
+### 4. Update quote status
+PATCH {{API_URL}}/quote/{{QUOTE_ID}}
+Authorization: Bearer {{TOKEN}}
+Content-Type: application/json
+
+{
+  "annotations": "E2E: quote reviewed and promoted",
+  "priority": "high",
+  "status": "under_review"
+}
+
+### 5. Update item price
+PATCH {{API_URL}}/quote/{{QUOTE_ID}}/items/{{ITEM_ID}}/price
+Authorization: Bearer {{TOKEN}}
+Content-Type: application/json
+
+{
+  "price": 550000
+}
+
+### 6. Link attachment
+POST {{API_URL}}/quote/{{QUOTE_ID}}/attachments/link
+Authorization: Bearer {{TOKEN}}
+Content-Type: application/json
+
+{
+  "category": "e2e-test",
+  "link": "https://drive.google.com/file/d/e2e-test-file",
+  "metadata": {
+    "fileId": "e2e-test-file",
+    "url": "https://drive.google.com/file/d/e2e-test-file",
+    "name": "e2e-test-doc.pdf",
+    "mimeType": "application/pdf",
+    "size": 4096,
+    "createdAt": "2026-07-18T00:00:00Z",
+    "updatedAt": "2026-07-18T00:00:00Z"
+  }
+}
+
+### 7. List all quotes (verify)
+GET {{API_URL}}/quote?page=1&limit=5
+Authorization: Bearer {{TOKEN}}
+
+### 8. Cleanup — remove quote
+DELETE {{API_URL}}/quote/{{QUOTE_ID}}
+Authorization: Bearer {{TOKEN}}

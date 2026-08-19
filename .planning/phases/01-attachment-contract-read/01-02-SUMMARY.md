@@ -11,7 +11,7 @@ provides:
   - "Quote service respects includeAttachments to load attachments only when requested"
   - "Quote controller forwards the include flag so the API surface matches the contract"
 affects:
-  - "apps/webVue attachments UI when it fetches quote details"
+  - "apps/web-admin attachments UI when it fetches quote details"
   - "future Drive upload phases that rely on the include flag"
 tech-stack:
   added: []

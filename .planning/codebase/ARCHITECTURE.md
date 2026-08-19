@@ -8,9 +8,9 @@
 
 **Key Characteristics:**
 
-- Keep shared API shape definitions in `packages/contract/src`, then consume them from both `apps/api/src` and `apps/webVue/src`.
+- Keep shared API shape definitions in `packages/contract/src`, then consume them from both `apps/api/src` and `apps/web-admin/src`.
 - Organize backend business logic by domain module under `apps/api/src/{auth,client,order,product,quote,user}` with Nest controllers, services, DTOs, and TypeORM entities.
-- Organize frontend by application shell plus feature-first view folders under `apps/webVue/src/views`, with shared transport code in `apps/webVue/src/lib` and global state in `apps/webVue/src/stores`.
+- Organize frontend by application shell plus feature-first view folders under `apps/web-admin/src/views`, with shared transport code in `apps/web-admin/src/lib` and global state in `apps/web-admin/src/stores`.
 
 ## Layers
 
@@ -28,7 +28,7 @@
 - Location: `packages/contract/src/index.ts`, `packages/contract/src/*/index.ts`, `packages/contract/src/*/routes/contracts.ts`, `packages/contract/src/*/schemas/index.ts`.
 - Contains: oRPC contract routers, Zod schemas, shared domain types such as `AuthUser` and quote/client/product schema types.
 - Depends on: `@orpc/contract` and `zod`.
-- Used by: `apps/api/src/**/*.controller.ts` via `@Implement(contract.*)` and `apps/webVue/src/lib/orpc.ts` via `createORPCClient`.
+- Used by: `apps/api/src/**/*.controller.ts` via `@Implement(contract.*)` and `apps/web-admin/src/lib/orpc.ts` via `createORPCClient`.
 
 **Backend bootstrap/config layer:**
 
@@ -57,7 +57,7 @@
 **Frontend shell/router layer:**
 
 - Purpose: Mount the SPA, install plugins, and switch between shell and auth-only routes.
-- Location: `apps/webVue/src/main.ts`, `apps/webVue/src/App.vue`, `apps/webVue/src/router/index.ts`, `apps/webVue/src/layouts/*.vue`.
+- Location: `apps/web-admin/src/main.ts`, `apps/web-admin/src/App.vue`, `apps/web-admin/src/router/index.ts`, `apps/web-admin/src/layouts/*.vue`.
 - Contains: Vue app bootstrap, Vue Query client, Pinia, PrimeVue setup, route guards, layout components.
 - Depends on: Vue, Vue Router, Pinia, PrimeVue, Vue Query.
 - Used by: All frontend pages.
@@ -65,7 +65,7 @@
 **Frontend transport/state layer:**
 
 - Purpose: Handle API access, auth session persistence, and reusable query/mutation behavior.
-- Location: `apps/webVue/src/lib/http.ts`, `apps/webVue/src/lib/orpc.ts`, `apps/webVue/src/lib/auth-session.ts`, `apps/webVue/src/stores/auth.ts`, `apps/webVue/src/stores/layout.ts`.
+- Location: `apps/web-admin/src/lib/http.ts`, `apps/web-admin/src/lib/orpc.ts`, `apps/web-admin/src/lib/auth-session.ts`, `apps/web-admin/src/stores/auth.ts`, `apps/web-admin/src/stores/layout.ts`.
 - Contains: `fetch` helper, Axios instance, oRPC client, session cache helpers, Pinia-ish composable store state.
 - Depends on: `@repo/contract`, `@orpc/*`, browser storage, `VITE_API_URL`.
 - Used by: Feature composables and router guards.
@@ -73,10 +73,10 @@
 **Frontend feature layer:**
 
 - Purpose: Implement screens and screen-specific logic.
-- Location: `apps/webVue/src/views/**`, especially `apps/webVue/src/views/quotes/`, `apps/webVue/src/views/dashboard/`, `apps/webVue/src/views/auth/`, `apps/webVue/src/views/home/`.
+- Location: `apps/web-admin/src/views/**`, especially `apps/web-admin/src/views/quotes/`, `apps/web-admin/src/views/dashboard/`, `apps/web-admin/src/views/auth/`, `apps/web-admin/src/views/home/`.
 - Contains: Vue views, feature components, CSS files, composables like `useQuotes` and `useStats`.
 - Depends on: Router, shared lib helpers, stores, and API calls.
-- Used by: Route records in `apps/webVue/src/router/index.ts` and `router-view` in `apps/webVue/src/App.vue`.
+- Used by: Route records in `apps/web-admin/src/router/index.ts` and `router-view` in `apps/web-admin/src/App.vue`.
 
 ## Data Flow
 
@@ -85,8 +85,8 @@
 1. Route definitions originate in `packages/contract/src/quote/routes/contracts.ts` and are composed into the root contract in `packages/contract/src/index.ts`.
 2. The backend binds those routes in `apps/api/src/quote/quote.controller.ts` using `@Implement(contract.quote)` and delegates to `apps/api/src/quote/quote.service.ts`.
 3. `apps/api/src/quote/quote.service.ts` reads and writes `Quote` and `QuoteItem` through TypeORM repositories registered in `apps/api/src/quote/quote.module.ts`.
-4. The frontend loads quote data from `apps/webVue/src/views/quotes/composables/useQuotes.ts`, which currently calls raw HTTP through `apps/webVue/src/lib/http.ts` for list and update flows.
-5. Shared types for quote payloads come from `@repo/contract` imports inside `apps/webVue/src/views/quotes/composables/useQuotes.ts`.
+4. The frontend loads quote data from `apps/web-admin/src/views/quotes/composables/useQuotes.ts`, which currently calls raw HTTP through `apps/web-admin/src/lib/http.ts` for list and update flows.
+5. Shared types for quote payloads come from `@repo/contract` imports inside `apps/web-admin/src/views/quotes/composables/useQuotes.ts`.
 
 **Authentication flow:**
 
@@ -94,20 +94,20 @@
 2. Public auth handlers live in `apps/api/src/auth/auth.controller.ts`, backed by `apps/api/src/auth/auth.service.ts`.
 3. Global request protection is enforced by `apps/api/src/auth/auth.guard.ts`, which is registered as `APP_GUARD` in `apps/api/src/app.module.ts`.
 4. The guard attaches `request.user` after decoding the bearer token; that user object becomes part of the oRPC context declared in `apps/api/src/app.module.ts`.
-5. The frontend restores, creates, and clears sessions in `apps/webVue/src/stores/auth.ts`, with persistence handled by `apps/webVue/src/lib/auth-session.ts`.
-6. Route access is gated in `apps/webVue/src/router/index.ts` by calling `restoreSession()` before each navigation.
+5. The frontend restores, creates, and clears sessions in `apps/web-admin/src/stores/auth.ts`, with persistence handled by `apps/web-admin/src/lib/auth-session.ts`.
+6. Route access is gated in `apps/web-admin/src/router/index.ts` by calling `restoreSession()` before each navigation.
 
 **Dashboard/stats flow:**
 
 1. The backend exposes a conventional Nest endpoint in `apps/api/src/app.controller.ts` at `GET /stats` and quote collection endpoints in `apps/api/src/quote/quote.controller.ts`.
-2. The frontend dashboard composable `apps/webVue/src/views/dashboard/composables/useStats.ts` currently derives its own metrics by requesting `/quote` through `apps/webVue/src/lib/http.ts` instead of using `GET /stats`.
-3. Aggregated numbers are converted into chart models inside `apps/webVue/src/views/dashboard/composables/useStats.ts` and rendered by dashboard widgets under `apps/webVue/src/views/dashboard/components/`.
+2. The frontend dashboard composable `apps/web-admin/src/views/dashboard/composables/useStats.ts` currently derives its own metrics by requesting `/quote` through `apps/web-admin/src/lib/http.ts` instead of using `GET /stats`.
+3. Aggregated numbers are converted into chart models inside `apps/web-admin/src/views/dashboard/composables/useStats.ts` and rendered by dashboard widgets under `apps/web-admin/src/views/dashboard/components/`.
 
 **State Management:**
 
-- Server state is primarily handled with Vue Query in `apps/webVue/src/main.ts` and feature composables such as `apps/webVue/src/views/quotes/composables/useQuotes.ts`.
-- Session-like client state is handled in `apps/webVue/src/stores/auth.ts` with module-level refs and browser storage.
-- Layout/UI state is isolated in `apps/webVue/src/stores/layout.ts`.
+- Server state is primarily handled with Vue Query in `apps/web-admin/src/main.ts` and feature composables such as `apps/web-admin/src/views/quotes/composables/useQuotes.ts`.
+- Session-like client state is handled in `apps/web-admin/src/stores/auth.ts` with module-level refs and browser storage.
+- Layout/UI state is isolated in `apps/web-admin/src/stores/layout.ts`.
 - Persistent backend state is managed with TypeORM entities and repositories in `apps/api/src/*/entities/*.entity.ts` and services.
 
 ## Key Abstractions
@@ -139,13 +139,13 @@
 **Frontend composable feature controller:**
 
 - Purpose: Concentrate feature-specific fetches, derived state, and mutations outside `.vue` templates.
-- Examples: `apps/webVue/src/views/quotes/composables/useQuotes.ts`, `apps/webVue/src/views/dashboard/composables/useStats.ts`.
+- Examples: `apps/web-admin/src/views/quotes/composables/useQuotes.ts`, `apps/web-admin/src/views/dashboard/composables/useStats.ts`.
 - Pattern: A large composable exposes refs, computed values, async loaders, and mutation helpers to components.
 
 **API client split:**
 
 - Purpose: Support both typed oRPC access and direct HTTP access.
-- Examples: `apps/webVue/src/lib/orpc.ts` and `apps/webVue/src/lib/http.ts`.
+- Examples: `apps/web-admin/src/lib/orpc.ts` and `apps/web-admin/src/lib/http.ts`.
 - Pattern: Use `client.user.image(...)` from oRPC where adopted, but still call `requestJson('/quote?...')` and raw `fetch` for several feature paths.
 
 ## Entry Points
@@ -164,26 +164,26 @@
 
 **Frontend runtime entry:**
 
-- Location: `apps/webVue/src/main.ts`
-- Triggers: Vite startup via `bun --cwd apps/webVue run dev` or production build output from `apps/webVue/vite.config.ts`.
-- Responsibilities: Create the Vue app, install Pinia, Vue Query, PrimeVue, and the router, then mount `apps/webVue/src/App.vue`.
+- Location: `apps/web-admin/src/main.ts`
+- Triggers: Vite startup via `bun --cwd apps/web-admin run dev` or production build output from `apps/web-admin/vite.config.ts`.
+- Responsibilities: Create the Vue app, install Pinia, Vue Query, PrimeVue, and the router, then mount `apps/web-admin/src/App.vue`.
 
 **Frontend route shell entry:**
 
-- Location: `apps/webVue/src/App.vue`
-- Triggers: Mounted from `apps/webVue/src/main.ts`.
+- Location: `apps/web-admin/src/App.vue`
+- Triggers: Mounted from `apps/web-admin/src/main.ts`.
 - Responsibilities: Toggle between the main app shell and auth-only pages using route meta, render `router-view`, and mount global toast UI.
 
 **Frontend route registry:**
 
-- Location: `apps/webVue/src/router/index.ts`
-- Triggers: Installed into the app in `apps/webVue/src/main.ts`.
+- Location: `apps/web-admin/src/router/index.ts`
+- Triggers: Installed into the app in `apps/web-admin/src/main.ts`.
 - Responsibilities: Define route-to-view mapping, run auth restoration on navigation, and redirect guests to `/login`.
 
 **Contract export entry:**
 
 - Location: `packages/contract/src/index.ts`
-- Triggers: Imported by both `apps/api/src/main.ts` and `apps/webVue/src/lib/orpc.ts`.
+- Triggers: Imported by both `apps/api/src/main.ts` and `apps/web-admin/src/lib/orpc.ts`.
 - Responsibilities: Export shared schemas and the root contract router that drives API route generation and typed clients.
 
 ## Error Handling
@@ -195,15 +195,15 @@
 - Throw `ORPCError` from backend services and guards for request-facing failures, as seen in `apps/api/src/auth/auth.guard.ts`, `apps/api/src/client/client.service.ts`, and `apps/api/src/quote/quote.service.ts`.
 - Use `ValidationPipe` in `apps/api/src/main.ts` plus Zod contract schemas in `packages/contract/src/*/routes/contracts.ts` for request validation.
 - Wrap repository calls with helper functions from `apps/api/src/utils/common.ts` such as `to(...)` and `safe(...)` to normalize error capture.
-- Convert fetch failures to thrown JSON payloads in `apps/webVue/src/lib/http.ts`, then normalize them with helpers like `getErrorMessage(...)` in `apps/webVue/src/views/quotes/composables/useQuotes.ts`.
+- Convert fetch failures to thrown JSON payloads in `apps/web-admin/src/lib/http.ts`, then normalize them with helpers like `getErrorMessage(...)` in `apps/web-admin/src/views/quotes/composables/useQuotes.ts`.
 
 ## Cross-Cutting Concerns
 
-**Logging:** Use Pino through `nestjs-pino` in `apps/api/src/app.module.ts` and `app.useLogger(app.get(Logger))` in `apps/api/src/main.ts`; some frontend code still logs directly with `console.error(...)` in `apps/webVue/src/stores/auth.ts` and `apps/webVue/src/views/dashboard/composables/useStats.ts`.
+**Logging:** Use Pino through `nestjs-pino` in `apps/api/src/app.module.ts` and `app.useLogger(app.get(Logger))` in `apps/api/src/main.ts`; some frontend code still logs directly with `console.error(...)` in `apps/web-admin/src/stores/auth.ts` and `apps/web-admin/src/views/dashboard/composables/useStats.ts`.
 
 **Validation:** Validate env at startup in `apps/api/src/app.module.ts`, validate DTOs through Nest global pipes in `apps/api/src/main.ts`, and validate API shapes with Zod contracts in `packages/contract/src/*/routes/contracts.ts`.
 
-**Authentication:** Enforce bearer-token auth globally via `apps/api/src/auth/auth.guard.ts`, expose public auth endpoints through `apps/api/src/auth/auth.controller.ts`, and restore client sessions in `apps/webVue/src/stores/auth.ts` before route navigation in `apps/webVue/src/router/index.ts`.
+**Authentication:** Enforce bearer-token auth globally via `apps/api/src/auth/auth.guard.ts`, expose public auth endpoints through `apps/api/src/auth/auth.controller.ts`, and restore client sessions in `apps/web-admin/src/stores/auth.ts` before route navigation in `apps/web-admin/src/router/index.ts`.
 
 **Documentation:** Generate OpenAPI from the shared contract in `apps/api/src/main.ts` and serve it at `/reference`, rather than manually maintaining Swagger decorators for the oRPC modules.
 

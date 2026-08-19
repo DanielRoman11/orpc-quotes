@@ -91,8 +91,8 @@ Expose the staff-facing attachment workflow inside the quote dialog opened from 
 
 ### Reusable Assets
 
-- `apps/webVue/src/views/quotes/components/CreateQuoteView.vue` — likely host for the quote dialog UI where attachments can be surfaced.
-- `apps/webVue/src/views/quotes/composables/useQuotes.ts` — likely place to thread `includeAttachments` and attachment mutations into the quote workflow.
+- `apps/web-admin/src/views/quotes/components/CreateQuoteView.vue` — likely host for the quote dialog UI where attachments can be surfaced.
+- `apps/web-admin/src/views/quotes/composables/useQuotes.ts` — likely place to thread `includeAttachments` and attachment mutations into the quote workflow.
 - `packages/contract/src/quote/schemas/index.ts` — attachment and quote shapes already defined for the frontend to consume.
 
 ### Established Patterns

@@ -5,8 +5,8 @@ This document provides instructions for AI agents to implement and evolve the us
 ## 1. Sources of Truth
 
 - **Visual Design**: Refer to `DESIGN.md` for the overall atmosphere, typography rules, and component specifications.
-- **Design Tokens**: Refer to `apps/webVue/src/assets/styles/main.css` for the CSS variable mappings (colors, spacing, radius).
-- **Implementation Pattern**: Refer to `apps/webVue/src/views/home/HomeView.vue` and `HomeView.css` as the gold standard for current UI architecture.
+- **Design Tokens**: Refer to `apps/web-admin/src/assets/styles/main.css` for the CSS variable mappings (colors, spacing, radius).
+- **Implementation Pattern**: Refer to `apps/web-admin/src/views/home/HomeView.vue` and `HomeView.css` as the gold standard for current UI architecture.
 
 ## 2. Architectural Pattern: Class-Based Styling
 

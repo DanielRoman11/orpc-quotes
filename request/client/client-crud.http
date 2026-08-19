@@ -1,0 +1,41 @@
+### Create client
+POST {{API_URL}}/client
+
+{
+  "companyName": "Daker Corp",
+  "email": "contact@daker.dev",
+  "address": "123 Main St",
+  "city": "Bogota",
+  "contact": "Daniel Roman",
+  "phoneNumber": "+1234567890",
+  "taxId": "TAX-001",
+  "personType": "company"
+}
+
+> {%
+  client.global.set("CLIENT_ID", response.body.id)
+%}
+
+### Find client by ID
+GET {{API_URL}}/client/{{CLIENT_ID}}
+
+### List all clients
+GET {{API_URL}}/client?page=1&limit=10
+
+### Search clients
+GET {{API_URL}}/client?search=Daker&page=1&limit=10
+
+### Client suggestions
+GET {{API_URL}}/client/suggestions?companyName=Daker
+
+### Update client
+PATCH {{API_URL}}/client/{{CLIENT_ID}}
+
+{
+  "companyName": "Daker Corp Updated",
+  "contact": "Daniel Mora",
+  "phoneNumber": "+0987654321"
+}
+
+### Remove client
+DELETE {{API_URL}}/client/{{CLIENT_ID}}

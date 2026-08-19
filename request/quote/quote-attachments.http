@@ -1,0 +1,47 @@
+### Upload attachment (requires a file at ./sample.pdf)
+POST {{API_URL}}/quote/{{QUOTE_ID}}/attachments/upload
+Authorization: Bearer {{TOKEN}}
+Content-Type: multipart/form-data; boundary=attachment-boundary
+
+--attachment-boundary
+Content-Disposition: form-data; name="file"; filename="sample.pdf"
+Content-Type: application/pdf
+
+< ./sample.pdf
+--attachment-boundary
+Content-Disposition: form-data; name="category"
+
+invoice
+--attachment-boundary
+Content-Disposition: form-data; name="metadata"
+Content-Type: application/json
+
+{
+  "fileId": null,
+  "url": null,
+  "name": "sample.pdf",
+  "mimeType": "application/pdf",
+  "size": 1024,
+  "createdAt": "2026-07-18T00:00:00Z",
+  "updatedAt": "2026-07-18T00:00:00Z"
+}
+--attachment-boundary--
+
+### Link external attachment
+POST {{API_URL}}/quote/{{QUOTE_ID}}/attachments/link
+Authorization: Bearer {{TOKEN}}
+Content-Type: application/json
+
+{
+  "category": "reference",
+  "link": "https://drive.google.com/file/d/abc123",
+  "metadata": {
+    "fileId": "abc123",
+    "url": "https://drive.google.com/file/d/abc123",
+    "name": "reference-document.pdf",
+    "mimeType": "application/pdf",
+    "size": 2048,
+    "createdAt": "2026-07-18T00:00:00Z",
+    "updatedAt": "2026-07-18T00:00:00Z"
+  }
+}

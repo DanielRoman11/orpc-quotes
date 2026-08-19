@@ -1,0 +1,12 @@
+### Update item price (set itemId from create response)
+PATCH {{API_URL}}/quote/{{QUOTE_ID}}/items/{{ITEM_ID}}/price
+Authorization: Bearer {{TOKEN}}
+Content-Type: application/json
+
+{
+  "price": 180000
+}
+
+### List items without price
+GET {{API_URL}}/quote/{{QUOTE_ID}}/items/without-price
+Authorization: Bearer {{TOKEN}}

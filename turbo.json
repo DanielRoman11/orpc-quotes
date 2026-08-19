@@ -5,7 +5,12 @@
     "build": {
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
-      "outputs": [".next/**", "!.next/cache/**"]
+      "outputs": [".next/**", "!.next/cache/**", "dist/**"]
+    },
+    "@repo/protos#build": {
+      "inputs": ["protos/**", "src/**", "tsconfig.json", "package.json"],
+      "outputs": ["dist/**", "src/generated/**"],
+      "cache": false
     },
     "lint": {
       "dependsOn": ["^lint"]
@@ -14,8 +19,12 @@
       "dependsOn": ["^check-types"]
     },
     "dev": {
+      "dependsOn": ["^build"],
       "cache": false,
       "persistent": true
+    },
+    "db:push": {
+      "cache": false
     }
   }
 }

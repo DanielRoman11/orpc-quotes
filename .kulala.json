@@ -1,0 +1,7 @@
+{
+  "$schema": "https://raw.githubusercontent.com/gorillamode/.kulala/refs/heads/master/definitions/kulala.json",
+  "files": "request/**/*.http",
+  "variables": {
+    "api": "http://localhost:3000"
+  }
+}
